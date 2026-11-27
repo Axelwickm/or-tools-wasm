@@ -335,6 +335,9 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
     "${PROJECT_SOURCE_DIR}/ortools/set_cover/set_cover_model.cc")
 
   set(CP_SAT_COMMON_LINK_OPTIONS
+    # Keep the normal compiler optimizations, then shrink the final WASM.
+    # Let Emscripten manage feature flags, source maps and JS/WASM consistency.
+    "$<$<NOT:$<CONFIG:Debug>>:-sBINARYEN_EXTRA_PASSES=-Oz>"
     "-sMODULARIZE=1"
     "-sEXPORT_ES6=1"
     "-sEXPORT_NAME=cpSatModule"
