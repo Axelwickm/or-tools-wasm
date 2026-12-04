@@ -3,9 +3,11 @@
 A small standalone package for scheduling and optimization, with a simple
 JavaScript and TypeScript API.
 
-CP-SAT solved our employee-scheduling benchmark **49.5× faster with eight workers
-than with one**, with a **1.85 MB Brotli-compressed JSPI WASM binary** — see
-[Performance](#performance).
+- **Parallel solving:** Run with one thread in the browser without special headers.
+  Enable [COOP/COEP headers](https://github.com/Axelwickm/or-tools-wasm/blob/stable/docs/setup.md#browser-requirements)
+  to use multiple solver threads. CP-SAT solved our
+  [employee-scheduling benchmark](#performance) **49.5× faster** with 8 workers versus 1.
+- **Small download:** The CP-SAT JSPI WASM binary is **1.85 MB** with Brotli compression.
 
 [![npm: cp-sat-wasm](https://img.shields.io/npm/v/cp-sat-wasm?logo=npm&label=cp-sat-wasm)](https://www.npmjs.com/package/cp-sat-wasm)
 [![npm: or-tools-wasm](https://img.shields.io/npm/v/or-tools-wasm?logo=npm&label=or-tools-wasm)](https://www.npmjs.com/package/or-tools-wasm)
@@ -16,9 +18,6 @@ than with one**, with a **1.85 MB Brotli-compressed JSPI WASM binary** — see
 ```sh
 npm install cp-sat-wasm
 ```
-
-Works in the browser without special headers; enable
-[COOP/COEP headers](https://github.com/Axelwickm/or-tools-wasm/blob/stable/docs/setup.md#browser-requirements) for multithreaded solving.
 
 [**Main repository**](https://github.com/Axelwickm/or-tools-wasm) · [Documentation](https://github.com/Axelwickm/or-tools-wasm/blob/main/docs/README.md) · [Full library on npm](https://www.npmjs.com/package/or-tools-wasm) · [Google OR-Tools](https://github.com/google/or-tools)
 

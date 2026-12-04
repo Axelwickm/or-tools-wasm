@@ -130,13 +130,12 @@ if (!parentPort) {
   throw new Error('${label} worker bridge must run inside a Node worker thread.');
 }
 
-Object.assign(globalThis, { self: globalThis });
-
-if (typeof globalThis.postMessage !== 'function') {
-  globalThis.postMessage = parentPort.postMessage.bind(parentPort);
-}
+// Keep the solver handler off globalThis.onmessage: runtimes exposing both
+// worker APIs can otherwise deliver a message there and through parentPort.
+const scope = { onmessage: null, postMessage: parentPort.postMessage.bind(parentPort) };
+Object.assign(globalThis, { self: scope });
 parentPort.on('message', (message) => {
-  globalThis.onmessage?.({ data: message });
+  scope.onmessage?.({ data: message });
 });
 
 await import('./worker_runtime.js');
