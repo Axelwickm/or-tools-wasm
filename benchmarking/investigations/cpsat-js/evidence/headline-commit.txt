@@ -1,0 +1,34 @@
+commit 2276de5ffb218dda33bf471b423a1e523c902ace
+Author:     owen-lacey <owenlacey28@gmail.com>
+AuthorDate: Mon Jul 27 22:19:29 2026 +0100
+Commit:     owen-lacey <owenlacey28@gmail.com>
+CommitDate: Mon Jul 27 22:19:29 2026 +0100
+
+    feat: multi-threaded WASM build with automatic variant selection
+    
+    CP-SAT's speed comes from its parallel subsolver portfolio, which the
+    single-threaded WASM could not run at all — numWorkers > 1 aborted the
+    process. Enabling Emscripten pthreads makes the same model solve ~15x
+    faster for an identical answer (512-variable model: 4717ms -> 431ms,
+    both OPTIMAL obj=9529).
+    
+    The portfolio is chosen by worker count rather than being a parallelism
+    dial, so the gain holds even pinned to a single core, and 2-4 workers are
+    measurably slower than 1. Default numWorkers is now 8; the portable build
+    clamps to 1 rather than to some lower count.
+    
+    The threaded binary allocates shared memory and so requires
+    SharedArrayBuffer, which browsers only expose under cross-origin
+    isolation. Both variants are therefore built and selected by conditional
+    exports: node -> threaded, browser/default -> portable. Bare imports are
+    unchanged for every existing consumer, so this is purely additive.
+    
+    - CMakeLists: CPSAT_THREADS option; -pthread applied globally before
+      FetchContent so OR-Tools, abseil and protobuf share the threading ABI
+    - PTHREAD_POOL_SIZE pre-spawns the pool; CP-SAT creates its portfolio
+      synchronously inside solve() and never yields, so on-demand thread
+      creation would deadlock
+    - build.sh: builds both variants into separate trees (-pthread changes
+      codegen for the whole dependency tree, so one configure cannot do both)
+    - each entry point references a single literal WASM path, so a bundler
+      emits only the variant it resolves

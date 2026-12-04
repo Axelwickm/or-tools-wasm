@@ -31,6 +31,12 @@ WEB_IMAGE="ortools-wasm-bench-web-chromium"
 FIREFOX_IMAGE="ortools-wasm-bench-web-firefox"
 WEBKIT_IMAGE="ortools-wasm-bench-web-webkit"
 
+# Optional affinity keeps comparisons on the same physical CPU cores.
+DOCKER_RUN_OPTIONS=()
+if [[ -n "${BENCH_CPUSET:-}" ]]; then
+  DOCKER_RUN_OPTIONS+=(--cpuset-cpus "${BENCH_CPUSET}")
+fi
+
 BENCHMARK_CONTAINER_LABEL="org.or-tools-wasm.benchmark.run=1"
 RUN_CONTAINER_NAMES=(
   "ortools-wasm-bench-run-native-python"
@@ -113,49 +119,49 @@ docker build -f "${ROOT}/benchmarking/docker/web-chromium.Dockerfile" -t "${WEB_
 docker build -f "${ROOT}/benchmarking/docker/web-firefox.Dockerfile" -t "${FIREFOX_IMAGE}" "${ROOT}"
 docker build -f "${ROOT}/benchmarking/docker/web-webkit.Dockerfile" -t "${WEBKIT_IMAGE}" "${ROOT}"
 
-docker run --rm \
+docker run --rm "${DOCKER_RUN_OPTIONS[@]}" \
   --name "ortools-wasm-bench-run-native-python" \
   --label "${BENCHMARK_CONTAINER_LABEL}" \
   -e BENCH_GIT_SHA="${GIT_SHA}" \
   -v "${RESULTS_DIR}:/results" \
   "${PYTHON_IMAGE}" --out /results/native-python.csv
 
-docker run --rm \
+docker run --rm "${DOCKER_RUN_OPTIONS[@]}" \
   --name "ortools-wasm-bench-run-wasm-node" \
   --label "${BENCHMARK_CONTAINER_LABEL}" \
   -e BENCH_GIT_SHA="${GIT_SHA}" \
   -v "${RESULTS_DIR}:/results" \
   "${NODE_IMAGE}" --out /results/wasm-node.csv
 
-docker run --rm \
+docker run --rm "${DOCKER_RUN_OPTIONS[@]}" \
   --name "ortools-wasm-bench-run-wasm-deno" \
   --label "${BENCHMARK_CONTAINER_LABEL}" \
   -e BENCH_GIT_SHA="${GIT_SHA}" \
   -v "${RESULTS_DIR}:/results" \
   "${DENO_IMAGE}" --out /results/wasm-deno.csv
 
-docker run --rm \
+docker run --rm "${DOCKER_RUN_OPTIONS[@]}" \
   --name "ortools-wasm-bench-run-wasm-bun" \
   --label "${BENCHMARK_CONTAINER_LABEL}" \
   -e BENCH_GIT_SHA="${GIT_SHA}" \
   -v "${RESULTS_DIR}:/results" \
   "${BUN_IMAGE}" --out /results/wasm-bun.csv
 
-docker run --rm \
+docker run --rm "${DOCKER_RUN_OPTIONS[@]}" \
   --name "ortools-wasm-bench-run-web-chromium" \
   --label "${BENCHMARK_CONTAINER_LABEL}" \
   -e BENCH_GIT_SHA="${GIT_SHA}" \
   -v "${RESULTS_DIR}:/results" \
   "${WEB_IMAGE}" --out /results/web-chromium.csv
 
-docker run --rm \
+docker run --rm "${DOCKER_RUN_OPTIONS[@]}" \
   --name "ortools-wasm-bench-run-web-firefox" \
   --label "${BENCHMARK_CONTAINER_LABEL}" \
   -e BENCH_GIT_SHA="${GIT_SHA}" \
   -v "${RESULTS_DIR}:/results" \
   "${FIREFOX_IMAGE}" --out /results/web-firefox.csv
 
-docker run --rm \
+docker run --rm "${DOCKER_RUN_OPTIONS[@]}" \
   --name "ortools-wasm-bench-run-web-webkit" \
   --label "${BENCHMARK_CONTAINER_LABEL}" \
   -e BENCH_GIT_SHA="${GIT_SHA}" \

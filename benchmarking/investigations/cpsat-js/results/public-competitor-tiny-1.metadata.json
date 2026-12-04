@@ -1,0 +1,21 @@
+{
+  "time": 1796406592.5758727,
+  "command": [
+    "taskset",
+    "-c",
+    "0,2,4,6,8,10,12,14",
+    "node",
+    "/home/axel/own/or-tools-wasm/benchmarking/investigations/cpsat-js/public_runner.mjs",
+    "competitor",
+    "tiny",
+    "1",
+    "50"
+  ],
+  "overrides": {},
+  "load": [
+    4.8310546875,
+    4.37255859375,
+    5.6513671875
+  ],
+  "override_hashes": {}
+}

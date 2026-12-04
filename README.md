@@ -4,6 +4,10 @@ Build schedules, optimize delivery routes, and solve assignment and packing prob
 in TypeScript or JavaScript. Run Google OR-Tools in the browser with multithreaded
 WebAssembly, in Node.js, or on a native server through the same API.
 
+CP-SAT solved our employee-scheduling benchmark **49.5× faster with eight workers
+than with one**, with a **1.85 MB Brotli-compressed JSPI WASM binary** — see
+[Performance](docs/solvers/cp-sat/README.md#performance).
+
 [![GitHub](https://img.shields.io/badge/GitHub-or--tools--wasm-181717?logo=github)](https://github.com/Axelwickm/or-tools-wasm)
 [![npm](https://img.shields.io/npm/v/or-tools-wasm?logo=npm&label=npm)](https://www.npmjs.com/package/or-tools-wasm)
 
@@ -37,6 +41,9 @@ WebAssembly, in Node.js, or on a native server through the same API.
 ```sh
 npm install or-tools-wasm
 ```
+
+All solvers work in the browser without special headers; enable
+[COOP/COEP headers](docs/setup.md#browser-requirements) for multithreaded solving.
 
 **[Documentation](docs/README.md)** · **[Try the examples](https://axelwickman.com/or-tools-wasm)** · Used in [PragmaPlanner](https://pragmaplanner.com/?utm_source=or-tools-wasm&utm_medium=readme&utm_campaign=used_in).
 

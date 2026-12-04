@@ -1,0 +1,617 @@
+{
+  "staging": "/tmp/cpsat-size-JwaAdt",
+  "assets": {
+    "ours-jspi-wasm": {
+      "path": "/home/axel/own/or-tools-wasm/javascript/build/javascript/wasm/cp_sat_runtime.wasm",
+      "raw": 7249550,
+      "gzip9": 2663583,
+      "brotli11": 1845544
+    },
+    "ours-asyncify-wasm": {
+      "path": "/home/axel/own/or-tools-wasm/javascript/build/javascript/wasm/cp_sat_runtime_asyncify.wasm",
+      "raw": 11456796,
+      "gzip9": 3812478,
+      "brotli11": 2581898
+    },
+    "ours-jspi-browser-glue": {
+      "path": "/home/axel/own/or-tools-wasm/javascript/build/javascript/wasm/cp_sat_runtime.js",
+      "raw": 99925,
+      "gzip9": 26060,
+      "brotli11": 22936
+    },
+    "ours-asyncify-browser-glue": {
+      "path": "/home/axel/own/or-tools-wasm/javascript/build/javascript/wasm/cp_sat_runtime_asyncify.js",
+      "raw": 103865,
+      "gzip9": 27155,
+      "brotli11": 23895
+    },
+    "ours-browser-api": {
+      "path": "/home/axel/own/or-tools-wasm/javascript/build/javascript/browser/cp-sat.js",
+      "raw": 684212,
+      "gzip9": 149883,
+      "brotli11": 124932
+    },
+    "ours-node-api": {
+      "path": "/home/axel/own/or-tools-wasm/javascript/build/javascript/node/cp-sat.js",
+      "raw": 731676,
+      "gzip9": 153503,
+      "brotli11": 127671
+    },
+    "ours-browser-worker": {
+      "path": "/home/axel/own/or-tools-wasm/javascript/build/javascript/browser/cp_sat/worker.js",
+      "raw": 165114,
+      "gzip9": 35142,
+      "brotli11": 30223
+    },
+    "ours-jspi-node-glue": {
+      "path": "/home/axel/own/or-tools-wasm/javascript/build/javascript/node-wasm/cp_sat_runtime_node.js",
+      "raw": 102802,
+      "gzip9": 27083,
+      "brotli11": 23862
+    },
+    "competitor-threaded-wasm": {
+      "path": "/tmp/cpsat-js-published/build/threaded/cpsat.wasm",
+      "raw": 6152845,
+      "gzip9": 2234504,
+      "brotli11": 1521340
+    },
+    "competitor-portable-wasm": {
+      "path": "/tmp/cpsat-js-published/build/portable/cpsat.wasm",
+      "raw": 6132693,
+      "gzip9": 2227637,
+      "brotli11": 1517292
+    },
+    "competitor-threaded-glue": {
+      "path": "/tmp/cpsat-js-published/build/threaded/cpsat.mjs",
+      "raw": 85303,
+      "gzip9": 23667,
+      "brotli11": 20927
+    },
+    "competitor-portable-glue": {
+      "path": "/tmp/cpsat-js-published/build/portable/cpsat.mjs",
+      "raw": 68069,
+      "gzip9": 19499,
+      "brotli11": 17378
+    }
+  },
+  "imports": {
+    "ours": {
+      "files": [
+        {
+          "path": "/home/axel/own/or-tools-wasm/javascript/build/javascript/browser/cp-sat.js",
+          "raw": 684212,
+          "gzip9": 149883,
+          "brotli11": 124932
+        },
+        {
+          "path": "/home/axel/own/or-tools-wasm/javascript/build/javascript/browser/runtime/cp_sat.js",
+          "raw": 676,
+          "gzip9": 263,
+          "brotli11": 227
+        },
+        {
+          "path": "/home/axel/own/or-tools-wasm/javascript/build/javascript/browser/runtime_loader.js",
+          "raw": 1184,
+          "gzip9": 545,
+          "brotli11": 470
+        },
+        {
+          "path": "/home/axel/own/or-tools-wasm/javascript/build/javascript/browser/browser_threading.js",
+          "raw": 1112,
+          "gzip9": 570,
+          "brotli11": 477
+        },
+        {
+          "path": "/home/axel/own/or-tools-wasm/javascript/build/javascript/browser/runtime_loader_core.js",
+          "raw": 2363,
+          "gzip9": 879,
+          "brotli11": 763
+        }
+      ],
+      "raw": 689547,
+      "gzip9": 152140,
+      "brotli11": 126869
+    },
+    "competitor": {
+      "files": [
+        {
+          "path": "/tmp/cpsat-js-published/dist/index.portable.js",
+          "raw": 875,
+          "gzip9": 561,
+          "brotli11": 460
+        },
+        {
+          "path": "/tmp/cpsat-js-published/dist/solver/cp-solver.js",
+          "raw": 6242,
+          "gzip9": 2093,
+          "brotli11": 1798
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/index.js",
+          "raw": 1192,
+          "gzip9": 559,
+          "brotli11": 416
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/types.js",
+          "raw": 616,
+          "gzip9": 405,
+          "brotli11": 280
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/is-message.js",
+          "raw": 1077,
+          "gzip9": 595,
+          "brotli11": 426
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/create.js",
+          "raw": 9141,
+          "gzip9": 2624,
+          "brotli11": 2212
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/descriptors.js",
+          "raw": 2381,
+          "gzip9": 1021,
+          "brotli11": 769
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/reflect/scalar.js",
+          "raw": 3382,
+          "gzip9": 1282,
+          "brotli11": 1012
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/proto-int64.js",
+          "raw": 4345,
+          "gzip9": 1221,
+          "brotli11": 984
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wire/varint.js",
+          "raw": 11586,
+          "gzip9": 3892,
+          "brotli11": 3192
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/reflect/guard.js",
+          "raw": 2919,
+          "gzip9": 912,
+          "brotli11": 717
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/reflect/unsafe.js",
+          "raw": 4457,
+          "gzip9": 1409,
+          "brotli11": 1163
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/wrappers.js",
+          "raw": 1315,
+          "gzip9": 643,
+          "brotli11": 471
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/clone.js",
+          "raw": 2166,
+          "gzip9": 937,
+          "brotli11": 731
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/reflect/reflect.js",
+          "raw": 17417,
+          "gzip9": 3767,
+          "brotli11": 3258
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/reflect/reflect-check.js",
+          "raw": 9146,
+          "gzip9": 2058,
+          "brotli11": 1726
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/reflect/error.js",
+          "raw": 1106,
+          "gzip9": 614,
+          "brotli11": 436
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wire/binary-encoding.js",
+          "raw": 15763,
+          "gzip9": 3784,
+          "brotli11": 3211
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wire/text-encoding.js",
+          "raw": 1858,
+          "gzip9": 850,
+          "brotli11": 628
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/equals.js",
+          "raw": 7052,
+          "gzip9": 1823,
+          "brotli11": 1522
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/index.js",
+          "raw": 1546,
+          "gzip9": 549,
+          "brotli11": 403
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/timestamp.js",
+          "raw": 1799,
+          "gzip9": 752,
+          "brotli11": 601
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/timestamp_pb.js",
+          "raw": 1394,
+          "gzip9": 796,
+          "brotli11": 627
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/file.js",
+          "raw": 1625,
+          "gzip9": 840,
+          "brotli11": 663
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wire/base64-encoding.js",
+          "raw": 5268,
+          "gzip9": 1809,
+          "brotli11": 1484
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/descriptor_pb.js",
+          "raw": 63190,
+          "gzip9": 9196,
+          "brotli11": 7621
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/boot.js",
+          "raw": 4513,
+          "gzip9": 1444,
+          "brotli11": 1168
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/restore-json-names.js",
+          "raw": 988,
+          "gzip9": 577,
+          "brotli11": 427
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/reflect/names.js",
+          "raw": 3365,
+          "gzip9": 1355,
+          "brotli11": 1071
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/registry.js",
+          "raw": 32648,
+          "gzip9": 7222,
+          "brotli11": 6301
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wire/text-format.js",
+          "raw": 7075,
+          "gzip9": 1505,
+          "brotli11": 1264
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/reflect/nested-types.js",
+          "raw": 2989,
+          "gzip9": 1132,
+          "brotli11": 900
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/message.js",
+          "raw": 800,
+          "gzip9": 517,
+          "brotli11": 355
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/enum.js",
+          "raw": 1240,
+          "gzip9": 693,
+          "brotli11": 519
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/from-binary.js",
+          "raw": 8386,
+          "gzip9": 2258,
+          "brotli11": 1902
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/duration.js",
+          "raw": 1530,
+          "gzip9": 759,
+          "brotli11": 602
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/duration_pb.js",
+          "raw": 1383,
+          "gzip9": 810,
+          "brotli11": 652
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/any.js",
+          "raw": 2319,
+          "gzip9": 988,
+          "brotli11": 786
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/any_pb.js",
+          "raw": 1322,
+          "gzip9": 774,
+          "brotli11": 615
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/to-binary.js",
+          "raw": 6948,
+          "gzip9": 1791,
+          "brotli11": 1519
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/api_pb.js",
+          "raw": 2600,
+          "gzip9": 1209,
+          "brotli11": 1035
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/source_context_pb.js",
+          "raw": 1422,
+          "gzip9": 814,
+          "brotli11": 664
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/type_pb.js",
+          "raw": 9615,
+          "gzip9": 2756,
+          "brotli11": 2347
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/cpp_features_pb.js",
+          "raw": 3222,
+          "gzip9": 1452,
+          "brotli11": 1246
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/extension.js",
+          "raw": 946,
+          "gzip9": 585,
+          "brotli11": 423
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/empty_pb.js",
+          "raw": 1305,
+          "gzip9": 761,
+          "brotli11": 603
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/field_mask_pb.js",
+          "raw": 1376,
+          "gzip9": 796,
+          "brotli11": 638
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/go_features_pb.js",
+          "raw": 4706,
+          "gzip9": 1829,
+          "brotli11": 1558
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/java_features_pb.js",
+          "raw": 6264,
+          "gzip9": 2251,
+          "brotli11": 1930
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/struct_pb.js",
+          "raw": 2971,
+          "gzip9": 1314,
+          "brotli11": 1127
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/wrappers_pb.js",
+          "raw": 3395,
+          "gzip9": 1061,
+          "brotli11": 873
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wkt/gen/google/protobuf/compiler/plugin_pb.js",
+          "raw": 4321,
+          "gzip9": 1649,
+          "brotli11": 1422
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/extensions.js",
+          "raw": 6452,
+          "gzip9": 2056,
+          "brotli11": 1716
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/fields.js",
+          "raw": 1471,
+          "gzip9": 736,
+          "brotli11": 566
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/to-json.js",
+          "raw": 14994,
+          "gzip9": 3846,
+          "brotli11": 3282
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wire/index.js",
+          "raw": 788,
+          "gzip9": 453,
+          "brotli11": 319
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/wire/size-delimited.js",
+          "raw": 6850,
+          "gzip9": 2263,
+          "brotli11": 1901
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/from-json.js",
+          "raw": 22515,
+          "gzip9": 5126,
+          "brotli11": 4454
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/merge.js",
+          "raw": 2478,
+          "gzip9": 1016,
+          "brotli11": 798
+        },
+        {
+          "path": "/tmp/cpsat-js-published/dist/generated/cp_model_pb.js",
+          "raw": 23197,
+          "gzip9": 5804,
+          "brotli11": 5040
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/index.js",
+          "raw": 893,
+          "gzip9": 463,
+          "brotli11": 323
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/embed.js",
+          "raw": 8768,
+          "gzip9": 2363,
+          "brotli11": 1984
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/service.js",
+          "raw": 808,
+          "gzip9": 515,
+          "brotli11": 357
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/symbols.js",
+          "raw": 4329,
+          "gzip9": 942,
+          "brotli11": 755
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/scalar.js",
+          "raw": 2105,
+          "gzip9": 723,
+          "brotli11": 559
+        },
+        {
+          "path": "/tmp/cpsat-js-published/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/types.js",
+          "raw": 738,
+          "gzip9": 462,
+          "brotli11": 317
+        },
+        {
+          "path": "/tmp/cpsat-js-published/dist/generated/sat_parameters_pb.js",
+          "raw": 40322,
+          "gzip9": 13120,
+          "brotli11": 11427
+        },
+        {
+          "path": "/tmp/cpsat-js-published/dist/index.js",
+          "raw": 429,
+          "gzip9": 207,
+          "brotli11": 176
+        },
+        {
+          "path": "/tmp/cpsat-js-published/dist/model/cp-model.js",
+          "raw": 7736,
+          "gzip9": 2091,
+          "brotli11": 1831
+        },
+        {
+          "path": "/tmp/cpsat-js-published/dist/model/int-var.js",
+          "raw": 2754,
+          "gzip9": 711,
+          "brotli11": 621
+        },
+        {
+          "path": "/tmp/cpsat-js-published/dist/model/linear-expr.js",
+          "raw": 4360,
+          "gzip9": 1067,
+          "brotli11": 922
+        },
+        {
+          "path": "/tmp/cpsat-js-published/dist/model/interval-var.js",
+          "raw": 536,
+          "gzip9": 297,
+          "brotli11": 244
+        },
+        {
+          "path": "/tmp/cpsat-js-published/dist/model/constraint.js",
+          "raw": 588,
+          "gzip9": 330,
+          "brotli11": 289
+        },
+        {
+          "path": "/tmp/cpsat-js-published/dist/model/domain.js",
+          "raw": 1379,
+          "gzip9": 533,
+          "brotli11": 463
+        }
+      ],
+      "raw": 450997,
+      "gzip9": 128418,
+      "brotli11": 107102
+    }
+  },
+  "tarballs": {
+    "ours": "/tmp/cpsat-size-JwaAdt/cp-sat.tgz",
+    "full": "/tmp/cpsat-size-JwaAdt/or-tools-wasm-2.2.0.tgz",
+    "competitor": "/tmp/cpsat-js-1.5.1.tgz"
+  },
+  "packages": {
+    "ours": {
+      "name": "cp-sat-wasm",
+      "version": "2.2.0",
+      "packed": 7259630,
+      "unpacked": 21865085,
+      "files": 36,
+      "dependencies": {
+        "@bufbuild/protobuf": "^2.17.0",
+        "long": "^5.3.2",
+        "protobufjs": "^8.8.1"
+      },
+      "sha256": "e9ba838793c5480ff483b1f23ebe81f99f07566c2b05a6ce854d17b11ebd1433",
+      "wasm_bytes": 18706346,
+      "map_bytes": 761920
+    },
+    "full": {
+      "name": "or-tools-wasm",
+      "version": "2.2.0",
+      "packed": 57704420,
+      "unpacked": 180294440,
+      "files": 239,
+      "dependencies": {
+        "@bufbuild/protobuf": "^2.17.0",
+        "long": "^5.3.2",
+        "protobufjs": "^8.8.1"
+      },
+      "sha256": "6e2176cefda63a7a639daf7dcccf192953330446256e062db82821a3db0bc9ef",
+      "wasm_bytes": 157420271,
+      "map_bytes": 5485421
+    },
+    "competitor": {
+      "name": "cpsat-js",
+      "version": "1.5.1",
+      "packed": 4600770,
+      "unpacked": 12820420,
+      "files": 59,
+      "dependencies": {
+        "@bufbuild/protobuf": "^2.3.0"
+      },
+      "sha256": "c72b4638a17259027ce11b1a1ec531492399b2fb45edc742ffb96643ad1d8f50",
+      "wasm_bytes": 12285538,
+      "map_bytes": 68534
+    }
+  }
+}

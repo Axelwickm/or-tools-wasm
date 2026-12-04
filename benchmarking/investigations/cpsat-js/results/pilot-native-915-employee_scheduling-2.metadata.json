@@ -1,0 +1,19 @@
+{
+  "time": 1796404452.5652416,
+  "load": [
+    6.13232421875,
+    4.36328125,
+    3.5810546875
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "0,2,4,6,8,10,12,14",
+    "/tmp/cpsat-native-915/bin/python",
+    "/home/axel/own/or-tools-wasm/benchmarking/investigations/cpsat-js/native_runner.py",
+    "employee_scheduling",
+    "2",
+    "0",
+    "0"
+  ]
+}

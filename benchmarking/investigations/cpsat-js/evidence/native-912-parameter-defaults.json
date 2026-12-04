@@ -1,0 +1,1046 @@
+{
+  "name": {
+    "field": 171,
+    "default": ""
+  },
+  "preferred_variable_order": {
+    "field": 1,
+    "default": "0"
+  },
+  "initial_polarity": {
+    "field": 2,
+    "default": "1"
+  },
+  "use_phase_saving": {
+    "field": 44,
+    "default": "True"
+  },
+  "polarity_rephase_increment": {
+    "field": 168,
+    "default": "1000"
+  },
+  "polarity_exploit_ls_hints": {
+    "field": 309,
+    "default": "False"
+  },
+  "random_polarity_ratio": {
+    "field": 45,
+    "default": "0.0"
+  },
+  "random_branches_ratio": {
+    "field": 32,
+    "default": "0.0"
+  },
+  "use_erwa_heuristic": {
+    "field": 75,
+    "default": "False"
+  },
+  "initial_variables_activity": {
+    "field": 76,
+    "default": "0.0"
+  },
+  "also_bump_variables_in_conflict_reasons": {
+    "field": 77,
+    "default": "False"
+  },
+  "minimization_algorithm": {
+    "field": 4,
+    "default": "2"
+  },
+  "binary_minimization_algorithm": {
+    "field": 34,
+    "default": "1"
+  },
+  "subsumption_during_conflict_analysis": {
+    "field": 56,
+    "default": "True"
+  },
+  "clause_cleanup_period": {
+    "field": 11,
+    "default": "10000"
+  },
+  "clause_cleanup_target": {
+    "field": 13,
+    "default": "0"
+  },
+  "clause_cleanup_ratio": {
+    "field": 190,
+    "default": "0.5"
+  },
+  "clause_cleanup_protection": {
+    "field": 58,
+    "default": "0"
+  },
+  "clause_cleanup_lbd_bound": {
+    "field": 59,
+    "default": "5"
+  },
+  "clause_cleanup_ordering": {
+    "field": 60,
+    "default": "0"
+  },
+  "pb_cleanup_increment": {
+    "field": 46,
+    "default": "200"
+  },
+  "pb_cleanup_ratio": {
+    "field": 47,
+    "default": "0.5"
+  },
+  "variable_activity_decay": {
+    "field": 15,
+    "default": "0.8"
+  },
+  "max_variable_activity_value": {
+    "field": 16,
+    "default": "1e+100"
+  },
+  "glucose_max_decay": {
+    "field": 22,
+    "default": "0.95"
+  },
+  "glucose_decay_increment": {
+    "field": 23,
+    "default": "0.01"
+  },
+  "glucose_decay_increment_period": {
+    "field": 24,
+    "default": "5000"
+  },
+  "clause_activity_decay": {
+    "field": 17,
+    "default": "0.999"
+  },
+  "max_clause_activity_value": {
+    "field": 18,
+    "default": "1e+20"
+  },
+  "default_restart_algorithms": {
+    "field": 70,
+    "default": "LUBY_RESTART,LBD_MOVING_AVERAGE_RESTART,DL_MOVING_AVERAGE_RESTART"
+  },
+  "restart_period": {
+    "field": 30,
+    "default": "50"
+  },
+  "restart_running_window_size": {
+    "field": 62,
+    "default": "50"
+  },
+  "restart_dl_average_ratio": {
+    "field": 63,
+    "default": "1.0"
+  },
+  "restart_lbd_average_ratio": {
+    "field": 71,
+    "default": "1.0"
+  },
+  "use_blocking_restart": {
+    "field": 64,
+    "default": "False"
+  },
+  "blocking_restart_window_size": {
+    "field": 65,
+    "default": "5000"
+  },
+  "blocking_restart_multiplier": {
+    "field": 66,
+    "default": "1.4"
+  },
+  "num_conflicts_before_strategy_changes": {
+    "field": 68,
+    "default": "0"
+  },
+  "strategy_change_increase_ratio": {
+    "field": 69,
+    "default": "0.0"
+  },
+  "max_time_in_seconds": {
+    "field": 36,
+    "default": "inf"
+  },
+  "max_deterministic_time": {
+    "field": 67,
+    "default": "inf"
+  },
+  "max_num_deterministic_batches": {
+    "field": 291,
+    "default": "0"
+  },
+  "max_number_of_conflicts": {
+    "field": 37,
+    "default": "9223372036854775807"
+  },
+  "max_memory_in_mb": {
+    "field": 40,
+    "default": "10000"
+  },
+  "absolute_gap_limit": {
+    "field": 159,
+    "default": "0.0001"
+  },
+  "relative_gap_limit": {
+    "field": 160,
+    "default": "0.0"
+  },
+  "random_seed": {
+    "field": 31,
+    "default": "1"
+  },
+  "permute_variable_randomly": {
+    "field": 178,
+    "default": "False"
+  },
+  "permute_presolve_constraint_order": {
+    "field": 179,
+    "default": "False"
+  },
+  "use_absl_random": {
+    "field": 180,
+    "default": "False"
+  },
+  "log_search_progress": {
+    "field": 41,
+    "default": "False"
+  },
+  "log_subsolver_statistics": {
+    "field": 189,
+    "default": "False"
+  },
+  "log_prefix": {
+    "field": 185,
+    "default": ""
+  },
+  "log_to_stdout": {
+    "field": 186,
+    "default": "True"
+  },
+  "log_to_response": {
+    "field": 187,
+    "default": "False"
+  },
+  "use_pb_resolution": {
+    "field": 43,
+    "default": "False"
+  },
+  "minimize_reduction_during_pb_resolution": {
+    "field": 48,
+    "default": "False"
+  },
+  "count_assumption_levels_in_lbd": {
+    "field": 49,
+    "default": "True"
+  },
+  "presolve_bve_threshold": {
+    "field": 54,
+    "default": "500"
+  },
+  "presolve_bve_clause_weight": {
+    "field": 55,
+    "default": "3"
+  },
+  "probing_deterministic_time_limit": {
+    "field": 226,
+    "default": "1.0"
+  },
+  "presolve_probing_deterministic_time_limit": {
+    "field": 57,
+    "default": "30.0"
+  },
+  "presolve_blocked_clause": {
+    "field": 88,
+    "default": "True"
+  },
+  "presolve_use_bva": {
+    "field": 72,
+    "default": "True"
+  },
+  "presolve_bva_threshold": {
+    "field": 73,
+    "default": "1"
+  },
+  "max_presolve_iterations": {
+    "field": 138,
+    "default": "3"
+  },
+  "cp_model_presolve": {
+    "field": 86,
+    "default": "True"
+  },
+  "cp_model_probing_level": {
+    "field": 110,
+    "default": "2"
+  },
+  "cp_model_use_sat_presolve": {
+    "field": 93,
+    "default": "True"
+  },
+  "remove_fixed_variables_early": {
+    "field": 310,
+    "default": "True"
+  },
+  "detect_table_with_cost": {
+    "field": 216,
+    "default": "False"
+  },
+  "table_compression_level": {
+    "field": 217,
+    "default": "2"
+  },
+  "expand_alldiff_constraints": {
+    "field": 170,
+    "default": "False"
+  },
+  "expand_reservoir_constraints": {
+    "field": 182,
+    "default": "True"
+  },
+  "expand_reservoir_using_circuit": {
+    "field": 288,
+    "default": "False"
+  },
+  "encode_cumulative_as_reservoir": {
+    "field": 287,
+    "default": "False"
+  },
+  "max_lin_max_size_for_expansion": {
+    "field": 280,
+    "default": "0"
+  },
+  "disable_constraint_expansion": {
+    "field": 181,
+    "default": "False"
+  },
+  "encode_complex_linear_constraint_with_integer": {
+    "field": 223,
+    "default": "False"
+  },
+  "merge_no_overlap_work_limit": {
+    "field": 145,
+    "default": "1000000000000.0"
+  },
+  "merge_at_most_one_work_limit": {
+    "field": 146,
+    "default": "100000000.0"
+  },
+  "presolve_substitution_level": {
+    "field": 147,
+    "default": "1"
+  },
+  "presolve_extract_integer_enforcement": {
+    "field": 174,
+    "default": "False"
+  },
+  "presolve_inclusion_work_limit": {
+    "field": 201,
+    "default": "100000000"
+  },
+  "ignore_names": {
+    "field": 202,
+    "default": "True"
+  },
+  "infer_all_diffs": {
+    "field": 233,
+    "default": "True"
+  },
+  "find_big_linear_overlap": {
+    "field": 234,
+    "default": "True"
+  },
+  "use_sat_inprocessing": {
+    "field": 163,
+    "default": "True"
+  },
+  "inprocessing_dtime_ratio": {
+    "field": 273,
+    "default": "0.2"
+  },
+  "inprocessing_probing_dtime": {
+    "field": 274,
+    "default": "1.0"
+  },
+  "inprocessing_minimization_dtime": {
+    "field": 275,
+    "default": "1.0"
+  },
+  "inprocessing_minimization_use_conflict_analysis": {
+    "field": 297,
+    "default": "True"
+  },
+  "inprocessing_minimization_use_all_orderings": {
+    "field": 298,
+    "default": "False"
+  },
+  "num_workers": {
+    "field": 206,
+    "default": "0"
+  },
+  "num_search_workers": {
+    "field": 100,
+    "default": "0"
+  },
+  "num_full_subsolvers": {
+    "field": 294,
+    "default": "0"
+  },
+  "interleave_search": {
+    "field": 136,
+    "default": "False"
+  },
+  "interleave_batch_size": {
+    "field": 134,
+    "default": "0"
+  },
+  "share_objective_bounds": {
+    "field": 113,
+    "default": "True"
+  },
+  "share_level_zero_bounds": {
+    "field": 114,
+    "default": "True"
+  },
+  "share_binary_clauses": {
+    "field": 203,
+    "default": "True"
+  },
+  "share_glue_clauses": {
+    "field": 285,
+    "default": "False"
+  },
+  "minimize_shared_clauses": {
+    "field": 300,
+    "default": "True"
+  },
+  "debug_postsolve_with_full_solver": {
+    "field": 162,
+    "default": "False"
+  },
+  "debug_max_num_presolve_operations": {
+    "field": 151,
+    "default": "0"
+  },
+  "debug_crash_on_bad_hint": {
+    "field": 195,
+    "default": "False"
+  },
+  "debug_crash_if_presolve_breaks_hint": {
+    "field": 306,
+    "default": "False"
+  },
+  "use_optimization_hints": {
+    "field": 35,
+    "default": "True"
+  },
+  "core_minimization_level": {
+    "field": 50,
+    "default": "2"
+  },
+  "find_multiple_cores": {
+    "field": 84,
+    "default": "True"
+  },
+  "cover_optimization": {
+    "field": 89,
+    "default": "True"
+  },
+  "max_sat_assumption_order": {
+    "field": 51,
+    "default": "0"
+  },
+  "max_sat_reverse_assumption_order": {
+    "field": 52,
+    "default": "False"
+  },
+  "max_sat_stratification": {
+    "field": 53,
+    "default": "1"
+  },
+  "propagation_loop_detection_factor": {
+    "field": 221,
+    "default": "10.0"
+  },
+  "use_precedences_in_disjunctive_constraint": {
+    "field": 74,
+    "default": "True"
+  },
+  "max_size_to_create_precedence_literals_in_disjunctive": {
+    "field": 229,
+    "default": "60"
+  },
+  "use_strong_propagation_in_disjunctive": {
+    "field": 230,
+    "default": "False"
+  },
+  "use_dynamic_precedence_in_disjunctive": {
+    "field": 263,
+    "default": "False"
+  },
+  "use_dynamic_precedence_in_cumulative": {
+    "field": 268,
+    "default": "False"
+  },
+  "use_overload_checker_in_cumulative": {
+    "field": 78,
+    "default": "False"
+  },
+  "use_conservative_scale_overload_checker": {
+    "field": 286,
+    "default": "False"
+  },
+  "use_timetable_edge_finding_in_cumulative": {
+    "field": 79,
+    "default": "False"
+  },
+  "max_num_intervals_for_timetable_edge_finding": {
+    "field": 260,
+    "default": "100"
+  },
+  "use_hard_precedences_in_cumulative": {
+    "field": 215,
+    "default": "False"
+  },
+  "exploit_all_precedences": {
+    "field": 220,
+    "default": "False"
+  },
+  "use_disjunctive_constraint_in_cumulative": {
+    "field": 80,
+    "default": "True"
+  },
+  "use_timetabling_in_no_overlap_2d": {
+    "field": 200,
+    "default": "False"
+  },
+  "use_energetic_reasoning_in_no_overlap_2d": {
+    "field": 213,
+    "default": "False"
+  },
+  "use_area_energetic_reasoning_in_no_overlap_2d": {
+    "field": 271,
+    "default": "False"
+  },
+  "use_try_edge_reasoning_in_no_overlap_2d": {
+    "field": 299,
+    "default": "False"
+  },
+  "max_pairs_pairwise_reasoning_in_no_overlap_2d": {
+    "field": 276,
+    "default": "1250"
+  },
+  "maximum_regions_to_split_in_disconnected_no_overlap_2d": {
+    "field": 315,
+    "default": "0"
+  },
+  "use_dual_scheduling_heuristics": {
+    "field": 214,
+    "default": "True"
+  },
+  "use_all_different_for_circuit": {
+    "field": 311,
+    "default": "False"
+  },
+  "routing_cut_subset_size_for_binary_relation_bound": {
+    "field": 312,
+    "default": "0"
+  },
+  "routing_cut_subset_size_for_tight_binary_relation_bound": {
+    "field": 313,
+    "default": "0"
+  },
+  "routing_cut_dp_effort": {
+    "field": 314,
+    "default": "10000000.0"
+  },
+  "search_branching": {
+    "field": 82,
+    "default": "0"
+  },
+  "hint_conflict_limit": {
+    "field": 153,
+    "default": "10"
+  },
+  "repair_hint": {
+    "field": 167,
+    "default": "False"
+  },
+  "fix_variables_to_their_hinted_value": {
+    "field": 192,
+    "default": "False"
+  },
+  "use_probing_search": {
+    "field": 176,
+    "default": "False"
+  },
+  "use_extended_probing": {
+    "field": 269,
+    "default": "True"
+  },
+  "probing_num_combinations_limit": {
+    "field": 272,
+    "default": "20000"
+  },
+  "use_shaving_in_probing_search": {
+    "field": 204,
+    "default": "True"
+  },
+  "shaving_search_deterministic_time": {
+    "field": 205,
+    "default": "0.001"
+  },
+  "shaving_search_threshold": {
+    "field": 290,
+    "default": "64"
+  },
+  "use_objective_lb_search": {
+    "field": 228,
+    "default": "False"
+  },
+  "use_objective_shaving_search": {
+    "field": 253,
+    "default": "False"
+  },
+  "use_variables_shaving_search": {
+    "field": 289,
+    "default": "False"
+  },
+  "pseudo_cost_reliability_threshold": {
+    "field": 123,
+    "default": "100"
+  },
+  "optimize_with_core": {
+    "field": 83,
+    "default": "False"
+  },
+  "optimize_with_lb_tree_search": {
+    "field": 188,
+    "default": "False"
+  },
+  "save_lp_basis_in_lb_tree_search": {
+    "field": 284,
+    "default": "False"
+  },
+  "binary_search_num_conflicts": {
+    "field": 99,
+    "default": "-1"
+  },
+  "optimize_with_max_hs": {
+    "field": 85,
+    "default": "False"
+  },
+  "use_feasibility_jump": {
+    "field": 265,
+    "default": "True"
+  },
+  "use_ls_only": {
+    "field": 240,
+    "default": "False"
+  },
+  "feasibility_jump_decay": {
+    "field": 242,
+    "default": "0.95"
+  },
+  "feasibility_jump_linearization_level": {
+    "field": 257,
+    "default": "2"
+  },
+  "feasibility_jump_restart_factor": {
+    "field": 258,
+    "default": "1"
+  },
+  "feasibility_jump_batch_dtime": {
+    "field": 292,
+    "default": "0.1"
+  },
+  "feasibility_jump_var_randomization_probability": {
+    "field": 247,
+    "default": "0.05"
+  },
+  "feasibility_jump_var_perburbation_range_ratio": {
+    "field": 248,
+    "default": "0.2"
+  },
+  "feasibility_jump_enable_restarts": {
+    "field": 250,
+    "default": "True"
+  },
+  "feasibility_jump_max_expanded_constraint_size": {
+    "field": 264,
+    "default": "500"
+  },
+  "num_violation_ls": {
+    "field": 244,
+    "default": "0"
+  },
+  "violation_ls_perturbation_period": {
+    "field": 249,
+    "default": "100"
+  },
+  "violation_ls_compound_move_probability": {
+    "field": 259,
+    "default": "0.5"
+  },
+  "shared_tree_num_workers": {
+    "field": 235,
+    "default": "0"
+  },
+  "use_shared_tree_search": {
+    "field": 236,
+    "default": "False"
+  },
+  "shared_tree_worker_min_restarts_per_subtree": {
+    "field": 282,
+    "default": "1"
+  },
+  "shared_tree_worker_enable_trail_sharing": {
+    "field": 295,
+    "default": "True"
+  },
+  "shared_tree_worker_enable_phase_sharing": {
+    "field": 304,
+    "default": "True"
+  },
+  "shared_tree_open_leaves_per_worker": {
+    "field": 281,
+    "default": "2.0"
+  },
+  "shared_tree_max_nodes_per_worker": {
+    "field": 238,
+    "default": "10000"
+  },
+  "shared_tree_split_strategy": {
+    "field": 239,
+    "default": "0"
+  },
+  "shared_tree_balance_tolerance": {
+    "field": 305,
+    "default": "1"
+  },
+  "enumerate_all_solutions": {
+    "field": 87,
+    "default": "False"
+  },
+  "keep_all_feasible_solutions_in_presolve": {
+    "field": 173,
+    "default": "False"
+  },
+  "fill_tightened_domains_in_response": {
+    "field": 132,
+    "default": "False"
+  },
+  "fill_additional_solutions_in_response": {
+    "field": 194,
+    "default": "False"
+  },
+  "instantiate_all_variables": {
+    "field": 106,
+    "default": "True"
+  },
+  "auto_detect_greater_than_at_least_one_of": {
+    "field": 95,
+    "default": "True"
+  },
+  "stop_after_first_solution": {
+    "field": 98,
+    "default": "False"
+  },
+  "stop_after_presolve": {
+    "field": 149,
+    "default": "False"
+  },
+  "stop_after_root_propagation": {
+    "field": 252,
+    "default": "False"
+  },
+  "lns_initial_difficulty": {
+    "field": 307,
+    "default": "0.5"
+  },
+  "lns_initial_deterministic_limit": {
+    "field": 308,
+    "default": "0.1"
+  },
+  "use_lns": {
+    "field": 283,
+    "default": "True"
+  },
+  "use_lns_only": {
+    "field": 101,
+    "default": "False"
+  },
+  "solution_pool_size": {
+    "field": 193,
+    "default": "3"
+  },
+  "use_rins_lns": {
+    "field": 129,
+    "default": "True"
+  },
+  "use_feasibility_pump": {
+    "field": 164,
+    "default": "True"
+  },
+  "use_lb_relax_lns": {
+    "field": 255,
+    "default": "True"
+  },
+  "lb_relax_num_workers_threshold": {
+    "field": 296,
+    "default": "16"
+  },
+  "fp_rounding": {
+    "field": 165,
+    "default": "2"
+  },
+  "diversify_lns_params": {
+    "field": 137,
+    "default": "False"
+  },
+  "randomize_search": {
+    "field": 103,
+    "default": "False"
+  },
+  "search_random_variable_pool_size": {
+    "field": 104,
+    "default": "0"
+  },
+  "push_all_tasks_toward_start": {
+    "field": 262,
+    "default": "False"
+  },
+  "use_optional_variables": {
+    "field": 108,
+    "default": "False"
+  },
+  "use_exact_lp_reason": {
+    "field": 109,
+    "default": "True"
+  },
+  "use_combined_no_overlap": {
+    "field": 133,
+    "default": "False"
+  },
+  "at_most_one_max_expansion_size": {
+    "field": 270,
+    "default": "3"
+  },
+  "catch_sigint_signal": {
+    "field": 135,
+    "default": "True"
+  },
+  "use_implied_bounds": {
+    "field": 144,
+    "default": "True"
+  },
+  "polish_lp_solution": {
+    "field": 175,
+    "default": "False"
+  },
+  "lp_primal_tolerance": {
+    "field": 266,
+    "default": "1e-07"
+  },
+  "lp_dual_tolerance": {
+    "field": 267,
+    "default": "1e-07"
+  },
+  "convert_intervals": {
+    "field": 177,
+    "default": "True"
+  },
+  "symmetry_level": {
+    "field": 183,
+    "default": "2"
+  },
+  "use_symmetry_in_lp": {
+    "field": 301,
+    "default": "False"
+  },
+  "keep_symmetry_in_presolve": {
+    "field": 303,
+    "default": "False"
+  },
+  "symmetry_detection_deterministic_time_limit": {
+    "field": 302,
+    "default": "1.0"
+  },
+  "new_linear_propagation": {
+    "field": 224,
+    "default": "True"
+  },
+  "linear_split_size": {
+    "field": 256,
+    "default": "100"
+  },
+  "linearization_level": {
+    "field": 90,
+    "default": "1"
+  },
+  "boolean_encoding_level": {
+    "field": 107,
+    "default": "1"
+  },
+  "max_domain_size_when_encoding_eq_neq_constraints": {
+    "field": 191,
+    "default": "16"
+  },
+  "max_num_cuts": {
+    "field": 91,
+    "default": "10000"
+  },
+  "cut_level": {
+    "field": 196,
+    "default": "1"
+  },
+  "only_add_cuts_at_level_zero": {
+    "field": 92,
+    "default": "False"
+  },
+  "add_objective_cut": {
+    "field": 197,
+    "default": "False"
+  },
+  "add_cg_cuts": {
+    "field": 117,
+    "default": "True"
+  },
+  "add_mir_cuts": {
+    "field": 120,
+    "default": "True"
+  },
+  "add_zero_half_cuts": {
+    "field": 169,
+    "default": "True"
+  },
+  "add_clique_cuts": {
+    "field": 172,
+    "default": "True"
+  },
+  "add_rlt_cuts": {
+    "field": 279,
+    "default": "True"
+  },
+  "max_all_diff_cut_size": {
+    "field": 148,
+    "default": "64"
+  },
+  "add_lin_max_cuts": {
+    "field": 152,
+    "default": "True"
+  },
+  "max_integer_rounding_scaling": {
+    "field": 119,
+    "default": "600"
+  },
+  "add_lp_constraints_lazily": {
+    "field": 112,
+    "default": "True"
+  },
+  "root_lp_iterations": {
+    "field": 227,
+    "default": "2000"
+  },
+  "min_orthogonality_for_lp_constraints": {
+    "field": 115,
+    "default": "0.05"
+  },
+  "max_cut_rounds_at_level_zero": {
+    "field": 154,
+    "default": "1"
+  },
+  "max_consecutive_inactive_count": {
+    "field": 121,
+    "default": "100"
+  },
+  "cut_max_active_count_value": {
+    "field": 155,
+    "default": "10000000000.0"
+  },
+  "cut_active_count_decay": {
+    "field": 156,
+    "default": "0.8"
+  },
+  "cut_cleanup_target": {
+    "field": 157,
+    "default": "1000"
+  },
+  "new_constraints_batch_size": {
+    "field": 122,
+    "default": "50"
+  },
+  "exploit_integer_lp_solution": {
+    "field": 94,
+    "default": "True"
+  },
+  "exploit_all_lp_solution": {
+    "field": 116,
+    "default": "True"
+  },
+  "exploit_best_solution": {
+    "field": 130,
+    "default": "False"
+  },
+  "exploit_relaxation_solution": {
+    "field": 161,
+    "default": "False"
+  },
+  "exploit_objective": {
+    "field": 131,
+    "default": "True"
+  },
+  "detect_linearized_product": {
+    "field": 277,
+    "default": "False"
+  },
+  "mip_max_bound": {
+    "field": 124,
+    "default": "10000000.0"
+  },
+  "mip_var_scaling": {
+    "field": 125,
+    "default": "1.0"
+  },
+  "mip_scale_large_domain": {
+    "field": 225,
+    "default": "False"
+  },
+  "mip_automatically_scale_variables": {
+    "field": 166,
+    "default": "True"
+  },
+  "only_solve_ip": {
+    "field": 222,
+    "default": "False"
+  },
+  "mip_wanted_precision": {
+    "field": 126,
+    "default": "1e-06"
+  },
+  "mip_max_activity_exponent": {
+    "field": 127,
+    "default": "53"
+  },
+  "mip_check_precision": {
+    "field": 128,
+    "default": "0.0001"
+  },
+  "mip_compute_true_objective_bound": {
+    "field": 198,
+    "default": "True"
+  },
+  "mip_max_valid_magnitude": {
+    "field": 199,
+    "default": "1e+20"
+  },
+  "mip_treat_high_magnitude_bounds_as_infinity": {
+    "field": 278,
+    "default": "False"
+  },
+  "mip_drop_tolerance": {
+    "field": 232,
+    "default": "1e-16"
+  },
+  "mip_presolve_level": {
+    "field": 261,
+    "default": "2"
+  }
+}

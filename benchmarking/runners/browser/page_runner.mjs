@@ -1,10 +1,5 @@
-import {
-  CpModel,
-  CpSolver,
-  CpSolverStatus,
-  terminateLoadedRuntimeThreads,
-  weightedSum,
-} from 'or-tools-wasm/cp-sat';
+import { terminateLoadedRuntimeThreads } from 'or-tools-wasm/cp-sat';
+import { solveCpSat } from '../shared/cp_sat.mjs';
 import {
   defaultRoutingSearchParameters,
   FirstSolutionStrategy,
@@ -58,37 +53,6 @@ function statusName(status, enumObject) {
     if (value === status) return key;
   }
   return String(status);
-}
-
-async function solveCpSat(problem, threads) {
-  const model = new CpModel();
-  const variableCount = Number(problem.variables);
-  const constraintCount = Number(problem.constraints);
-  const selected = Array.from({ length: variableCount }, (_, index) => model.newBoolVar(`x${index}`));
-
-  for (let row = 0; row < constraintCount; row++) {
-    model.addLinearConstraint(
-      weightedSum(selected, selected.map((_, column) => deterministicValue(row * variableCount + column, 17, 1))),
-      0,
-      Math.floor(25 * variableCount / constraintCount),
-    );
-  }
-
-  model.maximize(weightedSum(
-    selected,
-    selected.map((_, index) => deterministicValue(index, 101, 1)),
-  ));
-
-  const solver = new CpSolver();
-  solver.parameters.maxTimeInSeconds = Number(problem.timeLimitSeconds ?? 5);
-  solver.parameters.numWorkers = threads;
-  const status = await solver.solve(model, { executor: 'direct' });
-  const name = statusName(status, CpSolverStatus);
-  let objective = '';
-  if (name === 'OPTIMAL' || name === 'FEASIBLE') {
-    objective = String(solver.objectiveValue);
-  }
-  return [name, objective];
 }
 
 async function solveRouting(problem, threads) {
@@ -254,9 +218,10 @@ const SOLVERS = {
 async function runProblem(problem, threads) {
   const start = performance.now();
   try {
-    const [status, objective] = await SOLVERS[problem.solver](problem, threads);
-    return [status, objective, performance.now() - start];
+    const [status, objective, details = {}] = await SOLVERS[problem.solver](problem, threads);
+    return [status, objective, performance.now() - start, details];
   } catch (error) {
+    if (problem.solver === 'cp_sat') throw error;
     const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
     return [`ERROR: ${message}`, '', performance.now() - start];
   }
@@ -279,7 +244,7 @@ export async function runBenchmarks({
           await runProblem(problem, Number(threads));
         }
         for (let run = 1; run <= runs; run++) {
-          const [status, objective, elapsedMs] = await runProblem(problem, Number(threads));
+          const [status, objective, elapsedMs, details] = await runProblem(problem, Number(threads));
           rows.push({
             git_sha: sha,
             ortools_version: version,
@@ -293,6 +258,7 @@ export async function runBenchmarks({
             status,
             objective,
             execution_ms: elapsedMs.toFixed(3),
+            ...details,
           });
         }
       }

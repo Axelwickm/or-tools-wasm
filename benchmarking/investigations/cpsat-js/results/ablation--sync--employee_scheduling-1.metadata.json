@@ -1,0 +1,28 @@
+{
+  "time": 1796406192.486489,
+  "command": [
+    "taskset",
+    "-c",
+    "0,2,4,6,8,10,12,14",
+    "node",
+    "/home/axel/own/or-tools-wasm/benchmarking/investigations/cpsat-js/wasm_runner.mjs",
+    "ours-jspi",
+    "employee_scheduling",
+    "1",
+    "5",
+    "0"
+  ],
+  "overrides": {
+    "WASM_OVERRIDE": "/tmp/cpsat-ablation/sync/cp_sat_runtime_node.wasm",
+    "GLUE_OVERRIDE": "/tmp/cpsat-ablation/sync/cp_sat_runtime_node.js"
+  },
+  "load": [
+    3.3779296875,
+    6.330078125,
+    6.8564453125
+  ],
+  "override_hashes": {
+    "WASM_OVERRIDE": "f1147973d10b5d6cca3429fadd6ed82ad6ad6a1de8539858e11478f1d3051ae1",
+    "GLUE_OVERRIDE": "c39018fe6b5f07fbe099405511c37e670c93f97462a97a79df3642ce771ebce1"
+  }
+}

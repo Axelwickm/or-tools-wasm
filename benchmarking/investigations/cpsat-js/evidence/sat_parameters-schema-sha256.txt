@@ -1,0 +1,2 @@
+ortools/sat/sat_parameters.proto 9a5e08486a63414191870bd9953f9e561af221e165654913a33662bf1b674308
+/tmp/cpsat-js-investigation/src/proto/sat_parameters.proto 9a5e08486a63414191870bd9953f9e561af221e165654913a33662bf1b674308

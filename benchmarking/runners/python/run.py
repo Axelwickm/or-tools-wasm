@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 import ortools
+from cp_sat import solve_cp_sat
 
 
 HEADER = [
@@ -28,6 +29,7 @@ HEADER = [
     "status",
     "objective",
     "execution_ms",
+    "best_bound", "solver_ms", "model_ms", "solve_call_ms", "validated", "runtime",
 ]
 
 
@@ -67,39 +69,6 @@ def deterministic_points(count: int) -> list[tuple[int, int]]:
 
 def deterministic_value(index: int, modulus: int, offset = 1) -> int:
     return ((index * 1103515245 + 12345) & 0x7FFFFFFF) % modulus + offset
-
-
-def solve_cp_sat(problem: dict[str, Any], threads: int) -> tuple[str, str]:
-    from ortools.sat.python import cp_model
-
-    variables = int(problem["variables"])
-    constraints = int(problem["constraints"])
-    model = cp_model.CpModel()
-    selected = [model.new_bool_var(f"x{i}") for i in range(variables)]
-
-    for row in range(constraints):
-        model.add(
-            sum(
-                deterministic_value(row * variables + col, 17, 1) * selected[col]
-                for col in range(variables)
-            )
-            <= int(25 * variables / constraints)
-        )
-
-    model.maximize(
-        sum(deterministic_value(index, 101, 1) * var for index, var in enumerate(selected))
-    )
-
-    solver = cp_model.CpSolver()
-    solver.parameters.max_time_in_seconds = float(problem.get("timeLimitSeconds", 5))
-    solver.parameters.num_search_workers = threads
-    status = solver.solve(model)
-    objective = (
-        str(solver.objective_value)
-        if status in (cp_model.OPTIMAL, cp_model.FEASIBLE)
-        else ""
-    )
-    return solver.status_name(status), objective
 
 
 def solve_routing(problem: dict[str, Any], threads: int) -> tuple[str, str]:
@@ -264,15 +233,19 @@ SOLVERS = {
 }
 
 
-def run_problem(problem: dict[str, Any], threads: int) -> tuple[str, str, float]:
+def run_problem(problem: dict[str, Any], threads: int) -> tuple[str, str, float, dict]:
     start = time.perf_counter()
     try:
-        status, objective = SOLVERS[problem["solver"]](problem, threads)
+        status, objective, *extra = SOLVERS[problem["solver"]](problem, threads)
+        details = extra[0] if extra else {}
     except Exception as error:
+        if problem["solver"] == "cp_sat":
+            raise
+        details = {}
         status = f"ERROR: {error.__class__.__name__}: {error}"
         objective = ""
     elapsed_ms = (time.perf_counter() - start) * 1000
-    return status, objective, elapsed_ms
+    return status, objective, elapsed_ms, details
 
 
 def main() -> None:
@@ -281,9 +254,17 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--runs", type=int, default=None)
     parser.add_argument("--warmup-runs", type=int, default=None)
+    parser.add_argument("--solver", help="Run only the selected solver")
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text())
+    if args.solver:
+        config["problems"] = [p for p in config["problems"] if p["solver"] == args.solver]
+    if not config["problems"]:
+        raise ValueError("No matching benchmark problems")
+    for problem in config["problems"]:
+        if "modelDataFile" in problem:
+            problem["modelData"] = json.loads((repo_root() / "benchmarking" / problem["modelDataFile"]).read_text())
     runs = args.runs or int(config.get("runs", 1))
     warmup_runs = args.warmup_runs if args.warmup_runs is not None else int(config.get("warmupRuns", 1))
     threads = [int(value) for value in config.get("threads", [1])]
@@ -295,7 +276,7 @@ def main() -> None:
             for _ in range(max(0, warmup_runs)):
                 run_problem(problem, thread_count)
             for run_index in range(1, runs + 1):
-                status, objective, elapsed_ms = run_problem(problem, thread_count)
+                status, objective, elapsed_ms, details = run_problem(problem, thread_count)
                 rows.append({
                     "git_sha": sha,
                     "ortools_version": ortools.__version__,
@@ -309,6 +290,7 @@ def main() -> None:
                     "status": status,
                     "objective": objective,
                     "execution_ms": f"{elapsed_ms:.3f}",
+                    **details,
                 })
 
     args.out.parent.mkdir(parents=True, exist_ok=True)

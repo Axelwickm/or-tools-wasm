@@ -1,0 +1,2 @@
+ortools/sat/cp_model.proto c967180600fab5db4fc8b7477fef56c3c6d3c0714b1f0355697f96d147f77d96
+/tmp/cpsat-js-investigation/src/proto/cp_model.proto c967180600fab5db4fc8b7477fef56c3c6d3c0714b1f0355697f96d147f77d96

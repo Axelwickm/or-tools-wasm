@@ -1,0 +1,9 @@
+{
+  "main_cells": 85,
+  "hard_followup_cells": 17,
+  "warmups_per_cell": 1,
+  "measured_runs_per_cell": 5,
+  "original_artifacts_unchanged": true,
+  "report_local_links_valid": true,
+  "independently_verified_solutions": 1229
+}

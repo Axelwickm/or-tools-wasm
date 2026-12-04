@@ -1,0 +1,29 @@
+[
+  {
+    "engine": "competitor-threaded",
+    "problem": "tiny",
+    "workers": 1,
+    "run": -1,
+    "warmup": true,
+    "init_ms": 96.02543899999999,
+    "copy_ms": 0.00734800000000746,
+    "call_ms": 95.028379,
+    "extract_ms": 0.4119519999999852,
+    "total_ms": 95.447679,
+    "solver_ms": 88.00000000000001,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "deterministic_time": 0,
+    "branches": "0",
+    "conflicts": "0",
+    "solution": [
+      10,
+      0
+    ],
+    "solution_info": "main",
+    "initial_heap_bytes": 134217728,
+    "heap_bytes": 134217728,
+    "rss_bytes": 207065088
+  }
+]

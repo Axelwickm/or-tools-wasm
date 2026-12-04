@@ -84,6 +84,7 @@ def read_results(results_dir: Path) -> tuple[dict, dict, list[Path]]:
         "ortools_versions": defaultdict(set),
         "statuses": defaultdict(lambda: defaultdict(set)),
         "objectives": defaultdict(lambda: defaultdict(set)),
+        "cp_sat_samples": defaultdict(list),
     }
     csv_files = sorted(results_dir.glob("*.csv"))
 
@@ -120,6 +121,12 @@ def read_results(results_dir: Path) -> tuple[dict, dict, list[Path]]:
                 objective = row.get("objective", "")
                 if objective:
                     metadata["objectives"][key][implementation].add(objective)
+
+                if row["solver"] == "cp_sat" and row.get("solver_ms"):
+                    if (row.get("validated") != "true" or row["status"] != "OPTIMAL"
+                            or float(row["objective"]) != float(row["best_bound"])):
+                        raise ValueError(f"Unvalidated CP-SAT result in {csv_file}: {row}")
+                    metadata["cp_sat_samples"][(row["problem"], implementation)].append(row)
 
     medians = {
         key: {
@@ -427,8 +434,43 @@ def build_report_section(medians: dict, metadata: dict, csv_files: list[Path]) -
             "![Median benchmark runtime](report/median-runtime.svg)",
             "",
             table,
+            "",
+            build_cp_sat_table(metadata),
         ]
     )
+
+
+def build_cp_sat_table(metadata: dict) -> str:
+    samples = metadata["cp_sat_samples"]
+    if not samples:
+        return ""
+    lines = [
+        "### CP-SAT solver time",
+        "",
+        "Solver-reported wall time excludes model construction, API overhead and result validation.",
+        "The table above reports total benchmark execution time, including those costs.",
+        "Each cell below shows the median and observed min–max range in milliseconds.",
+        "Speedup is the ratio of one-worker to eight-worker medians; all included runs are",
+        "independently validated, proven optimal, with objective equal to best bound.",
+        "",
+        "| Problem | Runtime | Runs per worker count | 1 worker ms (range) | 8 workers ms (range) | Speedup | Objective / bound |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for (problem, implementation), rows in sorted(samples.items()):
+        groups = {w: [r for r in rows if int(r["requested_threads"]) == w] for w in [1, 8]}
+        if not all(groups.values()):
+            continue
+        values = {w: [float(r["solver_ms"]) for r in group] for w, group in groups.items()}
+        medians = {w: statistics.median(v) for w, v in values.items()}
+        cells = [f"{medians[w]:.1f} ({min(values[w]):.1f}–{max(values[w]):.1f})" for w in [1, 8]]
+        qualities = {float(r["objective"]) for r in rows}
+        if len(qualities) != 1:
+            raise ValueError(f"Inconsistent optimal objectives for {problem}: {qualities}")
+        flavor = "/".join(sorted({r["runtime"] for r in rows}))
+        counts = "/".join(str(len(groups[w])) for w in [1, 8])
+        lines.append(f"| {problem} | {implementation} ({flavor}) | {counts} | "
+                     f"{' | '.join(cells)} | {medians[1] / medians[8]:.2f}× | {next(iter(qualities)):g} |")
+    return "\n".join(lines)
 
 
 def update_readme(readme_path: Path, section: str) -> None:

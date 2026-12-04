@@ -1,5 +1,12 @@
 # OR-Tools CP-SAT for JavaScript
 
+A small standalone package for scheduling and optimization, with a simple
+JavaScript and TypeScript API.
+
+CP-SAT solved our employee-scheduling benchmark **49.5× faster with eight workers
+than with one**, with a **1.85 MB Brotli-compressed JSPI WASM binary** — see
+[Performance](#performance).
+
 [![npm: cp-sat-wasm](https://img.shields.io/npm/v/cp-sat-wasm?logo=npm&label=cp-sat-wasm)](https://www.npmjs.com/package/cp-sat-wasm)
 [![npm: or-tools-wasm](https://img.shields.io/npm/v/or-tools-wasm?logo=npm&label=or-tools-wasm)](https://www.npmjs.com/package/or-tools-wasm)
 [![GitHub](https://img.shields.io/badge/GitHub-or--tools--wasm-181717?logo=github)](https://github.com/Axelwickm/or-tools-wasm)
@@ -9,6 +16,9 @@
 ```sh
 npm install cp-sat-wasm
 ```
+
+Works in the browser without special headers; enable
+[COOP/COEP headers](https://github.com/Axelwickm/or-tools-wasm/blob/stable/docs/setup.md#browser-requirements) for multithreaded solving.
 
 [**Main repository**](https://github.com/Axelwickm/or-tools-wasm) · [Documentation](https://github.com/Axelwickm/or-tools-wasm/blob/main/docs/README.md) · [Full library on npm](https://www.npmjs.com/package/or-tools-wasm) · [Google OR-Tools](https://github.com/google/or-tools)
 
@@ -28,6 +38,30 @@ npm install cp-sat-wasm
 
 Native Google OR-Tools CP-SAT, directly in JavaScript. No Python service required.
 The same API as `or-tools-wasm/cp-sat`, in a smaller standalone package.
+
+## Performance
+
+`cp-sat-wasm` runs Google's native CP-SAT solver in WebAssembly, with
+multithreaded portfolio search and optimized memory allocation.
+
+On an employee-scheduling benchmark, **8 workers solved the problem
+49.5× faster** than a single worker.
+
+| Benchmark | 1 worker | 8 workers | Speedup |
+| --- | ---: | ---: | ---: |
+| Employee scheduling (672 Boolean variables) | 3,413 ms | 69 ms | **49.5×** |
+| Binary MIP (95 variables) | 828 ms | 448 ms | **1.85×** |
+
+These December 4, 2026 benchmark results are median warm solver times over
+five measured runs after a warm-up, on an Intel i9-14900HX using Node.js 26.13.1,
+OR-Tools 9.15 and the JSPI runtime. All runs reached proven optimal solutions.
+Times exclude runtime initialization, model construction and API overhead. Speedups depend on
+the problem and solver configuration: additional workers activate different
+search strategies as well as running in parallel. See the
+[reproducible benchmark results](https://github.com/Axelwickm/or-tools-wasm/blob/stable/benchmarking/report/cp-sat-2026-12-04/README.md).
+
+The JSPI CP-SAT WASM binary is **7.25 MB uncompressed, 2.66 MB gzip, or
+1.85 MB Brotli** (decimal MB).
 
 ### Examples
 
@@ -87,7 +121,7 @@ The existing `or-tools-wasm/cp-sat` import remains supported. Choose either dist
 ## Compatibility
 
 `cp-sat-wasm` runs in Chromium browsers and Firefox, and in Node.js, Deno,
-and Bun. Browsers can run single-threaded without headers; see [setup](../../setup.md#browser-requirements).
+and Bun.
 JSPI and Asyncify runtimes are selected automatically.
 
 Supported bundlers include Vite, Webpack, and Rollup. The same API also supports

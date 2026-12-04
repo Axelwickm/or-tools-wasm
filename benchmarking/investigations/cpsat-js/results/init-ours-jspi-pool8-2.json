@@ -1,0 +1,30 @@
+[
+  {
+    "engine": "ours-jspi",
+    "problem": "tiny",
+    "workers": 1,
+    "run": -1,
+    "warmup": true,
+    "init_ms": 92.38519300000002,
+    "copy_ms": 0.007111999999978025,
+    "call_ms": 93.50826800000002,
+    "extract_ms": 0.34713399999998273,
+    "total_ms": 93.86251399999998,
+    "solver_ms": 84.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "deterministic_time": 1e-08,
+    "branches": "0",
+    "conflicts": "0",
+    "solution": [
+      10,
+      0
+    ],
+    "solution_info": "main",
+    "initial_heap_bytes": 20185088,
+    "heap_bytes": 20185088,
+    "pool_size": 8,
+    "rss_bytes": 204304384
+  }
+]

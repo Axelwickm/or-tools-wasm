@@ -1,0 +1,473 @@
+commit 93558935fd7367863b16adfea7650cec4d9c2969
+Author: Claude <noreply@anthropic.com>
+Date:   Fri Oct 23 17:45:07 2026 +0000
+
+    chore: release 1.5.1
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01Ede8Qz4xmNhuENM6BEdWyt
+
+ package-lock.json | 4 ++--
+ package.json      | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 1db98a1a449831badbf2b7a6dc5fa99c5e5a3e42
+Author: Claude <noreply@anthropic.com>
+Date:   Fri Oct 23 17:43:33 2026 +0000
+
+    fix: make notEquals exclude the value (domain with a hole at 0)
+    
+    notEquals produced a BoundedLinearExpression spanning [MIN, MAX], so
+    CpModel.add() wrote a domain that allowed every value. BoundedLinearExpression
+    now carries a flat multi-interval `domain` (defaulting to [lb, ub]), notEquals
+    uses [MIN, -1, 1, MAX], and add() shifts every bound by the offset.
+    
+    Also adds the missing LinearExpr.notEquals.
+    
+    Fixes #5
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01Ede8Qz4xmNhuENM6BEdWyt
+
+ src/model/cp-model.ts               |  4 +--
+ src/model/int-var.ts                |  4 +--
+ src/model/linear-expr.ts            | 23 +++++++++++++++--
+ test/integration/not-equals.test.ts | 49 +++++++++++++++++++++++++++++++++++++
+ test/unit/cp-model.test.ts          | 19 ++++++++++++++
+ 5 files changed, 92 insertions(+), 7 deletions(-)
+
+commit 138dc6fceb65c2384ea015b9ba0968830bbc0643
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Mon Oct 19 09:13:13 2026 +0100
+
+    chore: release 1.5.0
+
+ package-lock.json | 4 ++--
+ package.json      | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 79c2b41311378c22e1d8d424e3e083e862fa0d91
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Mon Oct 19 09:13:13 2026 +0100
+
+    feat: expose maxDeterministicTime and randomSeed in SolverParams
+    
+    Closes #3
+
+ README.md                           |  6 ++++
+ src/solver/cp-solver.ts             | 22 ++++++++++++++
+ test/integration/callbacks.test.ts  | 50 ++-----------------------------
+ test/integration/models.ts          | 45 ++++++++++++++++++++++++++++
+ test/integration/parameters.test.ts | 59 +++++++++++++++++++++++++++++++++++++
+ 5 files changed, 135 insertions(+), 47 deletions(-)
+
+commit dc4c14778e239269c6f5f014eab023aa4ace74ef
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Mon Oct 19 09:13:13 2026 +0100
+
+    chore: release 1.5.0
+
+ package-lock.json | 4 ++--
+ package.json      | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit f43cff8d832f366e81513dde97fd18a16e878c27
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Mon Oct 19 09:13:13 2026 +0100
+
+    feat: expose maxDeterministicTime and randomSeed in SolverParams
+    
+    Closes #3
+
+ README.md                           |  6 ++++
+ src/solver/cp-solver.ts             | 22 ++++++++++++++
+ test/integration/callbacks.test.ts  | 50 ++-----------------------------
+ test/integration/models.ts          | 45 ++++++++++++++++++++++++++++
+ test/integration/parameters.test.ts | 59 +++++++++++++++++++++++++++++++++++++
+ 5 files changed, 135 insertions(+), 47 deletions(-)
+
+commit 1c9284e2cc76153da5a39a029ad01860263aa846
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Sun Oct 4 06:44:03 2026 +0100
+
+    chore: release 1.4.0
+
+ package-lock.json | 4 ++--
+ package.json      | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 85570acad6bedb7f1886569e4954e070c6a0d41f
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Sat Oct 3 10:12:04 2026 +0100
+
+    feat: multiplication, division, modulo and max/min constraints
+    
+    Adds addMultiplicationEquality, addDivisionEquality, addModuloEquality,
+    addMaxEquality and addMinEquality. Product, division and modulo throw at
+    build time when an expression has more than one variable, rather than
+    surfacing as MODEL_INVALID at solve time.
+    
+    Closes #1
+
+ README.md                          | 22 +++++++++++
+ src/model/cp-model.ts              | 81 ++++++++++++++++++++++++++++++++++++++
+ test/integration/nonlinear.test.ts | 76 +++++++++++++++++++++++++++++++++++
+ test/unit/cp-model.test.ts         | 79 +++++++++++++++++++++++++++++++++++++
+ 4 files changed, 258 insertions(+)
+
+commit 14668a157748d364c55d8fbae560c487676b36cd
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Sat Oct 3 10:12:04 2026 +0100
+
+    feat: multiplication, division, modulo and max/min constraints
+    
+    Adds addMultiplicationEquality, addDivisionEquality, addModuloEquality,
+    addMaxEquality and addMinEquality. Product, division and modulo throw at
+    build time when an expression has more than one variable, rather than
+    surfacing as MODEL_INVALID at solve time.
+    
+    Closes #1
+
+ README.md                          | 22 +++++++++++
+ src/model/cp-model.ts              | 81 ++++++++++++++++++++++++++++++++++++++
+ test/integration/nonlinear.test.ts | 76 +++++++++++++++++++++++++++++++++++
+ test/unit/cp-model.test.ts         | 79 +++++++++++++++++++++++++++++++++++++
+ 4 files changed, 258 insertions(+)
+
+commit 87ccd210f32846ec7c7abb63be1476e4588e4aaa
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Fri Oct 2 20:31:37 2026 +0100
+
+    chore: release 1.3.1
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ package-lock.json | 4 ++--
+ package.json      | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 7558f8c25277932d93feef468c513c5b94a9e629
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Fri Oct 2 20:31:36 2026 +0100
+
+    feat: export the protobuf boundary as cpsat-js/proto
+    
+    Schemas for CpModelProto, CpSolverResponse and SatParameters, with
+    create/toBinary/fromBinary re-exported from the same @bufbuild/protobuf
+    runtime, so a model can be serialised and solved by native OR-Tools.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ README.md               | 17 +++++++++++++++++
+ package.json            |  4 ++++
+ src/proto.ts            | 15 +++++++++++++++
+ test/unit/proto.test.ts | 32 ++++++++++++++++++++++++++++++++
+ 4 files changed, 68 insertions(+)
+
+commit 6fd4f229b8f34582a43156c6f1c9908792b9930a
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Thu Jul 30 09:44:47 2026 +0100
+
+    chore: release 1.3.0
+
+ package-lock.json | 4 ++--
+ package.json      | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 0ec88b027650232bab5d5cf61f65324a0111fc8d
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Thu Jul 30 09:44:47 2026 +0100
+
+    docs: enumerateAllSolutions in the API reference
+    
+    Including why an unordered stream needs the model constrained to be worth
+    watching: with no objective there is nothing to order the solutions by, so the
+    interest has to come from every solution being one you wanted.
+
+ README.md | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+commit f8fe0d2ad3b65c03fc8a081dcfeb52ac7782e948
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Thu Jul 30 09:44:47 2026 +0100
+
+    feat: enumerate every solution through onSolution
+    
+    enumerateAllSolutions sets the SatParameters field of the same name, so this is a
+    TS-only change with no WASM rebuild — the observer installed for onSolution is
+    already the hook CP-SAT calls per solution.
+    
+    Only meaningful with no objective. CP-SAT's own wording is "whether we enumerate
+    all solutions of a problem without objective"; with an objective the search
+    reports improving solutions instead and this does nothing, which the doc comment
+    says plainly because the failure is silent otherwise.
+    
+    Tested by exact count rather than a lower bound: three booleans summing to two is
+    C(3,2) = 3, so the callback must fire three times with the flag and once without.
+    A completeness claim that cannot count is not worth making.
+
+ src/solver/cp-solver.ts            | 19 ++++++++++++++++++
+ test/integration/callbacks.test.ts | 41 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 60 insertions(+)
+
+commit f7740d6cf2039f6bf2707cea7b74903830b84a30
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Wed Jul 29 14:31:20 2026 +0100
+
+    chore: release 1.2.0
+
+ package-lock.json | 4 ++--
+ package.json      | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 447d0278bb884d2076bbfbdaeecd22786b8eaa46
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Wed Jul 29 14:31:20 2026 +0100
+
+    docs: hints and onSolution in the API reference
+    
+    Including the table of when callbacks arrive, since that is the part a caller
+    cannot guess: numWorkers decides whether they are live or replayed, and a
+    browser wanting to draw incumbents as they land has to run the solve in a Web
+    Worker because solve() blocks its thread either way.
+
+ README.md | 57 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 56 insertions(+), 1 deletion(-)
+
+commit 8847664b47a2927f7731ae6cad333cfd28999b4f
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Wed Jul 29 14:31:11 2026 +0100
+
+    feat: report improving solutions through onSolution
+    
+    The entry point now builds the CP-SAT Model itself and installs
+    NewFeasibleSolutionObserver, rather than calling OR-Tools' Go C shim
+    SolveCpModelWithParameters, which takes no callback. One solve path, not two.
+    
+    Which thread the observer runs on decides what it can do, and num_workers
+    decides the thread:
+    
+      1 worker    CP-SAT solves on the calling thread, so the observer runs there
+                  and calls into JS mid-search via EM_JS. live: true.
+      >= 6        the observer runs on a subsolver pthread — a separate Web Worker
+                  under Emscripten — while the calling thread is blocked inside
+                  SolveCpModel. Entering JS from there would mean proxying to a
+                  thread that cannot answer, so incumbents are serialized into a
+                  mutex-guarded vector and the caller drains it after the solve.
+                  live: false.
+    
+    JS never re-derives that rule. It always drains the recorded trace, and a live
+    solve recorded nothing, so the count is zero and the loop does nothing. The
+    prediction that one worker means the calling thread is CHECKed inside the live
+    branch, because the alternative to failing loudly there is a deadlock with no
+    explanation.
+    
+    Purely observational: the return value is ignored, and there is no stop flag.
+    
+    The tests assert a callback *count*, not merely that one fired — a callback that
+    fires once when it should fire fifteen times satisfies every other natural
+    assertion. The subject is a weighted max-cut on 20 nodes from a seeded
+    generator, which reports 15 improving solutions at one worker and 12 at eight,
+    both proving 263 optimal in under a second. A knapsack is useless for this:
+    CP-SAT cracks one in presolve and reports exactly one solution however many
+    items it has.
+
+ CMakeLists.txt                     |   2 +-
+ src/cpp/cpsat_api.cpp              | 131 ++++++++++++++++++++++++---
+ src/index.ts                       |   7 +-
+ src/solver/cp-solver.ts            |  87 +++++++++++++++++-
+ test/integration/callbacks.test.ts | 175 +++++++++++++++++++++++++++++++++++++
+ test/integration/variants.test.ts  |  21 +++++
+ 6 files changed, 405 insertions(+), 18 deletions(-)
+
+commit bae3a0bd17d2320f844fc20957d43296d1fb43e8
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Wed Jul 29 14:30:56 2026 +0100
+
+    feat: solution hints
+    
+    addHint(variable, value) and clearHints() populate CpModelProto.solution_hint,
+    which the generated protos already carried but nothing could reach.
+    
+    Hints are stored in a Map keyed by variable index rather than as the proto's two
+    parallel arrays, because CpModelProto requires the hinted indices to be unique:
+    keyed this way, hinting one variable twice cannot be expressed and so cannot
+    produce an invalid model. toProto() materialises the field, so clearing hints
+    really does leave the proto as it was.
+    
+    A hint is advisory throughout — it constrains nothing and cannot change the
+    optimal value. The integration tests hint something wrong on purpose (a worse
+    solution, an infeasible one, a partial one) and assert the optimum is reached
+    anyway, because the failure mode worth guarding against is an implementation
+    that quietly fixes variables instead of suggesting them.
+
+ src/model/cp-model.ts          | 41 ++++++++++++++++++++
+ test/integration/hints.test.ts | 85 ++++++++++++++++++++++++++++++++++++++++++
+ test/unit/cp-model.test.ts     | 48 ++++++++++++++++++++++++
+ 3 files changed, 174 insertions(+)
+
+commit 0cc3a311f15b048a50873d1c086ae1626e2370b6
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Mon Jul 27 22:22:14 2026 +0100
+
+    fix: correct repository URLs to owen-lacey/cpsat-js
+    
+    package.json still pointed at owen-lacey/ortools-wasm, the name used before
+    the repo was renamed. GitHub does not redirect it — the URL 404s — so the
+    Repository, Homepage and Issues links on the npm page were all dead.
+
+ package.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+commit 2276de5ffb218dda33bf471b423a1e523c902ace
+Author: owen-lacey <owenlacey28@gmail.com>
+Date:   Mon Jul 27 22:19:29 2026 +0100
+
+    feat: multi-threaded WASM build with automatic variant selection
+    
+    CP-SAT's speed comes from its parallel subsolver portfolio, which the
+    single-threaded WASM could not run at all — numWorkers > 1 aborted the
+    process. Enabling Emscripten pthreads makes the same model solve ~15x
+    faster for an identical answer (512-variable model: 4717ms -> 431ms,
+    both OPTIMAL obj=9529).
+    
+    The portfolio is chosen by worker count rather than being a parallelism
+    dial, so the gain holds even pinned to a single core, and 2-4 workers are
+    measurably slower than 1. Default numWorkers is now 8; the portable build
+    clamps to 1 rather than to some lower count.
+    
+    The threaded binary allocates shared memory and so requires
+    SharedArrayBuffer, which browsers only expose under cross-origin
+    isolation. Both variants are therefore built and selected by conditional
+    exports: node -> threaded, browser/default -> portable. Bare imports are
+    unchanged for every existing consumer, so this is purely additive.
+    
+    - CMakeLists: CPSAT_THREADS option; -pthread applied globally before
+      FetchContent so OR-Tools, abseil and protobuf share the threading ABI
+    - PTHREAD_POOL_SIZE pre-spawns the pool; CP-SAT creates its portfolio
+      synchronously inside solve() and never yields, so on-demand thread
+      creation would deadlock
+    - build.sh: builds both variants into separate trees (-pthread changes
+      codegen for the whole dependency tree, so one configure cannot do both)
+    - each entry point references a single literal WASM path, so a bundler
+      emits only the variant it resolves
+
+ .gitignore                          |   1 +
+ CMakeLists.txt                      |  40 +++++++++++++-
+ README.md                           |  65 +++++++++++++++++++++--
+ build.sh                            |  33 ++++++++++--
+ package-lock.json                   |   4 +-
+ package.json                        |  25 ++++++---
+ src/index.portable.ts               |  23 ++++++++
+ src/index.threaded.ts               |  23 ++++++++
+ src/solver/cp-solver.ts             | 103 ++++++++++++++++++++++++++----------
+ test/integration/knapsack.test.ts   |   2 +-
+ test/integration/nqueens.test.ts    |   2 +-
+ test/integration/scheduling.test.ts |   2 +-
+ test/integration/tsp.test.ts        |   2 +-
+ test/integration/variants.test.ts   |  70 ++++++++++++++++++++++++
+ 14 files changed, 345 insertions(+), 50 deletions(-)
+
+commit 90913fe1d9cf6451af599eb01c266908d48f968f
+Author: Owen Lacey <owenlacey28@gmail.com>
+Date:   Thu Apr 16 22:00:37 2026 +0100
+
+    chore: release 1.0.0
+    
+    Promote from beta to stable. Update README install line to drop the
+    @beta dist-tag and document the Vite optimizeDeps.exclude requirement
+    discovered during downstream integration.
+
+ README.md         | 16 +++++++++++++++-
+ package-lock.json |  4 ++--
+ package.json      |  2 +-
+ 3 files changed, 18 insertions(+), 4 deletions(-)
+
+commit a543b2f55108b0733a7fa794d17796db220e8baf
+Author: Owen Lacey <owenlacey28@gmail.com>
+Date:   Thu Apr 16 21:52:21 2026 +0100
+
+    fix: require @bufbuild/protobuf >=2.3.0 for codegenv2 export
+    
+    Generated protobuf code imports @bufbuild/protobuf/codegenv2, which was
+    added in 2.3.0. The previous ^2.0.0 pin allowed downstream resolvers to
+    land on 2.0-2.2 and fail Vite builds with a missing ./codegenv2
+    specifier. Tighten @bufbuild/protoc-gen-es to match.
+
+ package-lock.json | 57 ++++++++++++++++++++++++++++++++++++++++++++++---------
+ package.json      |  6 +++---
+ 2 files changed, 51 insertions(+), 12 deletions(-)
+
+commit e33b5dd0edf38aa30aac51a29dfb0db759512b28
+Author: Owen Lacey <owenlacey28@gmail.com>
+Date:   Thu Apr 16 21:34:30 2026 +0100
+
+    fix: make WASM loader work in browsers
+    
+    Rebuild the Emscripten glue with -s EXPORT_ES6=1 so the output is a
+    single environment-agnostic ES module (cpsat.mjs). The previous
+    cpsat.cjs contained a top-level require("node:fs") that Vite could not
+    resolve for browser builds; the new glue uses dynamic import() inside
+    the ENVIRONMENT_IS_NODE branch, which bundlers leave alone.
+    
+    The loader in cp-solver.ts now uses `await import('../../build/cpsat.mjs')`
+    and resolves the WASM via `new URL('../../build/cpsat.wasm', import.meta.url).href`,
+    a pattern Vite/Rollup rewrite into a bundled asset URL. No more
+    createRequire, node:module, node:url, or node:path — both Node ESM and
+    Vite-built browser apps work off the same entry point.
+    
+    Also ignores build.stale/, *.tgz, and .claude/ so they don't get
+    accidentally committed.
+
+ .gitignore              |  3 +++
+ CMakeLists.txt          |  3 ++-
+ Dockerfile              |  2 +-
+ build.sh                |  5 +----
+ package.json            |  4 ++--
+ src/solver/cp-solver.ts | 32 +++++++++++---------------------
+ 6 files changed, 20 insertions(+), 29 deletions(-)
+
+commit 73527dc2a6c84b9bb431b4d52525048ae667c11d
+Author: Owen Lacey <owenlacey28@gmail.com>
+Date:   Thu Apr 16 20:23:40 2026 +0100
+
+    feat: initial commit
+
+ .gitignore                          |   16 +
+ CMakeLists.txt                      |   66 ++
+ Dockerfile                          |   16 +
+ README.md                           |  165 +++
+ buf.gen.yaml                        |    6 +
+ buf.yaml                            |    3 +
+ build.sh                            |   37 +
+ package-lock.json                   | 1838 +++++++++++++++++++++++++++++++++
+ package.json                        |   58 ++
+ plan.md                             |   83 ++
+ src/cpp/cpsat_api.cpp               |   44 +
+ src/index.ts                        |    9 +
+ src/model/constraint.ts             |   26 +
+ src/model/cp-model.ts               |  222 ++++
+ src/model/domain.ts                 |   48 +
+ src/model/int-var.ts                |  104 ++
+ src/model/interval-var.ts           |   17 +
+ src/model/linear-expr.ts            |  145 +++
+ src/proto/cp_model.proto            |  843 +++++++++++++++
+ src/proto/sat_parameters.proto      | 1925 +++++++++++++++++++++++++++++++++++
+ src/solver/cp-solver.ts             |  149 +++
+ test/integration/knapsack.test.ts   |   48 +
+ test/integration/nqueens.test.ts    |   47 +
+ test/integration/scheduling.test.ts |   56 +
+ test/integration/tsp.test.ts        |   57 ++
+ test/unit/cp-model.test.ts          |  209 ++++
+ tsconfig.json                       |   18 +
+ vitest.config.ts                    |    8 +
+ 28 files changed, 6263 insertions(+)
+
+commit 854e17796117db430ff1bfc2fb76a01430b07430
+Author: Owen Lacey <owenlacey28@gmail.com>
+Date:   Thu Apr 16 20:18:58 2026 +0100
+
+    Initial commit
+
+ LICENSE | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)

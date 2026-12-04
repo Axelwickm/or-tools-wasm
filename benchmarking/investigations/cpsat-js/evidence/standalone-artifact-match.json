@@ -1,0 +1,10 @@
+[
+  {
+    "asset": "package/build/javascript/wasm/cp_sat_runtime_asyncify.wasm",
+    "matches_measured": true
+  },
+  {
+    "asset": "package/build/javascript/wasm/cp_sat_runtime.wasm",
+    "matches_measured": true
+  }
+]

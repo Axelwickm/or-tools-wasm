@@ -1,0 +1,180 @@
+--- npm/model/cp-model.js
++++ rebuilt/model/cp-model.js
+@@ -1,5 +1,5 @@
+ import { create } from '@bufbuild/protobuf';
+-import { CpModelProtoSchema, ConstraintProtoSchema, IntegerVariableProtoSchema, AllDifferentConstraintProtoSchema, BoolArgumentProtoSchema, NoOverlapConstraintProtoSchema, CircuitConstraintProtoSchema, LinearConstraintProtoSchema, IntervalConstraintProtoSchema, CpObjectiveProtoSchema, PartialVariableAssignmentSchema, } from '../generated/cp_model_pb.js';
++import { CpModelProtoSchema, ConstraintProtoSchema, LinearArgumentProtoSchema, IntegerVariableProtoSchema, AllDifferentConstraintProtoSchema, BoolArgumentProtoSchema, NoOverlapConstraintProtoSchema, CircuitConstraintProtoSchema, LinearConstraintProtoSchema, IntervalConstraintProtoSchema, CpObjectiveProtoSchema, PartialVariableAssignmentSchema, } from '../generated/cp_model_pb.js';
+ import { IntVar, BoolVar } from './int-var.js';
+ import { BoundedLinearExpression, toLinearExpr } from './linear-expr.js';
+ import { IntervalVar } from './interval-var.js';
+@@ -67,7 +67,7 @@
+         return new IntervalVar(this.proto.constraints.length - 1, name);
+     }
+     // ── Constraints ──
+-    /** Add a bounded linear constraint: lb <= expr <= ub */
++    /** Add a bounded linear constraint: expr in domain (lb <= expr <= ub for a single interval) */
+     add(bounded) {
+         const ct = this.addConstraintProto();
+         const vars = [];
+@@ -81,7 +81,7 @@
+             value: create(LinearConstraintProtoSchema, {
+                 vars,
+                 coeffs,
+-                domain: [bounded.lb - bounded.expr.offset, bounded.ub - bounded.expr.offset],
++                domain: bounded.domain.map((d) => d - bounded.expr.offset),
+             }),
+         };
+         return new Constraint(ct);
+@@ -145,6 +145,61 @@
+             value: create(CircuitConstraintProtoSchema, { tails, heads, literals }),
+         };
+         return new Constraint(ct);
++    }
++    /** target == exprs[0] * exprs[1] * ... — each expression may use at most one variable */
++    addMultiplicationEquality(target, exprs) {
++        const method = 'addMultiplicationEquality';
++        const ct = this.addConstraintProto();
++        ct.constraint = {
++            case: 'intProd',
++            value: create(LinearArgumentProtoSchema, {
++                target: toAffineProto(method, target),
++                exprs: exprs.map((e) => toAffineProto(method, e)),
++            }),
++        };
++        return new Constraint(ct);
++    }
++    /** target == num / denom, rounded towards zero — each expression may use at most one variable */
++    addDivisionEquality(target, num, denom) {
++        const method = 'addDivisionEquality';
++        const ct = this.addConstraintProto();
++        ct.constraint = {
++            case: 'intDiv',
++            value: create(LinearArgumentProtoSchema, {
++                target: toAffineProto(method, target),
++                exprs: [toAffineProto(method, num), toAffineProto(method, denom)],
++            }),
++        };
++        return new Constraint(ct);
++    }
++    /** target == expr % mod — each expression may use at most one variable, and mod must be > 0 */
++    addModuloEquality(target, expr, mod) {
++        const method = 'addModuloEquality';
++        const ct = this.addConstraintProto();
++        ct.constraint = {
++            case: 'intMod',
++            value: create(LinearArgumentProtoSchema, {
++                target: toAffineProto(method, target),
++                exprs: [toAffineProto(method, expr), toAffineProto(method, mod)],
++            }),
++        };
++        return new Constraint(ct);
++    }
++    /** target == max(exprs) */
++    addMaxEquality(target, exprs) {
++        const ct = this.addConstraintProto();
++        ct.constraint = {
++            case: 'linMax',
++            value: create(LinearArgumentProtoSchema, {
++                target: toLinearExpr(target).toProto(),
++                exprs: exprs.map((e) => toLinearExpr(e).toProto()),
++            }),
++        };
++        return new Constraint(ct);
++    }
++    /** target == min(exprs), encoded as -target == max(-exprs) */
++    addMinEquality(target, exprs) {
++        return this.addMaxEquality(toLinearExpr(target).negate(), exprs.map((e) => toLinearExpr(e).negate()));
+     }
+     // ── Objective ──
+     minimize(expr) {
+@@ -208,4 +263,17 @@
+         });
+     }
+ }
++/**
++ * CP-SAT rejects intProd, intDiv and intMod when any expression has more than one
++ * variable, but only as MODEL_INVALID at solve time. Failing here instead puts the
++ * stack trace at the call that built the bad constraint.
++ */
++function toAffineProto(method, value) {
++    const expr = toLinearExpr(value);
++    if (expr.terms.size > 1) {
++        throw new Error(`${method}: each expression may use at most one variable, but one uses ${expr.terms.size}. ` +
++            'Add an intermediate variable, constrain it to equal the expression, and pass that instead.');
++    }
++    return expr.toProto();
++}
+ //# sourceMappingURL=cp-model.js.map--- npm/solver/cp-solver.js
++++ rebuilt/solver/cp-solver.js
+@@ -54,6 +54,12 @@
+         satParams.numWorkers = 8;
+         if (params?.maxTimeInSeconds !== undefined) {
+             satParams.maxTimeInSeconds = params.maxTimeInSeconds;
++        }
++        if (params?.maxDeterministicTime !== undefined) {
++            satParams.maxDeterministicTime = params.maxDeterministicTime;
++        }
++        if (params?.randomSeed !== undefined) {
++            satParams.randomSeed = params.randomSeed;
+         }
+         if (params?.numWorkers !== undefined) {
+             satParams.numWorkers = params.numWorkers;
+--- npm/model/int-var.js
++++ rebuilt/model/int-var.js
+@@ -39,9 +39,7 @@
+         const lhs = this.toLinearExpr();
+         const rhs = toLinearExpr(other);
+         const diff = lhs.minus(rhs);
+-        // CP-SAT encodes != via domain: [INT_MIN, -1] U [1, INT_MAX]
+-        // We'll handle this specially in CpModel.add()
+-        return new BoundedLinearExpression(diff, BigInt(INT_VAR_MIN), BigInt(INT_VAR_MAX));
++        return BoundedLinearExpression.notEqualZero(diff);
+     }
+     /** expr <= other */
+     le(other) {
+--- npm/model/linear-expr.js
++++ rebuilt/model/linear-expr.js
+@@ -62,6 +62,13 @@
+         const diff = this.minus(rhs);
+         return new BoundedLinearExpression(diff, 0n, 0n);
+     }
++    /** expr != value — encoded as a domain with a hole at 0 */
++    notEquals(other) {
++        const rhs = typeof other === 'number' || typeof other === 'bigint'
++            ? LinearExpr.fromConstant(other) : other;
++        const diff = this.minus(rhs);
++        return BoundedLinearExpression.notEqualZero(diff);
++    }
+     /** expr <= value */
+     le(other) {
+         const rhs = typeof other === 'number' || typeof other === 'bigint'
+@@ -105,17 +112,27 @@
+     }
+ }
+ /**
+- * Represents a bounded linear expression: lb <= expr <= ub.
++ * Represents a bounded linear expression: expr in domain.
++ * The domain is a flat list of sorted, disjoint intervals [lb0, ub0, lb1, ub1, ...];
++ * lb and ub are its overall bounds.
+  * Created by comparison methods on LinearExpr/IntVar.
+  */
+ export class BoundedLinearExpression {
+     expr;
+     lb;
+     ub;
+-    constructor(expr, lb, ub) {
++    domain;
++    constructor(expr, lb, ub, domain = [lb, ub]) {
+         this.expr = expr;
+         this.lb = lb;
+         this.ub = ub;
++        this.domain = domain;
++    }
++    /** expr != 0: [INT_MIN, -1] U [1, INT_MAX] */
++    static notEqualZero(expr) {
++        return new BoundedLinearExpression(expr, -4503599627370496n, 4503599627370496n, [
++            -4503599627370496n, -1n, 1n, 4503599627370496n,
++        ]);
+     }
+ }
+ /** Helper to convert something that could be LinearExpr, number, or has toLinearExpr() */

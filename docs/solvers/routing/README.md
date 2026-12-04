@@ -1,5 +1,8 @@
 # OR-Tools Routing for JavaScript
 
+A small standalone package for route optimization, with a simple
+JavaScript and TypeScript API.
+
 [![npm: routing-wasm](https://img.shields.io/npm/v/routing-wasm?logo=npm&label=routing-wasm)](https://www.npmjs.com/package/routing-wasm)
 [![npm: or-tools-wasm](https://img.shields.io/npm/v/or-tools-wasm?logo=npm&label=or-tools-wasm)](https://www.npmjs.com/package/or-tools-wasm)
 [![GitHub](https://img.shields.io/badge/GitHub-or--tools--wasm-181717?logo=github)](https://github.com/Axelwickm/or-tools-wasm)
@@ -9,6 +12,9 @@
 ```sh
 npm install routing-wasm
 ```
+
+Works in the browser without special headers; enable
+[COOP/COEP headers](https://github.com/Axelwickm/or-tools-wasm/blob/stable/docs/setup.md#browser-requirements) for multithreaded solving.
 
 [**Main repository**](https://github.com/Axelwickm/or-tools-wasm) · [Documentation](https://github.com/Axelwickm/or-tools-wasm/blob/main/docs/README.md) · [Full library on npm](https://www.npmjs.com/package/or-tools-wasm) · [Google OR-Tools](https://github.com/google/or-tools)
 
@@ -87,7 +93,7 @@ The existing `or-tools-wasm/routing` import remains supported. Choose either dis
 ## Compatibility
 
 `routing-wasm` runs in Chromium browsers and Firefox, and in Node.js, Deno,
-and Bun. Browsers can run single-threaded without headers; see [setup](../../setup.md#browser-requirements).
+and Bun.
 JSPI and Asyncify runtimes are selected automatically.
 
 Supported bundlers include Vite, Webpack, and Rollup. The same API also supports

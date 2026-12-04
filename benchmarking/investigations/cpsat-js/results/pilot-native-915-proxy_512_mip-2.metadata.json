@@ -1,0 +1,19 @@
+{
+  "time": 1796404382.530988,
+  "load": [
+    4.03173828125,
+    3.875,
+    3.3857421875
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "0,2,4,6,8,10,12,14",
+    "/tmp/cpsat-native-915/bin/python",
+    "/home/axel/own/or-tools-wasm/benchmarking/investigations/cpsat-js/native_runner.py",
+    "proxy_512_mip",
+    "2",
+    "0",
+    "0"
+  ]
+}

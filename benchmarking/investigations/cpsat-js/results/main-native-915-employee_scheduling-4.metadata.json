@@ -1,0 +1,22 @@
+{
+  "time": 1796405354.535367,
+  "load": [
+    7.7685546875,
+    7.92333984375,
+    6.4462890625
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "0,2,4,6,8,10,12,14",
+    "/tmp/cpsat-native-915/bin/python",
+    "/home/axel/own/or-tools-wasm/benchmarking/investigations/cpsat-js/native_runner.py",
+    "employee_scheduling",
+    "4",
+    "5",
+    "0"
+  ],
+  "parameters_sha256": "947bb955f7d21ae05cadee828575a01e921fa4b165aa0a81946ed02851035bf3",
+  "parameters_hex": "f80101a1020000000000003e40f00c04",
+  "affinity": "0,2,4,6,8,10,12,14"
+}

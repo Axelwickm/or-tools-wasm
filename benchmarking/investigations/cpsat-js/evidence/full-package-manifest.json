@@ -1,0 +1,1209 @@
+{
+  "id": "or-tools-wasm@2.2.0",
+  "name": "or-tools-wasm",
+  "version": "2.2.0",
+  "size": 57704420,
+  "unpackedSize": 180294440,
+  "shasum": "ea071bc8c96d169891a53e96857f0f53028e864b",
+  "integrity": "sha512-86oJDk9LNcSQvF1sXH4P0WQn/j3CMpWMQJ1QWSnK3h0AHgd1PTYlc/25zZb/Rk7zYYkIbh4GvlN8EsrwfjerkA==",
+  "filename": "or-tools-wasm-2.2.0.tgz",
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 11358,
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "size": 15339,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/browser_threading.js",
+      "size": 1112,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/cp_sat/worker.js",
+      "size": 165114,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/cp-sat.js",
+      "size": 684212,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/index.js",
+      "size": 731,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/knapsack.js",
+      "size": 200948,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/knapsack/worker.js",
+      "size": 152655,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/mathopt.js",
+      "size": 807908,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/mathopt/worker.js",
+      "size": 177648,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/mp_solver/worker.js",
+      "size": 180138,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/mp-solver.js",
+      "size": 560609,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/network_flow/worker.js",
+      "size": 153471,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/network-flow.js",
+      "size": 207575,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/pdlp.js",
+      "size": 508132,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/pdlp/worker.js",
+      "size": 172923,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/rcpsp.js",
+      "size": 698200,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/routing.js",
+      "size": 797489,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/routing/worker.js",
+      "size": 336640,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/runtime_loader_core.js",
+      "size": 2363,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/runtime_loader.js",
+      "size": 1184,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/runtime/cp_sat.js",
+      "size": 676,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/runtime/graph.js",
+      "size": 690,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/runtime/mathopt.js",
+      "size": 710,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/runtime/mp_solver.js",
+      "size": 726,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/runtime/pdlp.js",
+      "size": 680,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/runtime/routing.js",
+      "size": 710,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/runtime/set_cover.js",
+      "size": 726,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/set_cover/worker.js",
+      "size": 174949,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/browser/set-cover.js",
+      "size": 253827,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/browser_threading.d.ts",
+      "size": 294,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/callback_validation.d.ts",
+      "size": 176,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/cloud_executor.d.ts",
+      "size": 1180,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/cloud_notice.d.ts",
+      "size": 461,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/cp_sat/api.d.ts",
+      "size": 3337,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/cp_sat/direct_executor.d.ts",
+      "size": 771,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/cp_sat/high_level_api.d.ts",
+      "size": 20067,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/cp_sat/protocol.d.ts",
+      "size": 1399,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/cp_sat/worker.d.ts",
+      "size": 11,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/cp-sat.d.ts",
+      "size": 2013,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/executor_configuration.d.ts",
+      "size": 1431,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/bridge/cp_sat_pb.d.ts",
+      "size": 13588,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/bridge/job_pb.d.ts",
+      "size": 23352,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/bridge/knapsack_pb.d.ts",
+      "size": 4927,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/bridge/mathopt_expression_bounds_pb.d.ts",
+      "size": 3347,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/bridge/mathopt_feasibility_pb.d.ts",
+      "size": 4103,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/bridge/mathopt_iis_pb.d.ts",
+      "size": 3440,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/bridge/mathopt_model_transform_pb.d.ts",
+      "size": 6075,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/bridge/mathopt_pb.d.ts",
+      "size": 23445,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/bridge/mathopt_solution_improvement_pb.d.ts",
+      "size": 3558,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/bridge/mp_solver_pb.d.ts",
+      "size": 58059,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/bridge/network_flow_pb.d.ts",
+      "size": 10086,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/bridge/pdlp_pb.d.ts",
+      "size": 32220,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/bridge/routing_pb.d.ts",
+      "size": 216006,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/bridge/set_cover_pb.d.ts",
+      "size": 27307,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/cp_model.d.ts",
+      "size": 36994,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/cp_sat_schemas.d.ts",
+      "size": 136053,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/mathopt_callback_schemas.d.ts",
+      "size": 25938,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/mathopt_callback_types.d.ts",
+      "size": 3043,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/mathopt_model_schemas.d.ts",
+      "size": 27657,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/mathopt_model_types.d.ts",
+      "size": 5309,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/mathopt_result_schemas.d.ts",
+      "size": 318629,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/mathopt_result_types.d.ts",
+      "size": 43219,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/mp_solver_types.d.ts",
+      "size": 6541,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/pdlp_schemas.d.ts",
+      "size": 76532,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/pdlp_types.d.ts",
+      "size": 14547,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/routing_parameters.d.ts",
+      "size": 13780,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/routing_schemas.d.ts",
+      "size": 174333,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/generated/sat_parameters.d.ts",
+      "size": 104743,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/index.d.ts",
+      "size": 193,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/int64.d.ts",
+      "size": 392,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/knapsack.d.ts",
+      "size": 816,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/knapsack/api.d.ts",
+      "size": 1831,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/knapsack/direct_executor.d.ts",
+      "size": 671,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/knapsack/native_runtime.d.ts",
+      "size": 501,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/knapsack/protocol.d.ts",
+      "size": 702,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/knapsack/worker.d.ts",
+      "size": 11,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt.d.ts",
+      "size": 3615,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/api.d.ts",
+      "size": 13711,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/callbacks.d.ts",
+      "size": 910,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/direct_executor.d.ts",
+      "size": 750,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/execution.d.ts",
+      "size": 2222,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/expressions.d.ts",
+      "size": 6121,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/feasibility.d.ts",
+      "size": 1089,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/iis.d.ts",
+      "size": 2557,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/model_proto.d.ts",
+      "size": 2377,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/model_snapshot.d.ts",
+      "size": 3150,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/model.d.ts",
+      "size": 13152,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/parameters.d.ts",
+      "size": 4184,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/protocol.d.ts",
+      "size": 2361,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/result_proto.d.ts",
+      "size": 1965,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/results.d.ts",
+      "size": 760,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/rpc_proto.d.ts",
+      "size": 679,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/sessions.d.ts",
+      "size": 3278,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/solution_improvement.d.ts",
+      "size": 639,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/types.d.ts",
+      "size": 12592,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/variable.d.ts",
+      "size": 1123,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mathopt/worker.d.ts",
+      "size": 11,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mp_solver/api.d.ts",
+      "size": 19522,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mp_solver/callbacks.d.ts",
+      "size": 1225,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mp_solver/direct_executor.d.ts",
+      "size": 728,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mp_solver/protocol.d.ts",
+      "size": 4128,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mp_solver/text_parameter_threads.d.ts",
+      "size": 106,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mp_solver/worker.d.ts",
+      "size": 11,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/mp-solver.d.ts",
+      "size": 1274,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/network_flow/api.d.ts",
+      "size": 4760,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/network_flow/direct_executor.d.ts",
+      "size": 723,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/network_flow/protocol.d.ts",
+      "size": 1376,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/network_flow/worker.d.ts",
+      "size": 11,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/network-flow.d.ts",
+      "size": 999,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/package_metadata.d.ts",
+      "size": 92,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/pdlp.d.ts",
+      "size": 1076,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/pdlp/api.d.ts",
+      "size": 5226,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/pdlp/direct_executor.d.ts",
+      "size": 707,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/pdlp/proto.d.ts",
+      "size": 650,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/pdlp/protocol.d.ts",
+      "size": 1504,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/pdlp/worker.d.ts",
+      "size": 11,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/protobufjs_helpers.d.ts",
+      "size": 983,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/rcpsp.d.ts",
+      "size": 636,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/rcpsp/api.d.ts",
+      "size": 4492,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/rcpsp/psplib.d.ts",
+      "size": 201,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/routing.d.ts",
+      "size": 2555,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/routing/api.d.ts",
+      "size": 44359,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/routing/direct_executor.d.ts",
+      "size": 719,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/routing/expressions.d.ts",
+      "size": 2801,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/routing/native_runtime.d.ts",
+      "size": 318,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/routing/protocol.d.ts",
+      "size": 16914,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/routing/route_callbacks.d.ts",
+      "size": 251,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/routing/search_parameters.d.ts",
+      "size": 799,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/routing/worker.d.ts",
+      "size": 11,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/runtime_loader_core.d.ts",
+      "size": 1153,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/runtime_loader_node.d.ts",
+      "size": 1709,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/runtime_loader.d.ts",
+      "size": 493,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/runtime/cp_sat.d.ts",
+      "size": 212,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/runtime/graph.d.ts",
+      "size": 222,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/runtime/mathopt.d.ts",
+      "size": 226,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/runtime/mp_solver.d.ts",
+      "size": 228,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/runtime/pdlp.d.ts",
+      "size": 220,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/runtime/routing.d.ts",
+      "size": 226,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/runtime/set_cover.d.ts",
+      "size": 228,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/set_cover/api.d.ts",
+      "size": 13980,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/set_cover/direct_executor.d.ts",
+      "size": 793,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/set_cover/protocol.d.ts",
+      "size": 4408,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/set_cover/worker.d.ts",
+      "size": 11,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/set-cover.d.ts",
+      "size": 1341,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/solver_bridge.d.ts",
+      "size": 2489,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/solver_executor.d.ts",
+      "size": 2955,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/solver_job.d.ts",
+      "size": 1147,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/solver_server_executor.d.ts",
+      "size": 1056,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/solver_worker.d.ts",
+      "size": 1171,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/wasm_memory.d.ts",
+      "size": 837,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/wasm_module_types.d.ts",
+      "size": 425,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/wasm_runtime_lock.d.ts",
+      "size": 170,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/lib/worker_helpers.d.ts",
+      "size": 3013,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node-wasm/cp_sat_runtime_node_asyncify.js",
+      "size": 106733,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node-wasm/cp_sat_runtime_node.js",
+      "size": 102802,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node-wasm/graph_runtime_node_asyncify.js",
+      "size": 51180,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node-wasm/graph_runtime_node.js",
+      "size": 47552,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node-wasm/mathopt_runtime_node_asyncify.js",
+      "size": 119543,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node-wasm/mathopt_runtime_node.js",
+      "size": 112157,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node-wasm/mp_solver_runtime_node_asyncify.js",
+      "size": 140265,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node-wasm/mp_solver_runtime_node.js",
+      "size": 131754,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node-wasm/pdlp_runtime_node_asyncify.js",
+      "size": 53019,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node-wasm/pdlp_runtime_node.js",
+      "size": 49394,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node-wasm/routing_runtime_node_asyncify.js",
+      "size": 136837,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node-wasm/routing_runtime_node.js",
+      "size": 138892,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node-wasm/set_cover_runtime_node_asyncify.js",
+      "size": 108634,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node-wasm/set_cover_runtime_node.js",
+      "size": 104681,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/cp_sat/worker_runtime.js",
+      "size": 172668,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/cp_sat/worker.js",
+      "size": 453,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/cp-sat.js",
+      "size": 731676,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/index.js",
+      "size": 723,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/knapsack.js",
+      "size": 215827,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/knapsack/worker_runtime.js",
+      "size": 159716,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/knapsack/worker.js",
+      "size": 455,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/mathopt.js",
+      "size": 872811,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/mathopt/worker_runtime.js",
+      "size": 185247,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/mathopt/worker.js",
+      "size": 454,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/mp_solver/worker_runtime.js",
+      "size": 187527,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/mp_solver/worker.js",
+      "size": 456,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/mp-solver.js",
+      "size": 605284,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/network_flow/worker_runtime.js",
+      "size": 160536,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/network_flow/worker.js",
+      "size": 459,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/network-flow.js",
+      "size": 222725,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/pdlp.js",
+      "size": 552576,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/pdlp/worker_runtime.js",
+      "size": 180513,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/pdlp/worker.js",
+      "size": 451,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/rcpsp.js",
+      "size": 746373,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/routing.js",
+      "size": 846577,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/routing/worker_runtime.js",
+      "size": 347013,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/routing/worker.js",
+      "size": 454,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/runtime_loader.js",
+      "size": 6338,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/set_cover/worker_runtime.js",
+      "size": 181951,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/set_cover/worker.js",
+      "size": 456,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/node/set-cover.js",
+      "size": 270107,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/cp_sat_runtime_asyncify.js",
+      "size": 103865,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/cp_sat_runtime_asyncify.wasm",
+      "size": 11456796,
+      "mode": 493
+    },
+    {
+      "path": "build/javascript/wasm/cp_sat_runtime_asyncify.wasm.map",
+      "size": 433184,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/cp_sat_runtime.d.ts",
+      "size": 1971,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/cp_sat_runtime.js",
+      "size": 99925,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/cp_sat_runtime.wasm",
+      "size": 7249550,
+      "mode": 493
+    },
+    {
+      "path": "build/javascript/wasm/cp_sat_runtime.wasm.map",
+      "size": 328736,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/graph_runtime_asyncify.js",
+      "size": 48331,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/graph_runtime_asyncify.wasm",
+      "size": 785064,
+      "mode": 493
+    },
+    {
+      "path": "build/javascript/wasm/graph_runtime_asyncify.wasm.map",
+      "size": 263698,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/graph_runtime.js",
+      "size": 44694,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/graph_runtime.wasm",
+      "size": 443574,
+      "mode": 493
+    },
+    {
+      "path": "build/javascript/wasm/graph_runtime.wasm.map",
+      "size": 200997,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/mathopt_runtime_asyncify.js",
+      "size": 116676,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/mathopt_runtime_asyncify.wasm",
+      "size": 29574724,
+      "mode": 493
+    },
+    {
+      "path": "build/javascript/wasm/mathopt_runtime_asyncify.wasm.map",
+      "size": 684008,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/mathopt_runtime.js",
+      "size": 109281,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/mathopt_runtime.wasm",
+      "size": 17411388,
+      "mode": 493
+    },
+    {
+      "path": "build/javascript/wasm/mathopt_runtime.wasm.map",
+      "size": 504762,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/mp_solver_runtime_asyncify.js",
+      "size": 137400,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/mp_solver_runtime_asyncify.wasm",
+      "size": 33658231,
+      "mode": 493
+    },
+    {
+      "path": "build/javascript/wasm/mp_solver_runtime_asyncify.wasm.map",
+      "size": 653473,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/mp_solver_runtime.js",
+      "size": 128880,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/mp_solver_runtime.wasm",
+      "size": 20080319,
+      "mode": 493
+    },
+    {
+      "path": "build/javascript/wasm/mp_solver_runtime.wasm.map",
+      "size": 486038,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/pdlp_runtime_asyncify.js",
+      "size": 50314,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/pdlp_runtime_asyncify.wasm",
+      "size": 3984740,
+      "mode": 493
+    },
+    {
+      "path": "build/javascript/wasm/pdlp_runtime_asyncify.wasm.map",
+      "size": 313980,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/pdlp_runtime.js",
+      "size": 46680,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/pdlp_runtime.wasm",
+      "size": 2374654,
+      "mode": 493
+    },
+    {
+      "path": "build/javascript/wasm/pdlp_runtime.wasm.map",
+      "size": 240062,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/routing_runtime_asyncify.js",
+      "size": 133970,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/routing_runtime_asyncify.wasm",
+      "size": 15889582,
+      "mode": 493
+    },
+    {
+      "path": "build/javascript/wasm/routing_runtime_asyncify.wasm.map",
+      "size": 489355,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/routing_runtime.js",
+      "size": 136016,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/routing_runtime.wasm",
+      "size": 9752288,
+      "mode": 493
+    },
+    {
+      "path": "build/javascript/wasm/routing_runtime.wasm.map",
+      "size": 372981,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/set_cover_runtime_asyncify.js",
+      "size": 105624,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/set_cover_runtime_asyncify.wasm",
+      "size": 2994969,
+      "mode": 493
+    },
+    {
+      "path": "build/javascript/wasm/set_cover_runtime_asyncify.wasm.map",
+      "size": 291120,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/set_cover_runtime.js",
+      "size": 101662,
+      "mode": 420
+    },
+    {
+      "path": "build/javascript/wasm/set_cover_runtime.wasm",
+      "size": 1764392,
+      "mode": 493
+    },
+    {
+      "path": "build/javascript/wasm/set_cover_runtime.wasm.map",
+      "size": 223027,
+      "mode": 420
+    },
+    {
+      "path": "package.json",
+      "size": 12532,
+      "mode": 420
+    }
+  ],
+  "entryCount": 239,
+  "bundled": []
+}

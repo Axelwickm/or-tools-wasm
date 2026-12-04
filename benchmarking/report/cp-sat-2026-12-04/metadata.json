@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-04",
+  "command": "BENCH_CPUSET=0,2,4,6,8,10,12,14 benchmarking/run.sh",
+  "source_commit": "ec6ba938b08f093143c79e3031d495c14c569a2e",
+  "worktree": "dirty: benchmark integration and documentation changes",
+  "cpu": "Intel(R) Core(TM) i9-14900HX",
+  "cpu_affinity": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "kernel": "7.2.15-76070215-generic",
+  "architecture": "x86_64",
+  "memory_kib": 32692944,
+  "runs": 5,
+  "warmup_runs": 1,
+  "random_seed": 1,
+  "max_time_seconds": 30,
+  "workers": [
+    1,
+    8
+  ],
+  "conditions": "Sequential benchmark containers on eight physical P cores; shared workstation, CPU frequency and temperature not controlled.",
+  "sha256": {
+    "benchmarking/suites.json": "b9cf1d380898959d0879a2c423cac736f30b8f016be58456efb829c20615d4a2",
+    "benchmarking/models/employee_scheduling.json": "411546f425470e6615e5873116cc3d94ae73f151fd4cedfbde81ad411a37f9ef",
+    "benchmarking/runners/shared/cp_sat.mjs": "eb4c08256f74cf74ea6986556a70a3a4d56aa24e08c9261f8b414c32415181c8",
+    "benchmarking/runners/python/cp_sat.py": "9d97bdca3da04b9f1a4f62089147a2e50f662264f45070dd2d4fba6b3d2c5920",
+    "javascript/build/javascript/wasm/cp_sat_runtime.wasm": "6c62c53b223cda0d47cc3623f71858df209099622da1385af9a53188dbfa4c6d",
+    "benchmarking/package/or-tools-wasm-local.tgz": "5c2ed8353e471952c6e1c37ddff701cf0a23db4b44ecf43113b8affbf64f4652"
+  },
+  "model_proto_sha256": {
+    "binary_mip_95x10": "55e530307ffff09b22bc7099491b17b4a2493b885da959328e119e9c9e76cb37",
+    "employee_scheduling": "2a6f1b333154d6d42123146d6026003a9ae72c5668968c18183b7562dfa48e21"
+  },
+  "recorded_runs": 490,
+  "validated_cp_sat_runs": 140
+}

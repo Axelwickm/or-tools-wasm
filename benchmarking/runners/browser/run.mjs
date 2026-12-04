@@ -19,6 +19,7 @@ const HEADER = [
   'status',
   'objective',
   'execution_ms',
+  'best_bound', 'solver_ms', 'model_ms', 'solve_call_ms', 'validated', 'runtime',
 ];
 
 const CONTENT_TYPES = {
@@ -122,6 +123,13 @@ async function main() {
   if (!outPath) throw new Error('--out is required');
 
   const config = JSON.parse(await readFile(configPath, 'utf8'));
+  if (args.has('solver')) config.problems = config.problems.filter(p => p.solver === args.get('solver'));
+  if (!config.problems.length) throw new Error('No matching benchmark problems');
+  for (const problem of config.problems) {
+    if (problem.modelDataFile) {
+      problem.modelData = JSON.parse(await readFile(resolve(repoRoot, 'benchmarking', problem.modelDataFile), 'utf8'));
+    }
+  }
   const runs = Number(args.get('runs') ?? config.runs ?? 1);
   const warmupRuns = Number(args.get('warmup-runs') ?? config.warmupRuns ?? 1);
   const sha = gitSha();

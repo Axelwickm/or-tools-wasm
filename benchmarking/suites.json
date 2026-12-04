@@ -1,7 +1,10 @@
 {
-  "runs": 3,
+  "runs": 5,
   "warmupRuns": 1,
-  "threads": [1, 8],
+  "threads": [
+    1,
+    8
+  ],
   "problems": [
     {
       "suite": "core",
@@ -9,7 +12,19 @@
       "problem": "binary_mip_95x10",
       "variables": 95,
       "constraints": 10,
-      "timeLimitSeconds": 5
+      "timeLimitSeconds": 30,
+      "randomSeed": 1,
+      "expectedObjective": 2127
+    },
+    {
+      "suite": "core",
+      "solver": "cp_sat",
+      "problem": "employee_scheduling",
+      "modelDataFile": "models/employee_scheduling.json",
+      "variables": 672,
+      "timeLimitSeconds": 30,
+      "randomSeed": 1,
+      "expectedObjective": 992
     },
     {
       "suite": "core",

@@ -1,0 +1,24 @@
+{
+  "ours_source": "ec6ba938b08f093143c79e3031d495c14c569a2e",
+  "ours_package_version": "2.2.0",
+  "existing_standalone_artifact_version": "2.1.0 (stale; not benchmarked)",
+  "ours_runtime_version": "9.15.6965",
+  "ours_upstream_tag_sha": "551ad10d94835c99e5e1e684500d3db398c0e345",
+  "competitor_source": "93558935fd7367863b16adfea7650cec4d9c2969",
+  "competitor_package_version": "1.5.1",
+  "competitor_runtime_version": "9.12.1",
+  "competitor_declared_upstream_tag": "v9.12",
+  "upstream_v912_tag_sha": "b8e881fbde473a9e33e0dac475e498559eb0459d",
+  "ours_emscripten": "6.0.8",
+  "ours_clang": "24.0.0git, 4bfd08c2d769736841ae4f5705d76fa6daa39027",
+  "competitor_declared_docker_emscripten": "3.1.73",
+  "competitor_binary_compiler_version": "unavailable: no producer custom section or build logs in npm tarball",
+  "native_versions": [
+    "9.12.4544",
+    "9.15.6755"
+  ],
+  "node": "v26.10.0",
+  "python": "Python 3.12.12",
+  "cpus": "0,2,4,6,8,10,12,14 (8 distinct P cores; no SMT siblings)",
+  "date": "2026-12-04"
+}

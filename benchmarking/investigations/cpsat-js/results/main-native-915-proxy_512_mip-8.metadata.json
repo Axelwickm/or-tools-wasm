@@ -1,0 +1,22 @@
+{
+  "time": 1796404968.9506433,
+  "load": [
+    10.83056640625,
+    8.47021484375,
+    5.7392578125
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "0,2,4,6,8,10,12,14",
+    "/tmp/cpsat-native-915/bin/python",
+    "/home/axel/own/or-tools-wasm/benchmarking/investigations/cpsat-js/native_runner.py",
+    "proxy_512_mip",
+    "8",
+    "5",
+    "0"
+  ],
+  "parameters_sha256": "0e42ab0c5cce08be0b4f4cc2b1b3d415253ee829e18cb9606f7c5b09d735b6db",
+  "parameters_hex": "f80101a1020000000000001440c80200d00b00d80b00f00c08",
+  "affinity": "0,2,4,6,8,10,12,14"
+}

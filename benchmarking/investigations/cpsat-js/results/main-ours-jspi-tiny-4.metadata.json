@@ -1,0 +1,23 @@
+{
+  "time": 1796404485.7340276,
+  "load": [
+    5.2646484375,
+    4.3271484375,
+    3.59423828125
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "0,2,4,6,8,10,12,14",
+    "node",
+    "/home/axel/own/or-tools-wasm/benchmarking/investigations/cpsat-js/wasm_runner.mjs",
+    "ours-jspi",
+    "tiny",
+    "4",
+    "5",
+    "0"
+  ],
+  "parameters_sha256": "947bb955f7d21ae05cadee828575a01e921fa4b165aa0a81946ed02851035bf3",
+  "parameters_hex": "f80101a1020000000000003e40f00c04",
+  "affinity": "0,2,4,6,8,10,12,14"
+}

@@ -1,0 +1,336 @@
+{
+  "alternative_pool_size": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 325,
+      "default": "1"
+    }
+  },
+  "binary_minimization_algorithm": {
+    "v9.12": {
+      "field": 34,
+      "default": "1"
+    },
+    "v9.15": {
+      "field": 34,
+      "default": "5"
+    }
+  },
+  "check_drat_proof": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 346,
+      "default": "False"
+    }
+  },
+  "check_lrat_proof": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 344,
+      "default": "False"
+    }
+  },
+  "check_merged_lrat_proof": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 352,
+      "default": "False"
+    }
+  },
+  "chronological_backtrack_min_conflicts": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 332,
+      "default": "1000"
+    }
+  },
+  "clause_cleanup_lbd_tier1": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 349,
+      "default": "0"
+    }
+  },
+  "clause_cleanup_lbd_tier2": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 350,
+      "default": "0"
+    }
+  },
+  "clause_cleanup_period_increment": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 337,
+      "default": "0"
+    }
+  },
+  "clause_cleanup_protection": {
+    "v9.12": {
+      "field": 58,
+      "default": "0"
+    },
+    "v9.15": null
+  },
+  "create_1uip_boolean_during_icr": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 341,
+      "default": "True"
+    }
+  },
+  "debug_crash_if_lrat_check_fails": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 339,
+      "default": "False"
+    }
+  },
+  "decision_subsumption_during_conflict_analysis": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 353,
+      "default": "True"
+    }
+  },
+  "eagerly_subsume_last_n_conflicts": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 343,
+      "default": "4"
+    }
+  },
+  "extra_subsumption_during_conflict_analysis": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 351,
+      "default": "True"
+    }
+  },
+  "filter_sat_postsolve_clauses": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 324,
+      "default": "False"
+    }
+  },
+  "find_clauses_that_are_exactly_one": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 333,
+      "default": "True"
+    }
+  },
+  "inprocessing_use_congruence_closure": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 342,
+      "default": "True"
+    }
+  },
+  "inprocessing_use_sat_sweeping": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 354,
+      "default": "False"
+    }
+  },
+  "load_at_most_ones_in_sat_presolve": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 335,
+      "default": "False"
+    }
+  },
+  "max_alldiff_domain_size": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 320,
+      "default": "256"
+    }
+  },
+  "max_backjump_levels": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 331,
+      "default": "50"
+    }
+  },
+  "max_domain_size_for_linear2_expansion": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 340,
+      "default": "8"
+    }
+  },
+  "max_drat_time_in_seconds": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 348,
+      "default": "inf"
+    }
+  },
+  "no_overlap_2d_boolean_relations_limit": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 321,
+      "default": "10"
+    }
+  },
+  "output_drat_proof": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 347,
+      "default": "False"
+    }
+  },
+  "output_lrat_proof": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 345,
+      "default": "False"
+    }
+  },
+  "routing_cut_max_infeasible_path_length": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 317,
+      "default": "6"
+    }
+  },
+  "routing_cut_subset_size_for_exact_binary_relation_bound": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 316,
+      "default": "8"
+    }
+  },
+  "routing_cut_subset_size_for_shortest_paths_bound": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 318,
+      "default": "8"
+    }
+  },
+  "share_glue_clauses": {
+    "v9.12": {
+      "field": 285,
+      "default": "False"
+    },
+    "v9.15": {
+      "field": 285,
+      "default": "True"
+    }
+  },
+  "share_glue_clauses_dtime": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 322,
+      "default": "1.0"
+    }
+  },
+  "share_linear2_bounds": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 326,
+      "default": "False"
+    }
+  },
+  "shared_tree_num_workers": {
+    "v9.12": {
+      "field": 235,
+      "default": "0"
+    },
+    "v9.15": {
+      "field": 235,
+      "default": "-1"
+    }
+  },
+  "shared_tree_split_min_dtime": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 328,
+      "default": "0.1"
+    }
+  },
+  "shaving_deterministic_time_in_probing_search": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 204,
+      "default": "0.001"
+    }
+  },
+  "shaving_search_deterministic_time": {
+    "v9.12": {
+      "field": 205,
+      "default": "0.001"
+    },
+    "v9.15": {
+      "field": 205,
+      "default": "0.1"
+    }
+  },
+  "solution_pool_diversity_limit": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 329,
+      "default": "10"
+    }
+  },
+  "subsume_during_vivification": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 355,
+      "default": "True"
+    }
+  },
+  "transitive_precedences_work_limit": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 327,
+      "default": "1000000"
+    }
+  },
+  "use_chronological_backtracking": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 330,
+      "default": "False"
+    }
+  },
+  "use_linear3_for_no_overlap_2d_precedences": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 323,
+      "default": "True"
+    }
+  },
+  "use_new_integer_conflict_resolution": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 336,
+      "default": "False"
+    }
+  },
+  "use_shaving_in_probing_search": {
+    "v9.12": {
+      "field": 204,
+      "default": "True"
+    },
+    "v9.15": null
+  },
+  "use_variables_shaving_search": {
+    "v9.12": {
+      "field": 289,
+      "default": "False"
+    },
+    "v9.15": null
+  },
+  "variables_shaving_level": {
+    "v9.12": null,
+    "v9.15": {
+      "field": 289,
+      "default": "-1"
+    }
+  }
+}

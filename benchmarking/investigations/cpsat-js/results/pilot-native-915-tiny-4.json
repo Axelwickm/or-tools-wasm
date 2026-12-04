@@ -1,0 +1,26 @@
+[
+  {
+    "engine": "native-9.15.6755",
+    "problem": "tiny",
+    "workers": 4,
+    "run": -1,
+    "warmup": true,
+    "init_ms": 95.69421900005182,
+    "copy_ms": 0.04514799957178184,
+    "call_ms": 6.0188320003362605,
+    "solver_ms": 5.565156,
+    "status": 4,
+    "objective": 20.0,
+    "bound": 20.0,
+    "deterministic_time": 3.0000000000000004e-08,
+    "branches": 0,
+    "conflicts": 0,
+    "solution": [
+      10,
+      0
+    ],
+    "solution_info": "default_lp",
+    "extract_ms": 0.12588499976118328,
+    "total_ms": 6.191387999933795
+  }
+]

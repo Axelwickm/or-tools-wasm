@@ -1,0 +1,26 @@
+{
+  "/tmp/cpsat-js-investigation/build/portable/cpsat.wasm": {
+    "bytes": 6132693,
+    "sha256": "688265a75462a75df2c1371af86870435ac5b9c815cd94ae1a2fd82bd57bca1b"
+  },
+  "/tmp/cpsat-js-investigation/build/portable/cpsat.mjs": {
+    "bytes": 68069,
+    "sha256": "4ec4acefd3a749e1b56e4a928fadf0b23668e18da6bddb5cfe00980d3e3444a3"
+  },
+  "/tmp/cpsat-js-investigation/build/threaded/cpsat.wasm": {
+    "bytes": 6152845,
+    "sha256": "1f7617ff6df59464f20d647b42f9b30bed72f2136e107cab77981e781f4c1541"
+  },
+  "/tmp/cpsat-js-investigation/build/threaded/cpsat.mjs": {
+    "bytes": 85303,
+    "sha256": "1bb51d2adf90b0f9cfef3789bb26a4d37dc4f3c5ef0a6b24f59033851a4e9c38"
+  },
+  "javascript/build/javascript/wasm/cp_sat_runtime_asyncify.wasm": {
+    "bytes": 11456796,
+    "sha256": "c127e505464ce2dda0f45288d9aad2433842a7a03235914ad4109e7b00886e04"
+  },
+  "javascript/build/javascript/wasm/cp_sat_runtime.wasm": {
+    "bytes": 7249550,
+    "sha256": "6c62c53b223cda0d47cc3623f71858df209099622da1385af9a53188dbfa4c6d"
+  }
+}

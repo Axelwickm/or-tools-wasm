@@ -1,0 +1,18 @@
+{
+  "verified_solutions": 1229,
+  "proven_optima": {
+    "employee_scheduling": 992.0,
+    "binary_mip_95x10": 2127.0,
+    "jobshop_10x10": 456.0,
+    "tiny": 20.0,
+    "jobshop_8x8": 358.0
+  },
+  "checks": [
+    "domains",
+    "all constraints",
+    "recomputed objective",
+    "bound direction",
+    "equal bound at OPTIMAL",
+    "cross-run optimum agreement"
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "tiny",
+    "description": "Two-variable optimization; optimum 20. Overhead case.",
+    "variables": 2,
+    "constraints": 1,
+    "sha256": "16d9953220713c8f9715b6c66d6bc6d7f455d2b48c16b72e0aefccf05fb1f973",
+    "bytes": 86,
+    "construction_ms": 0.5809049998788396,
+    "serialization_ms": 0.01101300040318165
+  },
+  {
+    "name": "binary_mip_95x10",
+    "description": "Exact coefficients, ordering, domains and objective from benchmarking/runners/node/run.mjs; explicit seed 1 and a generous 30s limit.",
+    "variables": 95,
+    "constraints": 10,
+    "sha256": "55e530307ffff09b22bc7099491b17b4a2493b885da959328e119e9c9e76cb37",
+    "bytes": 4165,
+    "construction_ms": 7.908268000392127,
+    "serialization_ms": 0.031205999221128877
+  },
+  {
+    "name": "proxy_512_mip",
+    "description": "512-variable proxy extending our binary MIP generator. NOT the unpublished cpsat-js headline model, whose constraints are unavailable.",
+    "variables": 512,
+    "constraints": 10,
+    "sha256": "0d7a19c9fcb927a9fdd5a4bae9d51711eb7229542614f7cabc8a7055630c97fa",
+    "bytes": 26333,
+    "construction_ms": 24.44061900041561,
+    "serialization_ms": 0.13977599974168697
+  },
+  {
+    "name": "employee_scheduling",
+    "description": "16 staff, 14 days, 3 shifts; coverage, senior skills, rest, max five consecutive days, balanced workloads and weighted preferences.",
+    "variables": 672,
+    "constraints": 676,
+    "sha256": "2a6f1b333154d6d42123146d6026003a9ae72c5668968c18183b7562dfa48e21",
+    "bytes": 47579,
+    "construction_ms": 27.644988999782072,
+    "serialization_ms": 0.23674400017625885
+  },
+  {
+    "name": "jobshop_8x8",
+    "description": "Seeded 8-job/8-machine disjunctive job shop, minimize makespan; seed 103.",
+    "variables": 129,
+    "constraints": 136,
+    "sha256": "ee22aa4b38ca01ab37554c7669834f3e37bd8d750aa1723ce7f3bdcd120f67bd",
+    "bytes": 5936,
+    "construction_ms": 2.91642799948022,
+    "serialization_ms": 0.052086999858147465
+  },
+  {
+    "name": "jobshop_10x10",
+    "description": "Harder seeded 10-job/10-machine disjunctive job shop, minimize makespan; seed 103. Added because the 8x8 pilot solved too easily.",
+    "variables": 201,
+    "constraints": 210,
+    "sha256": "dfa8cb0d9c10bcfa74316ccf9661c1c858f65acddb3ffdf375ddf9c30b6afe4e",
+    "bytes": 9403,
+    "construction_ms": 4.355799999757437,
+    "serialization_ms": 0.07882499994593672
+  }
+]

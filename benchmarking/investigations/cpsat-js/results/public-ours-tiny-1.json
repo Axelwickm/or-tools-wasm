@@ -1,0 +1,1022 @@
+[
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": -1,
+    "warmup": true,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 1.427474000000018,
+    "serialization_ms": 33.385024999999985,
+    "call_ms": 118.291033,
+    "solver_ms": 84.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 0,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.1848449999999957,
+    "serialization_ms": 0.2449359999999956,
+    "call_ms": 1.8374830000000202,
+    "solver_ms": 1.000192,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 1,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.1238180000000284,
+    "serialization_ms": 0.21157099999999218,
+    "call_ms": 1.821078,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 2,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.12842399999999543,
+    "serialization_ms": 0.21061299999996663,
+    "call_ms": 1.4909269999999992,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 3,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.13550600000002078,
+    "serialization_ms": 0.15814299999999548,
+    "call_ms": 1.445316000000048,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 4,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.13327699999996412,
+    "serialization_ms": 0.15348600000004353,
+    "call_ms": 1.8186779999999771,
+    "solver_ms": 1.000192,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 5,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.09177099999999427,
+    "serialization_ms": 0.16464400000000978,
+    "call_ms": 1.3105469999999855,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 6,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.10481400000003305,
+    "serialization_ms": 0.1569069999999897,
+    "call_ms": 1.4356179999999767,
+    "solver_ms": 1.000192,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 7,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.08434099999999489,
+    "serialization_ms": 0.11768999999998186,
+    "call_ms": 1.442497000000003,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 8,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.10674399999999196,
+    "serialization_ms": 0.13160299999998415,
+    "call_ms": 1.5280939999999532,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 9,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.08457300000003443,
+    "serialization_ms": 0.1589869999999678,
+    "call_ms": 1.3127949999999942,
+    "solver_ms": 1.000192,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 10,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.0628730000000246,
+    "serialization_ms": 0.12595899999996618,
+    "call_ms": 1.1697100000000091,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 11,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.053821999999968284,
+    "serialization_ms": 0.1500620000000481,
+    "call_ms": 1.0875750000000153,
+    "solver_ms": 1.000192,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 12,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.054824999999993906,
+    "serialization_ms": 0.10551799999996092,
+    "call_ms": 1.5227950000000305,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 13,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.06000800000003892,
+    "serialization_ms": 0.13649599999996553,
+    "call_ms": 1.266307999999981,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 14,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.061653999999975895,
+    "serialization_ms": 0.11700300000001107,
+    "call_ms": 1.0979490000000283,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 15,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.05721700000003693,
+    "serialization_ms": 0.1306549999999902,
+    "call_ms": 1.0679289999999924,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 16,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.05824999999998681,
+    "serialization_ms": 0.15299500000003263,
+    "call_ms": 1.0395530000000122,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 17,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.05477200000001403,
+    "serialization_ms": 0.10942599999998492,
+    "call_ms": 1.0785740000000033,
+    "solver_ms": 1.000192,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 18,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.052408000000014,
+    "serialization_ms": 0.10244000000000142,
+    "call_ms": 1.158612000000005,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 19,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.051999999999964075,
+    "serialization_ms": 0.09778199999999515,
+    "call_ms": 1.0286950000000274,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 20,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.0814980000000105,
+    "serialization_ms": 0.11567499999995334,
+    "call_ms": 1.08994899999999,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 21,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.051515999999992346,
+    "serialization_ms": 0.10351200000002336,
+    "call_ms": 1.071033,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 22,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.05560600000001159,
+    "serialization_ms": 0.0952389999999923,
+    "call_ms": 1.0531480000000215,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 23,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.05496699999997645,
+    "serialization_ms": 0.12927300000001196,
+    "call_ms": 0.9644099999999867,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 24,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 1.2105070000000069,
+    "serialization_ms": 0.11623600000001488,
+    "call_ms": 1.09009599999996,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 25,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.049610000000029686,
+    "serialization_ms": 0.08666399999998475,
+    "call_ms": 1.0044899999999757,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 26,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.045012999999983094,
+    "serialization_ms": 0.10582699999997658,
+    "call_ms": 1.020381000000043,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 27,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04311999999998761,
+    "serialization_ms": 0.10110300000002326,
+    "call_ms": 0.9826830000000086,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 28,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04298399999998992,
+    "serialization_ms": 0.07833000000005086,
+    "call_ms": 0.9349190000000362,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 29,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04238199999997505,
+    "serialization_ms": 0.07588100000003806,
+    "call_ms": 0.9419459999999731,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 30,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04713600000002316,
+    "serialization_ms": 0.09079500000001417,
+    "call_ms": 0.9405229999999847,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 31,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04344500000001972,
+    "serialization_ms": 0.0825320000000147,
+    "call_ms": 0.9189150000000268,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 32,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.043101999999976215,
+    "serialization_ms": 0.09302200000001903,
+    "call_ms": 0.9824800000000096,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 33,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04401799999999412,
+    "serialization_ms": 0.07926300000002584,
+    "call_ms": 0.9892090000000167,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 34,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.0433320000000208,
+    "serialization_ms": 0.07767300000000432,
+    "call_ms": 0.9643489999999701,
+    "solver_ms": 1.000192,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 35,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04340500000000702,
+    "serialization_ms": 0.10147999999998092,
+    "call_ms": 0.962853999999993,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 36,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.0468490000000088,
+    "serialization_ms": 0.093845999999985,
+    "call_ms": 0.9369310000000155,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 37,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04508399999997437,
+    "serialization_ms": 0.08348900000004278,
+    "call_ms": 0.9241549999999847,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 38,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04320099999995364,
+    "serialization_ms": 0.07985600000000659,
+    "call_ms": 0.933682000000033,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 39,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.044968000000039865,
+    "serialization_ms": 0.07783899999998312,
+    "call_ms": 0.9087880000000155,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 40,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.06135299999999688,
+    "serialization_ms": 0.08874900000000707,
+    "call_ms": 0.9992519999999558,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 41,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04369000000002643,
+    "serialization_ms": 0.08261499999997568,
+    "call_ms": 0.9806450000000382,
+    "solver_ms": 1.000192,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 42,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04523100000000113,
+    "serialization_ms": 0.0809510000000273,
+    "call_ms": 0.9678769999999872,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 43,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.055274999999994634,
+    "serialization_ms": 0.0802829999999517,
+    "call_ms": 1.0080970000000207,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 44,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04835400000001755,
+    "serialization_ms": 0.07902299999994966,
+    "call_ms": 0.9377890000000093,
+    "solver_ms": 1.000192,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 45,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.07008299999995415,
+    "serialization_ms": 0.07717300000001615,
+    "call_ms": 1.101809000000003,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 46,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04390000000000782,
+    "serialization_ms": 0.07696400000003223,
+    "call_ms": 0.9243730000000028,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 47,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.043776999999977306,
+    "serialization_ms": 0.07480300000003126,
+    "call_ms": 0.9603779999999915,
+    "solver_ms": 0,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 48,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04695500000002539,
+    "serialization_ms": 0.07984699999997247,
+    "call_ms": 1.1164870000000064,
+    "solver_ms": 1.000192,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  },
+  {
+    "engine": "public-ours",
+    "problem": "tiny",
+    "workers": 1,
+    "run": 49,
+    "warmup": false,
+    "import_ms": 39.11634,
+    "init_ms": 92.11475999999999,
+    "construction_ms": 0.04843199999999115,
+    "serialization_ms": 0.09038500000002614,
+    "call_ms": 0.9839800000000309,
+    "solver_ms": 0.999936,
+    "status": 4,
+    "objective": 20,
+    "bound": 20,
+    "solution": [
+      10,
+      0
+    ]
+  }
+]
