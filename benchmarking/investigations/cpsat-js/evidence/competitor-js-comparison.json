@@ -1,9 +1,0 @@
-{
-  "checked": 13,
-  "different": [
-    "package/dist/model/cp-model.js",
-    "package/dist/solver/cp-solver.js",
-    "package/dist/model/int-var.js",
-    "package/dist/model/linear-expr.js"
-  ]
-}

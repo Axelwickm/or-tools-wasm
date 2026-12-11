@@ -56,6 +56,9 @@ for a focused run using the same suite configuration.
 The December 4, 2026 run's raw CSVs, hardware details and size measurements are
 preserved in the [CP-SAT performance validation report](report/cp-sat-2026-12-04/README.md).
 
+See the [competitor analysis](competitor-analysis.md) for selected CP-SAT comparison
+results and conclusions.
+
 <!-- benchmark-report:start -->
 ## Latest Results
 

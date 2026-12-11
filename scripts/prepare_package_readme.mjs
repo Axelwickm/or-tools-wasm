@@ -37,6 +37,8 @@ if (releaseRef) {
 }
 
 readme = readme
+  .replaceAll('(docs/solvers/cp-sat/README.md)', '(https://www.npmjs.com/package/cp-sat-wasm)')
+  .replaceAll('(docs/solvers/routing/README.md)', '(https://www.npmjs.com/package/routing-wasm)')
   .replaceAll('src="docs/media/', `src="${rawBase}/docs/media/`)
   .replace(/\((docs\/[A-Za-z0-9_./-]+\.md)(#[^)]*)?\)/g,
     (_match, file, anchor = '') => `(${repoBlobBase}/${file}${anchor})`)
