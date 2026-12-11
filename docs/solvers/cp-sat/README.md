@@ -8,6 +8,8 @@ JavaScript and TypeScript API.
   to use multiple solver threads. CP-SAT solved our
   [employee-scheduling benchmark](#performance) **49.5× faster** with 8 workers versus 1.
 - **Small download:** The CP-SAT JSPI WASM binary is **1.85 MB** with Brotli compression.
+- **Broad compatibility:** Tested and maintained across browsers, Node.js, Deno,
+  and Bun, with automatic fallback to Asyncify in browsers without JSPI support.
 
 [![npm: cp-sat-wasm](https://img.shields.io/npm/v/cp-sat-wasm?logo=npm&label=cp-sat-wasm)](https://www.npmjs.com/package/cp-sat-wasm)
 [![npm: or-tools-wasm](https://img.shields.io/npm/v/or-tools-wasm?logo=npm&label=or-tools-wasm)](https://www.npmjs.com/package/or-tools-wasm)

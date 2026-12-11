@@ -10,6 +10,8 @@ WebAssembly, in Node.js, or on a native server through the same API.
   [employee-scheduling benchmark](docs/solvers/cp-sat/README.md#performance)
   **49.5× faster** with 8 workers versus 1.
 - **Small download:** The CP-SAT JSPI WASM binary is **1.85 MB** with Brotli compression.
+- **Broad compatibility:** Tested and maintained across browsers, Node.js, Deno,
+  and Bun, with automatic fallback to Asyncify in browsers without JSPI support.
 
 [![GitHub](https://img.shields.io/badge/GitHub-or--tools--wasm-181717?logo=github)](https://github.com/Axelwickm/or-tools-wasm)
 [![npm](https://img.shields.io/npm/v/or-tools-wasm?logo=npm&label=npm)](https://www.npmjs.com/package/or-tools-wasm)
@@ -94,6 +96,10 @@ npm install cp-sat-wasm
 # Or:
 npm install routing-wasm
 ```
+
+**No bundler:** Load [CP-SAT](https://cdn.jsdelivr.net/npm/cp-sat-wasm@2.2.1/build/javascript/browser/cp-sat.js)
+or [Routing](https://cdn.jsdelivr.net/npm/routing-wasm@2.2.1/build/javascript/browser/routing.js)
+from jsDelivr for [single-threaded browser use](docs/setup.md#jsdelivr-no-bundler).
 
 For browser headers and bundler configuration, see
 [Setup](docs/setup.md).

@@ -27,6 +27,43 @@ import { RoutingIndexManager, RoutingModel } from 'routing-wasm';
 See the [CP-SAT](solvers/cp-sat/README.md) and
 [Routing](solvers/routing/README.md) quick starts.
 
+## jsDelivr (no bundler)
+
+Import the standalone packages directly in a browser using versioned URLs:
+
+- [CP-SAT](https://cdn.jsdelivr.net/npm/cp-sat-wasm@2.2.1/build/javascript/browser/cp-sat.js)
+- [Routing](https://cdn.jsdelivr.net/npm/routing-wasm@2.2.1/build/javascript/browser/routing.js)
+
+This setup supports single-threaded solves on pages **without COOP/COEP headers**.
+Use `executor: 'direct'` and, for CP-SAT, `numWorkers: 1`. Solving runs on the main
+thread and may block the UI. Serve the page over HTTP or HTTPS.
+
+```html
+<!doctype html>
+<title>CP-SAT via jsDelivr</title>
+<pre id="result">Solving…</pre>
+<script type="module">
+  import { CpModel, CpSat } from
+    'https://cdn.jsdelivr.net/npm/cp-sat-wasm@2.2.1/build/javascript/browser/cp-sat.js';
+
+  const model = new CpModel();
+  const desks = model.newIntVar(0, 4, 'desks');
+  const tables = model.newIntVar(0, 3, 'tables');
+  model.addLinearConstraint(desks.times(3).plus(tables.times(4)), 0, 12);
+  model.maximize(desks.times(20).plus(tables.times(30)));
+
+  const result = await CpSat.solve(model, { executor: 'direct', numWorkers: 1 });
+  document.querySelector('#result').textContent = `Profit: ${result.objectiveValue}`;
+</script>
+```
+
+For Routing, use its URL above and `routing.solve({ executor: 'direct' })`.
+The runtime and WASM assets load automatically from the same package version.
+Both JSPI and the Asyncify fallback work with this setup.
+
+Use the standalone packages for these CDN imports: the full `or-tools-wasm@2.2.1`
+package exceeds jsDelivr's package-size limit.
+
 ## First solve
 
 Public APIs use solver-scoped imports. For example, build a CP-SAT model and

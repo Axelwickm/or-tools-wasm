@@ -29,6 +29,4 @@
 - [Packaging](development/packaging.md): standalone builds, npm READMEs and release publishing.
 - [Benchmarks](../benchmarking/README.md)
 - [Python test parity audit](development/audits/solver-python-test-parity-audit.md)
-- [Routing construction audit](development/audits/routing-construction.md)
-- [Repository agent instructions](AGENTS.md)
 - [Documentation media](media/)
