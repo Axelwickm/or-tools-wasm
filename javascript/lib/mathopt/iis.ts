@@ -1,7 +1,6 @@
-import * as protobuf from 'protobufjs';
-import { mathOptResultDescriptor } from '../generated/mathopt_result_schemas.js';
+import { decodeNative, omitAbsentProtobufMessages } from '../native_proto.js';
+import { mathOptProtoType } from './result_proto.js';
 import type { math_opt_ComputeInfeasibleSubsystemResultProto, math_opt_ModelSubsetProto } from '../generated/mathopt_result_types.js';
-import { decodeProtobufWithExactLongs, omitAbsentProtobufMessages } from '../protobufjs_helpers.js';
 import type { MathOptModel, MathOptLinearConstraint, MathOptQuadraticConstraint,
   MathOptSosConstraint, MathOptIndicatorConstraint, MathOptSecondOrderConeConstraint } from './model.js';
 import type { MathOptVariable } from './variable.js';
@@ -28,14 +27,13 @@ export type MathOptInfeasibleSubsystemResult = {
 export type MathOptProtoInfeasibleSubsystemResult = {
   bytes: Uint8Array; response: MathOptInfeasibleSubsystemResultProto; messages: string[];
 };
-const type = protobuf.Root.fromJSON(mathOptResultDescriptor).resolveAll()
-  .lookupType('operations_research.math_opt.ComputeInfeasibleSubsystemResultProto');
-const subsetType = type.root.lookupType('operations_research.math_opt.ModelSubsetProto');
+const type = mathOptProtoType('ComputeInfeasibleSubsystemResultProto');
+const subsetType = mathOptProtoType('ModelSubsetProto');
 export function decodeModelSubset(bytes: Uint8Array): MathOptModelSubsetProto {
-  return omitAbsentProtobufMessages(decodeProtobufWithExactLongs<MathOptModelSubsetProto>(subsetType, bytes));
+  return omitAbsentProtobufMessages(decodeNative<MathOptModelSubsetProto>(subsetType, bytes));
 }
 export function decodeInfeasibleSubsystem(bytes: Uint8Array): MathOptInfeasibleSubsystemResultProto {
-  return omitAbsentProtobufMessages(decodeProtobufWithExactLongs<MathOptInfeasibleSubsystemResultProto>(type, bytes));
+  return omitAbsentProtobufMessages(decodeNative<MathOptInfeasibleSubsystemResultProto>(type, bytes));
 }
 export function captureSubsystemHandles(model: MathOptModel) {
   const keyed = <T extends { id: number }>(values: T[]) => new Map(values.map(value => [String(value.id), value]));

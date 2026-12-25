@@ -6,7 +6,6 @@ const fixtureDir = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   optimizeDeps: {
-    include: ['protobufjs'],
     exclude: ['or-tools-wasm'],
   },
   worker: {

@@ -1,28 +1,25 @@
+import { fromBinary } from '@bufbuild/protobuf';
+import { decodeNative, encodeNative, omitAbsentProtobufMessages } from '../native_proto.js';
+import { mathOptProtoType } from './result_proto.js';
 import { synchronousCallbackResult } from '../callback_validation.js';
-import * as protobuf from 'protobufjs';
-import { mathOptCallbackDescriptor } from '../generated/mathopt_callback_schemas.js';
 import type { MathOptCallbackDataProto, MathOptCallbackRegistrationProto, MathOptCallbackResultProto } from '../generated/mathopt_callback_types.js';
-import { decodeProtobufWithExactLongs, encodeProtobufBigInts, normalizeProtobufInput, omitAbsentProtobufMessages } from '../protobufjs_helpers.js';
 
 export type MathOptCallbackData = MathOptCallbackDataProto;
 export type MathOptCallbackRegistration = MathOptCallbackRegistrationProto;
 export type MathOptCallbackResult = MathOptCallbackResultProto;
 export type MathOptCallback = (data: MathOptCallbackData) => MathOptCallbackResult | Uint8Array | void;
-const root = protobuf.Root.fromJSON(mathOptCallbackDescriptor).resolveAll();
+
 
 function encode(name: string, input: object | Uint8Array): Uint8Array {
   if (input instanceof Uint8Array) return new Uint8Array(input);
-  const type = root.lookupType(`operations_research.math_opt.${name}`);
-  const value = encodeProtobufBigInts(normalizeProtobufInput(input, type), type) as Record<string, unknown>;
-  const error = type.verify(value);
-  if (error) throw new TypeError(`Invalid MathOpt ${name}: ${error}`);
-  return type.encode(type.create(value)).finish();
+  const type = mathOptProtoType(`operations_research.math_opt.${name}`);
+  return encodeNative(type, input);
 }
 export const encodeMathOptCallbackRegistration = (input: MathOptCallbackRegistration | Uint8Array) => encode('CallbackRegistrationProto', input);
 export const decodeMathOptCallbackData = (bytes: Uint8Array): MathOptCallbackData =>
-  omitAbsentProtobufMessages(decodeProtobufWithExactLongs<MathOptCallbackData>(root.lookupType('operations_research.math_opt.CallbackDataProto'), bytes, Number));
+  omitAbsentProtobufMessages(decodeNative<MathOptCallbackData>(mathOptProtoType('operations_research.math_opt.CallbackDataProto'), bytes, Number));
 export const encodeMathOptCallbackResult = (input: MathOptCallbackResult | Uint8Array) => {
-  if (input instanceof Uint8Array) root.lookupType('operations_research.math_opt.CallbackResultProto').decode(input);
+  if (input instanceof Uint8Array) fromBinary(mathOptProtoType('CallbackResultProto'), input);
   return encode('CallbackResultProto', input);
 };
 

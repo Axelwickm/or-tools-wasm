@@ -1,12 +1,11 @@
-import * as protobuf from 'protobufjs/light.js';
-import { encodeProtobufBigInts, normalizeProtobufInput } from '../protobufjs_helpers.js';
-import { routingParametersDescriptor } from '../generated/routing_schemas.js';
+import { type DescMessage } from '@bufbuild/protobuf';
+import { encodeNormalized, nativeSchema, normalizeProtobufInput } from '../native_proto.js';
+import { descriptorSet } from '../generated/routing_descriptors.js';
 import type { RoutingSearchParameters, RoutingModelParameters } from '../generated/routing_parameters.js';
 
-const root = protobuf.Root.fromJSON(routingParametersDescriptor);
-const parametersType = root.lookupType('operations_research.RoutingSearchParameters');
-const modelParametersType = root.lookupType('operations_research.RoutingModelParameters');
-root.resolveAll();
+const lookup = nativeSchema(descriptorSet);
+const parametersType = lookup('operations_research.RoutingSearchParameters');
+const modelParametersType = lookup('operations_research.RoutingModelParameters');
 
 export type EncodedRoutingSearchParameters = { proto: Uint8Array; fields: string[] };
 
@@ -22,25 +21,22 @@ export function encodeRoutingModelParameters(parameters: RoutingModelParameters)
   return encodeRoutingParameters(normalizeProtobufInput(parameters, modelParametersType), modelParametersType);
 }
 
-function encodeRoutingParameters(normalized: Record<string, unknown>, parametersType: protobuf.Type): EncodedRoutingSearchParameters {
+function encodeRoutingParameters(normalized: Record<string, unknown>, parametersType: DescMessage): EncodedRoutingSearchParameters {
   const fields: string[] = [];
-  function collectFields(value: Record<string, unknown>, type: protobuf.Type, prefix: string): void {
+  function collectFields(value: Record<string, unknown>, type: DescMessage, prefix: string): void {
     for (const [key, entry] of Object.entries(value)) {
-      const field = type.fields[key].resolve();
+      const field = type.field[key];
       // Native descriptors use protobuf JSON names, including camelCase digit segments.
-      const name = `${prefix}${field.name.replace(/_([a-zA-Z0-9])/g, (_match, letter: string) => letter.toUpperCase())}`;
-      if (!field.repeated && field.resolvedType instanceof protobuf.Type && !field.map) {
+      const name = prefix + field.jsonName;
+      if (field.fieldKind === 'message') {
         const nested = entry as Record<string, unknown>;
         if (Object.keys(nested).length === 0) fields.push(name);
-        else collectFields(nested, field.resolvedType, `${name}.`);
+        else collectFields(nested, field.message, `${name}.`);
       } else fields.push(name);
     }
   }
   collectFields(normalized, parametersType, '');
-  const value = encodeProtobufBigInts(normalized, parametersType) as Record<string, unknown>;
-  const error = parametersType.verify(value);
-  if (error) throw new TypeError(`Routing search parameters: ${error}`);
-  return { proto: new Uint8Array(parametersType.encode(parametersType.create(value)).finish()), fields };
+  return { proto: encodeNormalized(parametersType, normalized), fields };
 }
 
 /** Encode validation input without rejecting solver parameter values in JavaScript. */

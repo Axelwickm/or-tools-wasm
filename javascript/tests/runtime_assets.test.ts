@@ -1,12 +1,10 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { build } from 'esbuild';
 import { build as buildConsumer } from 'vite';
 
-const require = createRequire(import.meta.url);
 const publicRuntimes: Record<string, string[]> = {
   index: [],
   'cp-sat': ['cp_sat'],
@@ -34,7 +32,7 @@ test('public solver entries and workers reference only their required WASM asset
       const result = await build({
         entryPoints: [fileURLToPath(new URL(`../lib/${entry}.ts`, import.meta.url))],
         bundle: true, write: false, format: 'esm', platform: 'browser', target: 'es2020',
-        external: ['node:*'], alias: { long: require.resolve('long') },
+        external: ['node:*'],
       });
       const assets = [...new Set([...result.outputFiles[0].text.matchAll(/#internal-wasm\/([^?'"\s]+\.wasm)/g)]
         .map(match => match[1]))].sort();

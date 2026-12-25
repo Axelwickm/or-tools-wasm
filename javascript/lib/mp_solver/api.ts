@@ -1,3 +1,6 @@
+import { fromBinary, toBinary } from '@bufbuild/protobuf';
+import { decodeNative, encodeNative, nativeObject, nativeSchema } from '../native_proto.js';
+import { descriptorSet, linear_solver, optional_boolean } from '../generated/mp_solver_descriptors.js';
 import { ObserverScope } from '../solver_job.js';
 import { synchronousCallbackResult } from '../callback_validation.js';
 import { callbackRegistration, mpCallbackHandler, type MPSolverCallback, type MPSolverCallbackRegistration } from './callbacks.js';
@@ -14,7 +17,6 @@ import {
   SolverWorkerExecutor,
   type SolverWorkerLike,
 } from '../worker_helpers.js';
-import { decodeProtobufWithExactLongs, encodeProtobufBigInts, normalizeProtobufInput } from '../protobufjs_helpers.js';
 import { DirectMpSolverExecutor } from './direct_executor.js';
 import {
   mpSolverProtocol,
@@ -25,7 +27,6 @@ import {
   MpSolverEdit_Kind as EditKind,
   MpSolverSessionRunRequest_Action as SessionAction,
 } from './protocol.js';
-import * as protobufModule from 'protobufjs';
 
 async function createMpSolverWorker(): Promise<SolverWorkerLike> {
   return new Worker(
@@ -125,14 +126,8 @@ export type MPSolverProtoSolveOptions = MPSolverSearchOptions & {
   numThreads?: number;
 } & MPSolverExecutionOptions;
 
-type ProtobufRoot = import('protobufjs').Root;
-type ProtobufType = import('protobufjs').Type;
-
 let linearSolverSchemasPromise: Promise<LinearSolverSchemas> | null = null;
-let linearSolverRootPromise: Promise<ProtobufRoot> | null = null;
-let mpModelTypePromise: Promise<ProtobufType> | null = null;
-let mpModelRequestTypePromise: Promise<ProtobufType> | null = null;
-let mpSolutionResponseTypePromise: Promise<ProtobufType> | null = null;
+let linearSolverRootPromise: Promise<ReturnType<typeof nativeSchema>> | null = null;
 
 async function getLinearSolverSchemas(
   options: Pick<MPSolverExecutionOptions, 'executor'> = {},
@@ -158,12 +153,15 @@ async function getLinearSolverSchemas(
 
 async function resolveLinearSolverRoot(
   options: Pick<MPSolverExecutionOptions, 'executor'> = {},
-): Promise<ProtobufRoot> {
+): Promise<ReturnType<typeof nativeSchema>> {
   linearSolverRootPromise ??= (async () => {
     const schemas = await getLinearSolverSchemas(options);
-    const optionalRoot = protobufModule.parse(schemas.optional_boolean).root;
-    const linearSolverSource = schemas.linear_solver.replace(/^import "ortools\/util\/optional_boolean\.proto";\s*$/m, '');
-    return protobufModule.parse(linearSolverSource, optionalRoot).root;
+    // The encoder is compiled from the vendored schemas. Reject incompatible
+    // executors before writing a model with a mismatched field layout.
+    if (schemas.linear_solver.trim() !== linear_solver || schemas.optional_boolean.trim() !== optional_boolean) {
+      throw new Error('MPSolver executor schema does not match the packaged OR-Tools schema.');
+    }
+    return nativeSchema(descriptorSet);
   })().catch((error) => {
     // Refetch malformed schema text on the next attempt, not just reparse it.
     linearSolverSchemasPromise = null;
@@ -173,57 +171,13 @@ async function resolveLinearSolverRoot(
   return linearSolverRootPromise;
 }
 
-async function resolveMPModelRequestType(
-  options: Pick<MPSolverExecutionOptions, 'executor'> = {},
-): Promise<ProtobufType> {
-  mpModelRequestTypePromise ??= (async () => {
-    const root = await resolveLinearSolverRoot(options);
-    return root.lookupType('operations_research.MPModelRequest');
-  })().catch((error) => {
-    mpModelRequestTypePromise = null;
-    throw error;
-  });
-  return mpModelRequestTypePromise;
-}
-
-async function resolveMPModelType(
-  options: Pick<MPSolverExecutionOptions, 'executor'> = {},
-): Promise<ProtobufType> {
-  mpModelTypePromise ??= (async () => {
-    const root = await resolveLinearSolverRoot(options);
-    return root.lookupType('operations_research.MPModelProto');
-  })().catch((error) => {
-    mpModelTypePromise = null;
-    throw error;
-  });
-  return mpModelTypePromise;
-}
-
-async function resolveMPSolutionResponseType(
-  options: Pick<MPSolverExecutionOptions, 'executor'> = {},
-): Promise<ProtobufType> {
-  mpSolutionResponseTypePromise ??= (async () => {
-    const root = await resolveLinearSolverRoot(options);
-    return root.lookupType('operations_research.MPSolutionResponse');
-  })().catch((error) => {
-    mpSolutionResponseTypePromise = null;
-    throw error;
-  });
-  return mpSolutionResponseTypePromise;
-}
-
 async function encodeMPModelRequest(
   request: MPSolverModelRequest,
   options: Pick<MPSolverExecutionOptions, 'executor'> = {},
 ): Promise<Uint8Array> {
   const source = structuredClone(request);
-  const type = await resolveMPModelRequestType(options);
-  const converted = encodeProtobufBigInts(normalizeProtobufInput(source, type), type) as Record<string, unknown>;
-  const error = type.verify(converted);
-  if (error) {
-    throw new Error(`MPSolver.createModelRequest: ${error}`);
-  }
-  return type.encode(type.create(converted)).finish();
+  const type = (await resolveLinearSolverRoot(options))('operations_research.MPModelRequest');
+  return encodeNative(type, source);
 }
 
 async function decodeMPModelRequest(
@@ -231,8 +185,8 @@ async function decodeMPModelRequest(
   options: Pick<MPSolverExecutionOptions, 'executor'> = {},
 ): Promise<MPSolverModelRequest> {
   const source = new Uint8Array(bytes);
-  const type = await resolveMPModelRequestType(options);
-  return decodeProtobufWithExactLongs<MPSolverModelRequest>(type, source, Number);
+  const type = (await resolveLinearSolverRoot(options))('operations_research.MPModelRequest');
+  return decodeNative<MPSolverModelRequest>(type, source, Number);
 }
 
 async function encodeMPModel(
@@ -240,13 +194,8 @@ async function encodeMPModel(
   options: Pick<MPSolverExecutionOptions, 'executor'> = {},
 ): Promise<Uint8Array> {
   const source = structuredClone(model);
-  const type = await resolveMPModelType(options);
-  const converted = encodeProtobufBigInts(normalizeProtobufInput(source, type), type) as Record<string, unknown>;
-  const error = type.verify(converted);
-  if (error) {
-    throw new Error(`MPSolver.exportModelProto: ${error}`);
-  }
-  return type.encode(type.create(converted)).finish();
+  const type = (await resolveLinearSolverRoot(options))('operations_research.MPModelProto');
+  return encodeNative(type, source);
 }
 
 
@@ -267,9 +216,9 @@ async function decodeMPSolutionResponse(
   options: Pick<MPSolverExecutionOptions, 'executor'> = {},
 ): Promise<MPSolverSolutionResponse> {
   const source = new Uint8Array(bytes);
-  const type = await resolveMPSolutionResponseType(options);
-  const message = type.decode(source);
-  const response = decodeProtobufWithExactLongs<MPSolverSolutionResponse>(type, source);
+  const type = (await resolveLinearSolverRoot(options))('operations_research.MPSolutionResponse');
+  const message = fromBinary(type, source);
+  const response = nativeObject<MPSolverSolutionResponse>(type, message);
   // Proto defaults must not fabricate optimization values absent on the wire.
   for (const field of ['objectiveValue', 'bestObjectiveBound'] as const) {
     if (!Object.prototype.hasOwnProperty.call(message, field)) delete response[field];
@@ -282,13 +231,8 @@ async function encodeMPSolutionResponse(
   options: Pick<MPSolverExecutionOptions, 'executor'> = {},
 ): Promise<Uint8Array> {
   const source = structuredClone(response);
-  const type = await resolveMPSolutionResponseType(options);
-  const converted = encodeProtobufBigInts(normalizeProtobufInput(source, type), type) as Record<string, unknown>;
-  const error = type.verify(converted);
-  if (error) {
-    throw new Error(`MPSolver.createSolutionResponse: ${error}`);
-  }
-  return type.encode(type.create(converted)).finish();
+  const type = (await resolveLinearSolverRoot(options))('operations_research.MPSolutionResponse');
+  return encodeNative(type, source);
 }
 
 function normalizedNumThreads(options: Pick<MPSolverProtoSolveOptions, 'numThreads'> = {}): number | undefined {
@@ -333,11 +277,11 @@ async function solveModelRequestBytes(
   editableSnapshot = false,
 ): Promise<{ type: 'solve'; response: Uint8Array; metadata?: MpSolverNativeMetadata }> {
   if (options.messageCallback) {
-    const type = await resolveMPModelRequestType(options);
-    const message = type.decode(requestBytes);
+    const type = (await resolveLinearSolverRoot(options))('operations_research.MPModelRequest');
+    const message = fromBinary(type, requestBytes);
     if (!Object.prototype.hasOwnProperty.call(message, 'enableInternalSolverOutput')) {
       Object.assign(message, { enableInternalSolverOutput: true });
-      requestBytes = type.encode(message).finish();
+      requestBytes = toBinary(type, message);
     }
   }
   const request = await decodeMPModelRequest(requestBytes, options);
@@ -1202,7 +1146,7 @@ class MPSolverModel {
     }, options);
     if (result.type !== 'importModel') throw new Error('MPSolver executor returned the wrong model-import response.');
     const imported = result.status === 0x61
-      ? decodeProtobufWithExactLongs<ImportedMPModel>(await resolveMPModelType(options), result.model, Number) : null;
+      ? decodeNative<ImportedMPModel>((await resolveLinearSolverRoot(options))('operations_research.MPModelProto'), result.model, Number) : null;
     if (revision !== this.revision) throw new Error('MPSolver model was modified while loading a model; its stale import was discarded.');
     // Like native LoadModelFromProto, loading replaces the model even on a
     // validation failure. Solver settings and its name remain in place.

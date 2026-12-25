@@ -9,8 +9,9 @@ with this standalone package’s simple, comprehensive JavaScript and TypeScript
 Works in the browser without special headers; enable
 [COOP/COEP headers](https://github.com/Axelwickm/or-tools-wasm/blob/stable/docs/setup.md#browser-requirements) for multithreaded solving.
 
-- **Broad compatibility:** Tested and maintained across browsers, Node.js, Deno,
-  and Bun, with automatic fallback to Asyncify in browsers without JSPI support.
+- **Broad compatibility:** Run in Chromium-based browsers, Firefox, Node.js,
+  Deno, and Bun. We also test WebKit through Playwright and Cloudflare Workers
+  locally with `workerd`. Browsers without JSPI support fall back to Asyncify.
 
 [![npm: routing-wasm](https://img.shields.io/npm/v/routing-wasm?logo=npm&label=routing-wasm)](https://www.npmjs.com/package/routing-wasm)
 [![npm: cp-sat-wasm](https://img.shields.io/npm/v/cp-sat-wasm?logo=npm&label=cp-sat-wasm)](https://www.npmjs.com/package/cp-sat-wasm)
@@ -38,6 +39,7 @@ Works in the browser without special headers; enable
 [![Node 26.13.1](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Node%2026.13.1&nameFilter=Node%2026.13.1%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
 [![Deno 2.9.7](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Deno%202.9.7&nameFilter=Deno%202.9.7%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
 [![Bun 1.4.4](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Bun%201.4.4&nameFilter=Bun%201.4.4%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Cloudflare Workers local](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Cloudflare%20Workers%20local&nameFilter=Cloudflare%20Workers%20%2F%20local)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
 
 [**Main repository**](https://github.com/Axelwickm/or-tools-wasm) · [Documentation](https://github.com/Axelwickm/or-tools-wasm/blob/main/docs/README.md) · [Full library on npm](https://www.npmjs.com/package/or-tools-wasm) · [Google OR-Tools](https://github.com/google/or-tools)
 
@@ -90,6 +92,10 @@ The same API as `or-tools-wasm/routing`, in a smaller standalone package.
 
 ## Execution
 
+For [Cloudflare Workers](https://github.com/Axelwickm/or-tools-wasm/blob/main/docs/setup.md#cloudflare-workers),
+keep the same imports and omit `executor: 'worker'` from the quick start.
+Wrangler selects single-threaded JSPI execution automatically. Tests run in local `workerd`.
+
 Use `executor: 'direct'` for in-process execution, or
 `executor: { type: 'server', url: 'http://localhost:17827' }` for an OR-Tools solver server. Server solves do not load local WASM.
 
@@ -100,7 +106,7 @@ when awaited. Timers and timer-driven cancellation cannot run while it is blocke
 Use `executor: 'worker'` when your application needs to stay responsive or cancel
 a solve from a timer.
 
-The runtime uses **JSPI** when supported and automatically falls back to
+In browsers and Node.js, the runtime uses **JSPI** when supported and automatically falls back to
 **Asyncify** when JSPI is unavailable. Both runtimes are included in the package.
 Only the selected runtime is loaded.
 
@@ -111,12 +117,20 @@ The existing `or-tools-wasm/routing` import remains supported. Choose either dis
 
 ## Compatibility
 
-`routing-wasm` runs in Chromium browsers and Firefox, and in Node.js, Deno,
-and Bun.
-JSPI and Asyncify runtimes are selected automatically.
+### Supported runtimes
 
-Supported bundlers include Vite, Webpack, and Rollup. The same API also supports
-execution on a native C++ OR-Tools solver server.
+| Supported | Runtime |
+| --- | --- |
+| ✅ | Chromium-based browsers |
+| ✅ | Firefox |
+| ✅ | WebKit (tested through Playwright) |
+| ✅ | Node.js |
+| ✅ | Deno |
+| ✅ | Bun |
+| ✅ | [Cloudflare Workers](https://github.com/Axelwickm/or-tools-wasm/blob/main/docs/setup.md#cloudflare-workers) (local `workerd`, single-threaded) |
+| ✅ | Native C++ OR-Tools solver server |
+
+**Tested bundlers:** Vite, Webpack, and Rollup.
 
 ## Reference and examples
 

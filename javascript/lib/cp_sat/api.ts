@@ -1,3 +1,6 @@
+import { type DescMessage } from '@bufbuild/protobuf';
+import { decodeNative, encodeNative, nativeSchema } from '../native_proto.js';
+import { descriptorSet } from '../generated/cp_sat_descriptors.js';
 import {
   cpSatProtocol,
   type CpSatExecutor,
@@ -24,10 +27,8 @@ import {
   type SolverResourceRequest,
 } from '../solver_executor.js';
 import { executeSolverJob } from '../solver_job.js';
-import { decodeProtobufWithExactLongs, encodeProtobufBigInts } from '../protobufjs_helpers.js';
 import type { CpModelProto, CpSolverResponse } from '../generated/cp_model.js';
 import type { SatParameters } from '../generated/sat_parameters.js';
-import * as protobufModule from 'protobufjs';
 import { solveCpModel } from './high_level_api.js';
 import { toInt64, type IntValue } from '../int64.js';
 
@@ -145,7 +146,7 @@ function createResolvedCpSatExecutor(executor: ResolvedExecutorConfiguration): C
   }
 }
 
-type ProtobufType = import('protobufjs').Type;
+type ProtobufType = DescMessage;
 
 type CpSatProtobufContext = {
   schemas: CpSatSchemas;
@@ -162,14 +163,12 @@ function createProtobufContext(): CpSatProtobufContext {
     sat_parameters: satParametersProtoSchema,
   };
 
-  const modelRoot = protobufModule.parse(schemas.cp_model).root;
-  const parametersRoot = protobufModule.parse(schemas.sat_parameters).root;
-
+  const lookup = nativeSchema(descriptorSet);
   return {
     schemas,
-    modelType: modelRoot.lookupType('operations_research.sat.CpModelProto'),
-    responseType: modelRoot.lookupType('operations_research.sat.CpSolverResponse'),
-    parametersType: parametersRoot.lookupType('operations_research.sat.SatParameters'),
+    modelType: lookup('operations_research.sat.CpModelProto'),
+    responseType: lookup('operations_research.sat.CpSolverResponse'),
+    parametersType: lookup('operations_research.sat.SatParameters'),
   };
 }
 
@@ -181,32 +180,20 @@ async function getSchemas(): Promise<CpSatSchemas> {
   return getProtobufContext().schemas;
 }
 
-// The generated public types remove underscores before digits (e.g. noOverlap2d),
-// whereas protobufjs retains them (noOverlap_2d). Resolve public names against
-// the schema at every level, including recursively configured subsolvers.
-const parameterFields = new WeakMap<ProtobufType, Map<string, protobufModule.Field>>();
-
+// Accept both the legacy digit spelling (noOverlap_2d) and the public JSON name.
 function normalizeSatParameters(value: unknown, type: ProtobufType, path = ''): unknown {
   if (Array.isArray(value)) return value.map((entry) => normalizeSatParameters(entry, type, path));
   if (value === null || typeof value !== 'object') return value;
-  let fields = parameterFields.get(type);
-  if (!fields) {
-    fields = new Map();
-    for (const field of type.fieldsArray) {
-      fields.set(field.name, field);
-      fields.set(field.name.replace(/_([a-zA-Z0-9])/g, (_match, character: string) => character.toUpperCase()), field);
-    }
-    parameterFields.set(type, fields);
-  }
   const names = new Set<string>();
   return Object.fromEntries(Object.entries(value).map(([key, entry]) => {
-    const field = fields.get(key);
+    const name = key.replace(/_([0-9])/g, '$1');
+    const field = Object.prototype.hasOwnProperty.call(type.field, name) ? type.field[name] : undefined;
     const qualifiedName = path ? `${path}.${key}` : key;
     if (!field) throw new Error(`CpSat.solve: unknown solver parameter "${qualifiedName}".`);
     if (names.has(field.name)) throw new Error(`CpSat.solve: duplicate solver parameter "${qualifiedName}".`);
     names.add(field.name);
-    const resolved = field.resolve().resolvedType;
-    return [field.name, resolved instanceof protobufModule.Type
+    const resolved = field.message;
+    return [field.jsonName, resolved !== undefined
       ? normalizeSatParameters(entry, resolved, qualifiedName)
       : entry];
   }));
@@ -217,17 +204,11 @@ function encodeSatParameters(
   params: SatParameters,
 ): Uint8Array {
   const normalized = normalizeSatParameters(params, parametersType);
-  const protobufParams = encodeProtobufBigInts(normalized, parametersType) as Record<string, unknown>;
-  const validationError = parametersType.verify(protobufParams);
-  if (validationError) {
-    throw new Error(`CpSat.solve: ${validationError}`);
-  }
-  const message = parametersType.create(protobufParams);
-  return parametersType.encode(message).finish();
+  return encodeNative(parametersType, normalized);
 }
 
 function toCpSolverResponse(solverType: ProtobufType, bytes: Uint8Array): CpSolverResponse {
-  return decodeProtobufWithExactLongs<CpSolverResponse>(solverType, bytes);
+  return decodeNative<CpSolverResponse>(solverType, bytes);
 }
 
 function decodeCpSatEvent(
@@ -243,32 +224,9 @@ function decodeCpSatEvent(
 }
 
 
-function normalizeCpModelForProtobuf(model: CpModelProto) {
-  return {
-    ...model,
-    constraints: model.constraints?.map((constraint) => {
-      if (!constraint.noOverlap2d) {
-        return constraint;
-      }
-      const normalized = {
-        ...constraint,
-        noOverlap_2d: constraint.noOverlap2d,
-      } as typeof constraint & { noOverlap_2d: typeof constraint.noOverlap2d };
-      delete normalized.noOverlap2d;
-      return normalized;
-    }),
-  };
-}
-
 async function createModel(model: CpModelProto): Promise<Uint8Array> {
   const { modelType: type } = getProtobufContext();
-  const protobufModel = encodeProtobufBigInts(normalizeCpModelForProtobuf(model), type) as Record<string, unknown>;
-  const validationError = type.verify(protobufModel);
-  if (validationError) {
-    throw new Error(`CpSat.createModel: ${validationError}`);
-  }
-  const message = type.create(protobufModel);
-  return type.encode(message).finish();
+  return encodeNative(type, model);
 }
 
 async function solutionIsFeasible(model: import('./high_level_api.js').CpModel,
@@ -312,10 +270,7 @@ async function responseStats(response: Uint8Array | CpSolverResponse, options: C
   if (response instanceof Uint8Array) bytes = new Uint8Array(response);
   else {
     const type = getProtobufContext().responseType;
-    const converted = encodeProtobufBigInts(structuredClone(response), type) as Record<string, unknown>;
-    const error = type.verify(converted);
-    if (error) throw new Error(`CpSat.responseStats: ${error}`);
-    bytes = type.encode(type.create(converted)).finish();
+    bytes = encodeNative(type, response);
   }
   return statistics('responseStats', bytes, options);
 }

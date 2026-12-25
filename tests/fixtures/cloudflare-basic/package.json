@@ -1,0 +1,7 @@
+{
+  "name": "or-tools-wasm-cloudflare-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "tsc --noEmit && node run.mjs" },
+  "devDependencies": { "typescript": "7.0.2", "wrangler": "4.159.0" }
+}

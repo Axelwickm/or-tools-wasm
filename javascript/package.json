@@ -26,6 +26,7 @@
     },
     "./cp-sat": {
       "types": "./build/javascript/lib/cp-sat.d.ts",
+      "workerd": "./build/javascript/workerd/cp-sat.js",
       "bun": "./build/javascript/node/cp-sat.js",
       "deno": "./build/javascript/node/cp-sat.js",
       "node": "./build/javascript/node/cp-sat.js",
@@ -35,6 +36,7 @@
     },
     "./routing": {
       "types": "./build/javascript/lib/routing.d.ts",
+      "workerd": "./build/javascript/workerd/routing.js",
       "bun": "./build/javascript/node/routing.js",
       "deno": "./build/javascript/node/routing.js",
       "node": "./build/javascript/node/routing.js",
@@ -44,6 +46,7 @@
     },
     "./mathopt": {
       "types": "./build/javascript/lib/mathopt.d.ts",
+      "workerd": "./build/javascript/workerd/mathopt.js",
       "bun": "./build/javascript/node/mathopt.js",
       "deno": "./build/javascript/node/mathopt.js",
       "node": "./build/javascript/node/mathopt.js",
@@ -53,6 +56,7 @@
     },
     "./mp-solver": {
       "types": "./build/javascript/lib/mp-solver.d.ts",
+      "workerd": "./build/javascript/workerd/mp-solver.js",
       "bun": "./build/javascript/node/mp-solver.js",
       "deno": "./build/javascript/node/mp-solver.js",
       "node": "./build/javascript/node/mp-solver.js",
@@ -62,6 +66,7 @@
     },
     "./pdlp": {
       "types": "./build/javascript/lib/pdlp.d.ts",
+      "workerd": "./build/javascript/workerd/pdlp.js",
       "bun": "./build/javascript/node/pdlp.js",
       "deno": "./build/javascript/node/pdlp.js",
       "node": "./build/javascript/node/pdlp.js",
@@ -71,6 +76,7 @@
     },
     "./knapsack": {
       "types": "./build/javascript/lib/knapsack.d.ts",
+      "workerd": "./build/javascript/workerd/knapsack.js",
       "bun": "./build/javascript/node/knapsack.js",
       "deno": "./build/javascript/node/knapsack.js",
       "node": "./build/javascript/node/knapsack.js",
@@ -80,6 +86,7 @@
     },
     "./network-flow": {
       "types": "./build/javascript/lib/network-flow.d.ts",
+      "workerd": "./build/javascript/workerd/network-flow.js",
       "bun": "./build/javascript/node/network-flow.js",
       "deno": "./build/javascript/node/network-flow.js",
       "node": "./build/javascript/node/network-flow.js",
@@ -89,6 +96,7 @@
     },
     "./set-cover": {
       "types": "./build/javascript/lib/set-cover.d.ts",
+      "workerd": "./build/javascript/workerd/set-cover.js",
       "bun": "./build/javascript/node/set-cover.js",
       "deno": "./build/javascript/node/set-cover.js",
       "node": "./build/javascript/node/set-cover.js",
@@ -98,6 +106,7 @@
     },
     "./rcpsp": {
       "types": "./build/javascript/lib/rcpsp.d.ts",
+      "workerd": "./build/javascript/workerd/rcpsp.js",
       "bun": "./build/javascript/node/rcpsp.js",
       "deno": "./build/javascript/node/rcpsp.js",
       "node": "./build/javascript/node/rcpsp.js",
@@ -119,9 +128,10 @@
     "gen:mathopt-callback-types": "node ../scripts/generate_mathopt_callback_types.mjs",
     "gen:mathopt-model-types": "node ../scripts/generate_mathopt_model_types.mjs",
     "gen:routing-parameters": "node ../scripts/generate_routing_parameters.mjs",
+    "gen:native-descriptors": "node ../scripts/generate_native_descriptors.mjs",
     "gen:bridge-types": "BUF_CACHE_DIR=../build/buf-cache buf generate ../bridge-types --template ../bridge-types/buf.gen.yaml",
     "patch:wasm-runtime": "node ../scripts/patch_emscripten_runtime.mjs",
-    "build:js": "npm run gen:sat-parameters && npm run gen:routing-parameters && npm run gen:pdlp-types && npm run gen:mathopt-model-types && npm run gen:mathopt-callback-types && npm run gen:mathopt-result-types && npm run gen:mp-solver-types && npm run gen:bridge-types && tsc --project tsconfig.json && vite build --config vite.lib.config.ts && node ../scripts/build_browser_sources.mjs && node ../scripts/build_node_sources.mjs",
+    "build:js": "npm run gen:sat-parameters && npm run gen:routing-parameters && npm run gen:pdlp-types && npm run gen:mathopt-model-types && npm run gen:mathopt-callback-types && npm run gen:mathopt-result-types && npm run gen:mp-solver-types && npm run gen:bridge-types && npm run gen:native-descriptors && tsc --project tsconfig.json && vite build --config vite.lib.config.ts && node ../scripts/build_browser_sources.mjs && node ../scripts/build_node_sources.mjs && node ../scripts/build_workerd_sources.mjs",
     "build:lib": "npm run build:wasm && npm run patch:wasm-runtime && npm run build:js",
     "typecheck:site": "tsc --project tsconfig.site.json",
     "test:site": "npm run typecheck:site && node --experimental-strip-types --test site/*.test.ts site/models/*.test.ts site/warehouse/*/*.test.ts",
@@ -158,8 +168,9 @@
     "test:fixture:node": "npm run test:fixture:node:install && npm --prefix ../tests/fixtures/node-basic run test",
     "test:fixture:bun:install": "node ../tests/fixtures/install-packed-package.mjs bun-basic",
     "test:fixture:bun": "npm run test:fixture:bun:install && npm --prefix ../tests/fixtures/bun-basic run test",
+    "test:fixture:cloudflare": "node ../tests/fixtures/cloudflare-basic/install.mjs && npm --prefix ../tests/fixtures/cloudflare-basic test",
     "test:fixtures:browser": "npm run test:fixture:vite && npm run test:fixture:webpack && npm run test:fixture:rollup",
-    "test:fixtures:runtime": "npm run test:fixture:deno && npm run test:fixture:node && npm run test:fixture:bun",
+    "test:fixtures:runtime": "npm run test:fixture:deno && npm run test:fixture:node && npm run test:fixture:bun && npm run test:fixture:cloudflare",
     "test:fixtures:full": "npm run test:fixtures:browser && npm run test:fixtures:runtime",
     "test:fixtures": "npm run test:fixtures:full",
     "gen:mp-solver-types": "node ../scripts/generate_mp_solver_types.mjs",
@@ -170,15 +181,13 @@
     "build/javascript/lib/**/*.d.ts",
     "build/javascript/wasm",
     "build/javascript/browser",
+    "build/javascript/workerd",
     "build/javascript/node",
     "build/javascript/node-wasm/*.js"
   ],
-  "dependencies": {
-    "@bufbuild/protobuf": "^2.17.0",
-    "long": "^5.3.2",
-    "protobufjs": "^8.8.1"
-  },
   "devDependencies": {
+    "@bufbuild/protobuf": "^2.17.0",
+    "protobufjs": "^8.8.1",
     "@bufbuild/buf": "^1.75.0",
     "@bufbuild/protoc-gen-es": "^2.17.0",
     "@playwright/test": "^1.65.0",

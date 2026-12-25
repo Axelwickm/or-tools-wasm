@@ -177,6 +177,9 @@ Static helpers:
 
 Raw model/solution codecs capture their inputs before awaiting schema loading.
 Raw solves also capture execution options and native parameter maps.
+The codecs use descriptors generated from the packaged OR-Tools schemas. Use
+the matching native server version. A different schema is rejected before
+encoding a model.
 
 Construction:
 

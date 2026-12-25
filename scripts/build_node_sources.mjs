@@ -71,8 +71,6 @@ const nestedExternalLoaderPlugin = externalSharedRuntimePlugin(
 
 const commonNodeBuildOptions = {
   bundle: true,
-  // Share one Long implementation between ESM imports and protobufjs's require().
-  alias: { long: require.resolve('long') },
   format: 'esm',
   platform: 'node',
   target: 'node22',

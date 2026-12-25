@@ -1,8 +1,8 @@
-import * as protobuf from 'protobufjs';
-import { mathOptModelDescriptor } from '../generated/mathopt_model_schemas.js';
+import { type DescMessage } from '@bufbuild/protobuf';
+import { decodeNative, encodeNative } from '../native_proto.js';
 import type { math_opt_ModelProto, math_opt_ModelUpdateProto, math_opt_ObjectiveProto, math_opt_SparseDoubleVectorProto,
   math_opt_SparseDoubleMatrixProto, math_opt_LinearExpressionProto } from '../generated/mathopt_model_types.js';
-import { decodeProtobufWithExactLongs, encodeProtobufBigInts, normalizeProtobufInput } from '../protobufjs_helpers.js';
+import { mathOptProtoType } from './result_proto.js';
 import { toIndex, toInt64 } from '../int64.js';
 
 export type MathOptModelProto = math_opt_ModelProto;
@@ -27,26 +27,18 @@ export type ImportedMathOptModel = {
 type ImportedAffineExpression = { terms: ImportedLinearTerm[]; offset: number };
 type ImportedSosConstraint = { id: number; name: string; weights: number[]; expressions: ImportedAffineExpression[] };
 
-let modelType: protobuf.Type | undefined;
-let updateType: protobuf.Type | undefined;
-function schema(): protobuf.Type {
-  return modelType ??= protobuf.Root.fromJSON(mathOptModelDescriptor).resolveAll().lookupType('operations_research.math_opt.ModelProto');
-}
 export function encodeMathOptModelProto(input: Uint8Array | MathOptModelProto): Uint8Array {
-  return encodeProto(input, schema(), 'model');
+  return encodeProto(input, mathOptProtoType('ModelProto'));
 }
 export function encodeMathOptModelUpdateProto(input: Uint8Array | MathOptModelUpdateProto): Uint8Array {
-  updateType ??= protobuf.Root.fromJSON(mathOptModelDescriptor).resolveAll().lookupType('operations_research.math_opt.ModelUpdateProto');
-  return encodeProto(input, updateType, 'model update');
+  return encodeProto(input, mathOptProtoType('ModelUpdateProto'));
 }
-function encodeProto(input: Uint8Array | object, type: protobuf.Type, label: string): Uint8Array {
+function encodeProto(input: Uint8Array | object, type: DescMessage): Uint8Array {
   if (input instanceof Uint8Array) return new Uint8Array(input);
-  const value = encodeProtobufBigInts(normalizeProtobufInput(input, type), type) as Record<string, unknown>;
-  const error = type.verify(value); if (error) throw new Error(`Invalid MathOpt ${label}: ${error}`);
-  return type.encode(type.create(value)).finish();
+  return encodeNative(type, input);
 }
 export function decodeMathOptModelProto(bytes: Uint8Array): MathOptModelProto {
-  return decodeProtobufWithExactLongs<MathOptModelProto>(schema(), bytes);
+  return decodeNative<MathOptModelProto>(mathOptProtoType('ModelProto'), bytes);
 }
 function modelId(value: number | bigint | string, label = 'MathOpt imported ID'): number {
   return toIndex(typeof value === 'string' ? BigInt(value) : value, label, Number.MAX_SAFE_INTEGER - 1);
@@ -79,10 +71,10 @@ function constraintData<T extends { name?: string; lowerBound?: number; upperBou
 
 /** Map a natively validated proto into editable model records. */
 export function decodeMathOptModel(input: Uint8Array | MathOptModelProto): ImportedMathOptModel {
-  const type = schema();
+  const type = mathOptProtoType('ModelProto');
   const bytes = encodeMathOptModelProto(input);
   // Preserve optional indicator presence and exact IDs before range checking.
-  const model = type.toObject(type.decode(bytes), { longs: String, arrays: true, objects: true }) as MathOptModelProto;
+  const model = decodeNative<MathOptModelProto>(type, bytes, Number, false);
   const variableProto = model.variables ?? {}, rowProto = model.linearConstraints ?? {}, objectiveProto = model.objective ?? {};
   const variableIds = (variableProto.ids ?? []).map(id => modelId(id, 'Variable ID')), rowIds = (rowProto.ids ?? []).map(id => modelId(id, 'Linear constraint ID'));
   const variableLower = variableProto.lowerBounds ?? [], variableUpper = variableProto.upperBounds ?? [], integers = variableProto.integers ?? [];

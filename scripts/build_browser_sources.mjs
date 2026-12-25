@@ -1,12 +1,10 @@
-import { mkdir, readdir, rm, writeFile, readFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, rm, writeFile, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
 const rootDir = path.resolve(import.meta.dirname, '..');
 const require = createRequire(new URL('../javascript/package.json', import.meta.url));
 const { build, transform } = require('esbuild');
-// Share one Long implementation between ESM imports and protobufjs's require().
-const dependencyAliases = { long: require.resolve('long') };
 const sourceDir = path.join(rootDir, 'javascript/lib');
 const packageBuildDir = path.join(rootDir, 'javascript/build/javascript');
 const outDir = path.join(packageBuildDir, 'browser');
@@ -93,7 +91,6 @@ async function bundleBrowserEntry() {
       entryPoints: [path.join(sourceDir, `${entryName}.ts`)],
       outfile: path.join(outDir, `${entryName}.js`),
       bundle: true,
-      alias: dependencyAliases,
       format: 'esm',
       platform: 'browser',
       target: 'es2020',
@@ -111,7 +108,6 @@ async function bundleSolverWorkers() {
       entryPoints: [path.join(sourceDir, directory, 'worker.ts')],
       outfile,
       bundle: true,
-      alias: dependencyAliases,
       format: 'esm',
       platform: 'browser',
       target: 'es2020',
@@ -164,10 +160,24 @@ await bundleBrowserEntry();
 await bundleSolverWorkers();
 await patchBundledSolverWorkerUrls();
 
+// The runtime is bundled. Ship its matching type declarations locally too so
+// TypeScript consumers don't have to install a second copy of the runtime.
+const declarationsDir = path.join(packageBuildDir, 'lib');
+const protobufTypes = path.join(declarationsDir, 'vendor/protobuf');
+const protobufRoot = path.resolve(require.resolve('@bufbuild/protobuf'), '../../esm');
+await cp(protobufRoot, protobufTypes, {
+  recursive: true,
+  filter: source => !path.extname(source) || source.endsWith('.d.ts'),
+});
+
 try {
   for await (const declarationPath of listDeclarationFiles(path.join(packageBuildDir, 'lib'))) {
     const declaration = await readFile(declarationPath, 'utf8');
+    let prefix = path.relative(path.dirname(declarationPath), protobufTypes).split(path.sep).join('/');
+    if (!prefix.startsWith('.')) prefix = './' + prefix;
     const patchedDeclaration = declaration
+      .replace(/(['"])@bufbuild\/protobuf(\/codegenv2)?\1/g,
+        (_, quote, subpath) => quote + prefix + (subpath ?? '') + '/index.js' + quote)
       .replaceAll('../../build/javascript/wasm/', '../wasm/');
     if (patchedDeclaration !== declaration) {
       await writeFile(declarationPath, patchedDeclaration);

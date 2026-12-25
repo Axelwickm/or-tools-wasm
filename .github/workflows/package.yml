@@ -102,6 +102,7 @@ jobs:
             ['routing-wasm', 'javascript/build/solver-packages/routing.tgz'],
           ]) {
             const manifest = JSON.parse(execFileSync('tar', ['-xOf', tarball, 'package/package.json'], { encoding: 'utf8' }));
+            assert.deepEqual(manifest.dependencies ?? {}, {}, 'Unexpected production dependencies in ' + name);
             assert.equal(manifest.name, name, `Unexpected package in ${tarball}`);
             assert.equal(manifest.version, version, `Version mismatch in ${tarball}`);
             console.log(`${name}@${version}`);
@@ -420,6 +421,31 @@ jobs:
       - name: Run Deno fixture
         run: npm --prefix javascript run test:fixture:deno
 
+  cloudflare-fixture:
+    name: Cloudflare Workers / local
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/download-artifact@v8
+        if: ${{ !env.ACT }}
+        with:
+          name: npm-package
+          path: javascript/build/javascript/lib
+      - uses: actions/download-artifact@v8
+        if: ${{ !env.ACT }}
+        with:
+          name: npm-solver-packages
+          path: javascript/build/solver-packages
+      - name: Test packed solvers in local workerd
+        run: npm --prefix javascript run test:fixture:cloudflare
+
   node-fixture:
     name: Node ${{ matrix.version }} / solve
     needs: package
@@ -625,6 +651,7 @@ jobs:
       - rollup-fixture
       - deno-fixture
       - node-fixture
+      - cloudflare-fixture
       - bun-fixture
       - server-fixture
     runs-on: ubuntu-24.04

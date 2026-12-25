@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import * as protobuf from 'protobufjs';
 import { satParametersProtoSchema } from '../lib/generated/cp_sat_schemas.ts';
-import { encodeProtobufBigInts } from '../lib/protobufjs_helpers.ts';
 
 const parametersType = protobuf.parse(satParametersProtoSchema).root.lookupType('operations_research.sat.SatParameters');
 let directory: string;
@@ -70,8 +69,8 @@ test('every public SatParameters field preserves its protobuf field ID and value
       assert.equal(nested.useTimetablingInNoOverlap_2d, true, 'nested digit-bearing parameter disappeared');
       assert.equal(nested.name, 'nested');
     } else {
-      const expected = encodeProtobufBigInts({ [field.name]: value }, parametersType) as Record<string, unknown>;
-      assert.deepEqual(operations[operations.length - 1].parameters, parametersType.encode(parametersType.create(expected)).finish(),
+      const expected = parametersType.fromObject({ [field.name]: typeof value === 'bigint' ? String(value) : value });
+      assert.deepEqual(operations[operations.length - 1].parameters, Uint8Array.from(parametersType.encode(expected).finish()),
         `field ${field.id} (${field.name}) changed on the wire`);
     }
   }

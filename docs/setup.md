@@ -8,6 +8,9 @@
 | [`cp-sat-wasm`](https://www.npmjs.com/package/cp-sat-wasm) | CP-SAT and its runtimes | `cp-sat-wasm` |
 | [`routing-wasm`](https://www.npmjs.com/package/routing-wasm) | Routing and its runtimes | `routing-wasm` |
 
+All three packages bundle their JavaScript runtime and TypeScript declarations.
+Installing one adds no other npm packages.
+
 The standalone packages expose the same solver APIs as the full library, with a
 smaller installation. Choose either distribution for a solver; installing both
 duplicates its runtime assets.
@@ -151,6 +154,38 @@ Node uses the JSPI runtime when `WebAssembly.promising` is available and falls
 back to Asyncify otherwise. Deno and Bun use the package's Asyncify runtime
 path.
 
+## Cloudflare Workers
+
+Use the usual imports with Wrangler. Its `workerd` export condition selects a
+single-threaded JSPI build with static WASM imports. The default executor runs
+directly in the request handler. No binding, Node.js compatibility flag, or
+separate solver service is required.
+
+```ts
+import { CpModel, CpSat } from 'cp-sat-wasm';
+
+export default {
+  async fetch() {
+    const model = new CpModel();
+    const x = model.newIntVar(0, 10, 'x');
+    model.maximize(x);
+    const result = await CpSat.solve(model);
+    return Response.json({ x: Number(result.value(x)) });
+  },
+};
+```
+
+The same example works with `or-tools-wasm/cp-sat`. Import just the solver you
+need. Keep thread counts at one and omit `executor: 'worker'` because
+[Workers do not provide Web Workers](https://developers.cloudflare.com/workers/runtime-apis/webassembly/#threading).
+
+The [local fixture](development/testing.md#cloudflare-workers) tests all nine
+solver entry points. Before deploying, check the compressed bundle, memory,
+and CPU usage against [Workers limits](https://developers.cloudflare.com/workers/platform/limits/).
+[Clocks on deployed Workers](https://developers.cloudflare.com/workers/runtime-apis/performance/)
+can stay frozen during computation. Prefer solver-specific work limits such as
+CP-SAT's `maxDeterministicTime` over wall-clock limits or timer cancellation.
+
 ## Bundler configuration
 
 The configurations below let the bundler emit worker scripts and WebAssembly
@@ -161,9 +196,8 @@ required.
 
 For Vite apps, keep `or-tools-wasm` out of dependency optimization so Vite
 handles the worker and WebAssembly URLs through its normal asset pipeline.
-`protobufjs` is CommonJS, so include it in dependency optimization. The worker
-runtime also needs ES module worker output. Local browser WASM solves require
-cross-origin-isolation headers for WebAssembly threads:
+Use ES module output for workers. To enable multiple WebAssembly threads,
+set cross-origin isolation headers on the development and preview servers.
 
 ```ts
 // vite.config.ts
@@ -171,7 +205,6 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   optimizeDeps: {
-    include: ['protobufjs'],
     exclude: ['or-tools-wasm'],
   },
   worker: {

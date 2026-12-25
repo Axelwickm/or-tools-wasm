@@ -8,8 +8,7 @@
     "serve-static": "node static-server.mjs"
   },
   "dependencies": {
-    "or-tools-wasm": "file:../../../javascript/build/javascript/lib/or-tools-wasm-local.tgz",
-    "protobufjs": "^8.8.1"
+    "or-tools-wasm": "file:../../../javascript/build/javascript/lib/or-tools-wasm-local.tgz"
   },
   "devDependencies": {
     "esbuild-loader": "^4.5.0",

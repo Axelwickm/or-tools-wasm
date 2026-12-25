@@ -1,3 +1,4 @@
+import { encodeNative } from '../native_proto.js';
 import type {
   GScipParametersOptions, GlopParametersOptions, PdlpParametersOptions,
   GlpkParametersOptions, MathOptSparseVectorFilterOptions, MathOptSolutionHintOptions,
@@ -12,7 +13,6 @@ import { type MathOptModel, objectiveId, MathOptLinearConstraint } from './model
 import { sparseVectorProto, vectorUpdateProto } from './model_snapshot.js';
 import { MathOptVariable } from './variable.js';
 import type { SatParameters } from '../generated/sat_parameters.js';
-import { encodeProtobufBigInts, normalizeProtobufInput } from '../protobufjs_helpers.js';
 import { encodeMathOptCallbackRegistration } from './callbacks.js';
 
 type MathOptSolveInterrupterState = {
@@ -381,10 +381,7 @@ function encodeSatParameters(
   if (parameters === undefined) return null;
   if (parameters instanceof Uint8Array) return parameters;
   const type = mathOptRpcType('operations_research.sat.SatParameters');
-  const value = encodeProtobufBigInts(normalizeProtobufInput(parameters, type), type) as Record<string, unknown>;
-  const error = type.verify(value);
-  if (error) throw new TypeError(`SatParameters: ${error}`);
-  return new Uint8Array(type.encode(type.create(value)).finish());
+  return encodeNative(type, parameters);
 }
 
 export function solveCallbackRegistration(options: MathOptSolveOptions): Uint8Array | undefined {

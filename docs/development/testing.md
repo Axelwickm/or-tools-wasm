@@ -11,8 +11,8 @@ Run the full fixture matrix:
 npm --prefix javascript run test:fixtures
 ```
 
-This runs shared solver cases through Vite, Webpack, Rollup, Deno, Node, and
-Bun. Browser fixtures cover Chromium, Firefox, and Playwright WebKit, dev and
+This runs shared solver cases through Vite, Webpack, Rollup, Deno, Node, Bun,
+and local Cloudflare Workers. Browser fixtures cover Chromium, Firefox, and Playwright WebKit, dev and
 static serving where supported, direct execution, the worker bridge, and solver
 thread settings.
 
@@ -44,6 +44,20 @@ Run the full matrix before landing solver API, worker bridge, threading, or
 packaging changes. See [shared test cases](../../tests/cases/README.md) for case
 organization and the [parity audit](audits/solver-python-test-parity-audit.md)
 for upstream Python coverage.
+
+## Cloudflare Workers
+
+With the WASM artifacts built, run the following from the repository root.
+
+```sh
+npm --prefix javascript run test:fixture:cloudflare
+```
+
+The fixture packs all three distributions, type-checks the consumers, and runs
+two requests per entry script in Wrangler's local `workerd`. Both standalone
+packages and all nine full-package solver imports run with and without
+`nodejs_compat`. CI uses the packed artifacts from the package job.
+No account, deployment, or remote bindings are needed.
 
 ## Example site
 

@@ -12,8 +12,9 @@ with a simple, comprehensive JavaScript and TypeScript API.
   [employee-scheduling benchmark](docs/solvers/cp-sat/README.md#performance)
   **49.5× faster** with 8 workers versus 1.
 - **Small download:** The CP-SAT JSPI WASM binary is **1.85 MB** with Brotli compression.
-- **Broad compatibility:** Tested and maintained across browsers, Node.js, Deno,
-  and Bun, with automatic fallback to Asyncify in browsers without JSPI support.
+- **Broad compatibility:** Run in Chromium-based browsers, Firefox, Node.js,
+  Deno, and Bun. We also test WebKit through Playwright and Cloudflare Workers
+  locally with `workerd`. Browsers without JSPI support fall back to Asyncify.
 
 **[API Documentation](docs/README.md)** · **[Try the examples](https://axelwickman.com/or-tools-wasm)** · Used in [PragmaPlanner](https://pragmaplanner.com/?utm_source=or-tools-wasm&utm_medium=readme&utm_campaign=used_in).
 
@@ -44,6 +45,7 @@ with a simple, comprehensive JavaScript and TypeScript API.
 [![Node 26.13.1](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Node%2026.13.1&nameFilter=Node%2026.13.1%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
 [![Deno 2.9.7](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Deno%202.9.7&nameFilter=Deno%202.9.7%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
 [![Bun 1.4.4](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Bun%201.4.4&nameFilter=Bun%201.4.4%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Cloudflare Workers local](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Cloudflare%20Workers%20local&nameFilter=Cloudflare%20Workers%20%2F%20local)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
 
 ## Quickstart
 
@@ -157,17 +159,20 @@ See the [API documentation](docs/README.md) or select a solver below for its ref
 
 ## Compatibility
 
+### Supported runtimes
+
 | Supported | Runtime |
 | --- | --- |
-| ✅ | Chromium browsers |
+| ✅ | Chromium-based browsers |
 | ✅ | Firefox |
-| ✅ | Playwright WebKit |
+| ✅ | WebKit (tested through Playwright) |
 | ✅ | Node.js |
 | ✅ | Deno |
 | ✅ | Bun |
-| ✅ | Native C++ solver server |
+| ✅ | [Cloudflare Workers](docs/setup.md#cloudflare-workers) (local `workerd`, single-threaded) |
+| ✅ | Native C++ OR-Tools solver server |
 
-Local WebAssembly includes JSPI and Asyncify runtimes, with automatic selection
+Browser and Node.js WebAssembly builds include JSPI and Asyncify runtimes, with automatic selection
 for the current environment. Only the selected runtime is loaded.
 
 Browsers default to a worker when cross-origin isolation is enabled. In Node.js,

@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "strict": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "paths": {
+      "or-tools-wasm/*": ["./node_modules/or-tools-wasm/build/javascript/lib/*.d.ts"]
+    }
+  },
+  "include": ["*.ts"]
+}

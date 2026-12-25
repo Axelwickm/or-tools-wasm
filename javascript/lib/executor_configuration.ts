@@ -1,5 +1,7 @@
 import { isSingleThreadedBrowser, warnSingleThreadedBrowser } from './browser_threading.js';
 
+declare const __ORTOOLS_WORKERD__: boolean;
+
 export type AutoExecutorConfiguration = {
   type: 'auto';
 };
@@ -45,6 +47,9 @@ export function resolveExecutorConfiguration(
     if (configuration.type === 'server') return configuration;
     if (configuration.type !== 'direct' && configuration.type !== 'worker') {
       throw new TypeError('Unsupported executor type.');
+    }
+    if (typeof __ORTOOLS_WORKERD__ !== 'undefined' && __ORTOOLS_WORKERD__ && configuration.type === 'worker') {
+      throw new Error('Cloudflare Workers only support single-threaded execution. Use the direct executor.');
     }
     warnSingleThreadedBrowser();
     return configuration;
