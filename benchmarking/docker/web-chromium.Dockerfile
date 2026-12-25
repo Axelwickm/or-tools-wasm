@@ -1,4 +1,4 @@
-FROM node:26.13.1-trixie-slim
+FROM node:26.15.1-trixie-slim
 
 WORKDIR /bench
 
@@ -11,7 +11,7 @@ RUN apt-get update \
 
 COPY benchmarking/package/or-tools-wasm-local.tgz /tmp/or-tools-wasm-local.tgz
 RUN npm init -y \
-  && npm install --no-audit --no-fund /tmp/or-tools-wasm-local.tgz playwright-core@1.65.0
+  && npm install --no-audit --no-fund /tmp/or-tools-wasm-local.tgz playwright-core@1.66.1
 
 COPY Version.txt ./Version.txt
 COPY benchmarking ./benchmarking

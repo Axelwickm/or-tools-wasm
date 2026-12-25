@@ -7,12 +7,12 @@
     "serve-static": "node static-server.mjs"
   },
   "dependencies": {
-    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-node-resolve": "^16.1.0",
     "@surma/rollup-plugin-off-main-thread": "^2.2.3",
     "@web/rollup-plugin-import-meta-assets": "^3.0.1",
     "esbuild": "^0.28.2",
     "or-tools-wasm": "file:../../../javascript/build/javascript/lib/or-tools-wasm-local.tgz",
-    "rollup": "^4.68.3",
-    "typescript": "^7.0.2"
+    "rollup": "^5.2.1",
+    "typescript": "^7.1.2"
   }
 }

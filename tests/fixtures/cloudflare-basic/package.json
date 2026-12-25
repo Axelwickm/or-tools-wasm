@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "scripts": { "test": "tsc --noEmit && node run.mjs" },
-  "devDependencies": { "typescript": "7.0.2", "wrangler": "4.159.0" }
+  "devDependencies": { "typescript": "7.1.2", "wrangler": "4.177.0" }
 }

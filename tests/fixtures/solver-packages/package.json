@@ -12,9 +12,9 @@
     "routing-wasm": "file:../../../javascript/build/solver-packages/routing.tgz"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.0",
-    "@types/node": "^26.6.6",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.8"
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   }
 }

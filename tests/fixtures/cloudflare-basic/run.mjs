@@ -5,7 +5,7 @@ async function run(script, compatibilityFlags) {
   const worker = await unstable_dev(script, {
     local: true, ip: '127.0.0.1', port: 0, inspectorPort: 0,
     compatibilityFlags,
-    compatibilityDate: '2026-11-09', experimental: { disableExperimentalWarning: true },
+    compatibilityDate: '2026-12-17', experimental: { disableExperimentalWarning: true },
   });
   try {
     for (let i = 0; i < 2; i++) {

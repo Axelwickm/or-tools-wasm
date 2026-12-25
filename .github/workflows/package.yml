@@ -12,9 +12,9 @@ permissions:
   contents: read
 
 env:
-  NODE_VERSION: 26.13.1
-  DENO_VERSION: 2.9.7
-  BUN_VERSION: 1.4.4
+  NODE_VERSION: 26.15.1
+  DENO_VERSION: 2.9.10
+  BUN_VERSION: 1.5.0
   ORTOOLS_SERVER_IMAGE: ortools-wasm-native-server:ci
   ORTOOLS_WASM_SKIP_PACKAGE_BUILD: '1'
 
@@ -26,13 +26,13 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
       - name: Setup Node
         if: ${{ !env.ACT }}
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -44,7 +44,7 @@ jobs:
 
       - name: Cache Emscripten and CMake build
         if: ${{ !env.ACT }}
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             emsdk/downloads
@@ -151,10 +151,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
 
@@ -224,10 +224,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -292,10 +292,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -348,10 +348,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -387,17 +387,17 @@ jobs:
           if-no-files-found: ignore
 
   deno-fixture:
-    name: Deno 2.9.7 / solve
+    name: Deno 2.9.10 / solve
     needs: package
     runs-on: ubuntu-24.04
     timeout-minutes: 10
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -429,8 +429,8 @@ jobs:
     env:
       WRANGLER_SEND_METRICS: 'false'
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
       - uses: actions/download-artifact@v8
@@ -456,14 +456,14 @@ jobs:
       matrix:
         version:
           - '24'
-          - '26.13.1'
+          - '26.15.1'
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.version }}
           cache: npm
@@ -483,17 +483,17 @@ jobs:
         run: npm --prefix javascript run test:fixture:node
 
   bun-fixture:
-    name: Bun 1.4.4 / solve
+    name: Bun 1.5.0 / solve
     needs: package
     runs-on: ubuntu-24.04
     timeout-minutes: 25
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -525,12 +525,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -548,13 +548,13 @@ jobs:
 
       - name: Setup Docker Buildx
         if: ${{ !env.ACT }}
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
         id: buildx
 
       - name: Cache native CMake build directory
         if: ${{ !env.ACT }}
         id: native-cmake-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache/native-cmake
           key: native-cmake-${{ runner.os }}-${{ hashFiles('server/Dockerfile', 'server/CMakeLists.txt', 'CMakeLists.txt', 'cmake/**') }}
@@ -563,7 +563,7 @@ jobs:
 
       - name: Restore native CMake build directory
         if: ${{ !env.ACT }}
-        uses: reproducible-containers/buildkit-cache-dance@v3.1.0
+        uses: reproducible-containers/buildkit-cache-dance@v3.4.0
         with:
           builder: ${{ steps.buildx.outputs.name }}
           cache-dir: .cache/native-cmake
@@ -572,7 +572,7 @@ jobs:
 
       - name: Build native server image
         if: ${{ !env.ACT }}
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: server/Dockerfile
@@ -676,13 +676,13 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Require the version tag at the current stable commit
         run: bash scripts/verify_release_ref.sh
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           registry-url: https://registry.npmjs.org
@@ -708,7 +708,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Download full package artifact
         uses: actions/download-artifact@v8
