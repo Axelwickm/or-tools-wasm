@@ -1,8 +1,10 @@
 # Google OR-Tools for JavaScript
 
-Build schedules, optimize delivery routes, and solve assignment and packing problems
-in TypeScript or JavaScript. Run Google OR-Tools in the browser with multithreaded
-WebAssembly, in Node.js, or on a native server through the same API.
+Run Google OR-Tools in the browser with multithreaded WebAssembly,
+in Node.js, or on a native server through the same API. **No backend required.**
+
+Build schedules, optimize routes, and solve assignment and packing problems
+with a simple, comprehensive JavaScript and TypeScript API.
 
 - **Parallel solving:** All solvers can run with one thread in the browser without
   special headers. Enable [COOP/COEP headers](docs/setup.md#browser-requirements)

@@ -1,7 +1,10 @@
 # OR-Tools CP-SAT for JavaScript
 
-A small standalone package for scheduling and optimization, with a simple
-JavaScript and TypeScript API.
+Run Google OR-Tools CP-SAT in the browser with multithreaded WebAssembly,
+in Node.js, or on a native server through the same API. **No backend required.**
+
+Build schedules and solve constraint optimization problems
+with this standalone package’s simple, comprehensive JavaScript and TypeScript API.
 
 - **Parallel solving:** Run with one thread in the browser without special headers.
   Enable [COOP/COEP headers](https://github.com/Axelwickm/or-tools-wasm/blob/stable/docs/setup.md#browser-requirements)
