@@ -105,16 +105,13 @@ export type {
 } from './mathopt/api.js';
 export type {
   AutoExecutorConfiguration,
-  CloudExecutorConfiguration,
   DirectExecutorConfiguration,
   ExecutorConfiguration,
   ExecutorSelection,
   ServerExecutorConfiguration,
   WorkerExecutorConfiguration,
 } from './executor_configuration.js';
-export { CloudExecutorUnavailableError } from './cloud_executor.js';
 export { terminateLoadedRuntimeThreads } from './runtime_loader.js';
-export { setCloudNoticeEnabled } from './cloud_notice.js';
 
 export { MathOptCallbackEventProto } from './generated/mathopt_callback_types.js';
 export type * from './generated/mathopt_callback_types.js';

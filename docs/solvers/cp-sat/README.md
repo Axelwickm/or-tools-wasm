@@ -12,20 +12,54 @@ JavaScript and TypeScript API.
   and Bun, with automatic fallback to Asyncify in browsers without JSPI support.
 
 [![npm: cp-sat-wasm](https://img.shields.io/npm/v/cp-sat-wasm?logo=npm&label=cp-sat-wasm)](https://www.npmjs.com/package/cp-sat-wasm)
+[![npm: routing-wasm](https://img.shields.io/npm/v/routing-wasm?logo=npm&label=routing-wasm)](https://www.npmjs.com/package/routing-wasm)
 [![npm: or-tools-wasm](https://img.shields.io/npm/v/or-tools-wasm?logo=npm&label=or-tools-wasm)](https://www.npmjs.com/package/or-tools-wasm)
 [![GitHub](https://img.shields.io/badge/GitHub-or--tools--wasm-181717?logo=github)](https://github.com/Axelwickm/or-tools-wasm)
 
-**Install:**
+[![Package](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml/badge.svg)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Native Server](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/server.yml/badge.svg)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/server.yml)
+[![Vite 8 dev Chromium](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Vite%208%20dev%20Chromium&nameFilter=Vite%208%20%2F%20dev%20%2F%20chromium)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Vite 8 dev Firefox](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Vite%208%20dev%20Firefox&nameFilter=Vite%208%20%2F%20dev%20%2F%20firefox)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Vite 8 dev WebKit](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Vite%208%20dev%20WebKit&nameFilter=Vite%208%20%2F%20dev%20%2F%20webkit)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Vite 8 static Chromium](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Vite%208%20static%20Chromium&nameFilter=Vite%208%20%2F%20static%20%2F%20chromium)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Vite 8 static Firefox](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Vite%208%20static%20Firefox&nameFilter=Vite%208%20%2F%20static%20%2F%20firefox)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Vite 8 static WebKit](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Vite%208%20static%20WebKit&nameFilter=Vite%208%20%2F%20static%20%2F%20webkit)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Webpack 5 dev Chromium](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Webpack%205%20dev%20Chromium&nameFilter=Webpack%205%20%2F%20dev%20%2F%20chromium)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Webpack 5 dev Firefox](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Webpack%205%20dev%20Firefox&nameFilter=Webpack%205%20%2F%20dev%20%2F%20firefox)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Webpack 5 dev WebKit](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Webpack%205%20dev%20WebKit&nameFilter=Webpack%205%20%2F%20dev%20%2F%20webkit)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Webpack 5 static Chromium](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Webpack%205%20static%20Chromium&nameFilter=Webpack%205%20%2F%20static%20%2F%20chromium)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Webpack 5 static Firefox](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Webpack%205%20static%20Firefox&nameFilter=Webpack%205%20%2F%20static%20%2F%20firefox)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Webpack 5 static WebKit](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Webpack%205%20static%20WebKit&nameFilter=Webpack%205%20%2F%20static%20%2F%20webkit)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Rollup 4 static Chromium](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Rollup%204%20static%20Chromium&nameFilter=Rollup%204%20%2F%20static%20%2F%20chromium)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Rollup 4 static Firefox](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Rollup%204%20static%20Firefox&nameFilter=Rollup%204%20%2F%20static%20%2F%20firefox)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Rollup 4 static WebKit](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Rollup%204%20static%20WebKit&nameFilter=Rollup%204%20%2F%20static%20%2F%20webkit)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Node 24](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Node%2024&nameFilter=Node%2024%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Node 26.13.1](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Node%2026.13.1&nameFilter=Node%2026.13.1%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Deno 2.9.7](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Deno%202.9.7&nameFilter=Deno%202.9.7%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Bun 1.4.4](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Bun%201.4.4&nameFilter=Bun%201.4.4%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+
+[**Main repository**](https://github.com/Axelwickm/or-tools-wasm) · [Documentation](https://github.com/Axelwickm/or-tools-wasm/blob/main/docs/README.md) · [Full library on npm](https://www.npmjs.com/package/or-tools-wasm) · [Google OR-Tools](https://github.com/google/or-tools)
+
+## Quick start
 
 ```sh
 npm install cp-sat-wasm
 ```
 
-[**Main repository**](https://github.com/Axelwickm/or-tools-wasm) · [Documentation](https://github.com/Axelwickm/or-tools-wasm/blob/main/docs/README.md) · [Full library on npm](https://www.npmjs.com/package/or-tools-wasm) · [Google OR-Tools](https://github.com/google/or-tools)
+```ts
+import { CpModel, CpSat } from 'cp-sat-wasm';
 
-> **Same API. Fast solves on any device.**
->
-> [Sign up for the hosted cloud version](https://or-tools-wasm-api.axelwickman.com/info).
+const model = new CpModel();
+const x = model.newIntVar(0, 10, 'x');
+model.maximize(x);
+const result = await CpSat.solve(model, { executor: 'worker' });
+console.log(result.value(x));
+```
+
+The package includes TypeScript declarations and the required runtime. No other
+solver package is required.
+
+## Features
 
 - **Scheduling and workforce planning:** build employee rosters, shift schedules,
   school timetables, and job-shop schedules with task dependencies and resource limits.
@@ -39,6 +73,19 @@ npm install cp-sat-wasm
 
 Native Google OR-Tools CP-SAT, directly in JavaScript. No Python service required.
 The same API as `or-tools-wasm/cp-sat`, in a smaller standalone package.
+
+## Examples
+
+**Click an image to try it.**
+
+<p>
+  <a href="https://axelwickman.com/or-tools-wasm/project_calendar.html"><img src="../../media/calendar_scheduling.gif" alt="CP-SAT calendar scheduling with task dependencies and employee availability" width="49%"></a>
+  <a href="https://axelwickman.com/or-tools-wasm/warehouse_storage.html"><img src="../../media/warehouse_storage.gif" alt="CP-SAT warehouse logistics with pallet placement and shelf weight limits" width="49%"></a>
+</p>
+<p>
+  <a href="https://axelwickman.com/or-tools-wasm/sudoku_generator.html"><img src="../../media/sudoku.gif" alt="CP-SAT Sudoku generation and solving" height="180"></a>
+  <a href="https://axelwickman.com/or-tools-wasm/steel_mill_slab.html"><img src="../../media/steel_mill_slab.png" alt="CP-SAT steel mill slab packing" height="180"></a>
+</p>
 
 ## Performance
 
@@ -63,40 +110,6 @@ search strategies as well as running in parallel. See the
 
 The JSPI CP-SAT WASM binary is **7.25 MB uncompressed, 2.66 MB gzip, or
 1.85 MB Brotli** (decimal MB).
-
-### Examples
-
-**Click an image to try it.**
-
-<p>
-  <a href="https://axelwickman.com/or-tools-wasm/project_calendar.html"><img src="../../media/calendar_scheduling.gif" alt="CP-SAT calendar scheduling with task dependencies and employee availability" width="49%"></a>
-  <a href="https://axelwickman.com/or-tools-wasm/warehouse_storage.html"><img src="../../media/warehouse_storage.gif" alt="CP-SAT warehouse logistics with pallet placement and shelf weight limits" width="49%"></a>
-</p>
-<p>
-  <a href="https://axelwickman.com/or-tools-wasm/sudoku_generator.html"><img src="../../media/sudoku.gif" alt="CP-SAT Sudoku generation and solving" height="180"></a>
-  <a href="https://axelwickman.com/or-tools-wasm/steel_mill_slab.html"><img src="../../media/steel_mill_slab.png" alt="CP-SAT steel mill slab packing" height="180"></a>
-</p>
-
-## Installation
-
-```sh
-npm install cp-sat-wasm
-```
-
-The package includes TypeScript declarations and the required runtime. No other
-solver package is required.
-
-## Quick start
-
-```ts
-import { CpModel, CpSat } from 'cp-sat-wasm';
-
-const model = new CpModel();
-const x = model.newIntVar(0, 10, 'x');
-model.maximize(x);
-const result = await CpSat.solve(model, { executor: 'worker' });
-console.log(result.value(x));
-```
 
 ## Execution
 

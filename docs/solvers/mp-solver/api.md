@@ -269,7 +269,7 @@ methods are awaitable:
 - `reset(options?)`: calls native Reset, preserving the mathematical model.
 - `close()`: releases the session; call it in `finally`.
 
-The executor is fixed: direct, worker and server are supported; cloud is unavailable.
+The executor is fixed: direct, worker and server are supported.
 GLPK server sessions are unsupported because its environment belongs to the
 creating thread. Operations on the same model cannot overlap. Mutating a model
 during a solve discards stale results. Runtime replacement or an unacknowledged

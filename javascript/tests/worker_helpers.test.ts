@@ -344,7 +344,7 @@ test('aborting a stalled worker startup releases the executor before loading res
           if (stage === 'warm') await executor.load();
           // Retained-session requests must also be cancellable before dispatch.
           const result = api.executeSolverJob(executor, { type: 'sessionRun' }, {
-            showCloudNotice: false, signal: controller.signal,
+            signal: controller.signal,
             onDispatch: stage === 'dispatch' ? () => controller.abort(reason) : undefined,
           });
           const rejected = assert.rejects(result, (error: unknown) => error === reason);
@@ -355,7 +355,7 @@ test('aborting a stalled worker startup releases the executor before loading res
           await rejected;
           assert.equal(workers[0].posts, 0);
           if (stage !== 'creation') assert.equal(workers[0].terminated, preservesWorker ? 0 : 1);
-          const next = api.executeSolverJob(executor, { type: 'sessionRun' }, { showCloudNotice: false });
+          const next = api.executeSolverJob(executor, { type: 'sessionRun' }, {});
           if (stage === 'creation') finishCreation(workers[0]);
           await nextTurn();
           // Retired ready messages cannot revive the abandoned operation.

@@ -5,7 +5,6 @@ export type { MPSolverCallback, MPSolverCallbackData, MPSolverCallbackRegistrati
 import type { MPModelProto, MPModelRequest, MPSolutionResponse } from '../generated/mp_solver_types.js';
 import { toInt64 } from '../int64.js';
 import { rootIntegerParameter } from './text_parameter_threads.js';
-import { CloudExecutor } from '../cloud_executor.js';
 import type { ExecutorSelection, ResolvedExecutorConfiguration } from '../executor_configuration.js';
 import { resolveExecutorConfiguration } from '../executor_configuration.js';
 import type { SolverJobEvent } from '../solver_executor.js';
@@ -51,7 +50,6 @@ function createResolvedExecutor(configuration: ResolvedExecutorConfiguration): M
     case 'direct': return directExecutor;
     case 'worker': return workerExecutor;
     case 'server': return new SolverServerExecutor(mpSolverProtocol, configuration);
-    case 'cloud': return new CloudExecutor('mp-solver', { test: configuration.test });
   }
 }
 
@@ -368,7 +366,6 @@ async function solveModelRequestBytes(
       callbackRegistration: registration,
     },
     {
-      showCloudNotice: !(executor instanceof SolverServerExecutor),
       resources: { threads: numThreads },
       onEvent: options.onEvent,
       onEventSync: messageObserver(options.messageCallback),
@@ -1880,7 +1877,6 @@ class MpNativeSession {
   constructor(private readonly model: MPSolverModel, options: MPSolverProtoSolveOptions = {}, private readonly storeAnswer = true) {
     this.solverType = options.solverType ?? model.problemType();
     const configuration = resolveExecutorConfiguration(options.executor);
-    if (configuration.type === 'cloud') throw new Error('MPSolver incremental sessions require a direct, worker or server executor.');
     this.executor = createResolvedExecutor(configuration);
     this.encodingOptions = { executor: configuration };
     const { executor: _, ...defaults } = options;

@@ -13,6 +13,8 @@ WebAssembly, in Node.js, or on a native server through the same API.
 - **Broad compatibility:** Tested and maintained across browsers, Node.js, Deno,
   and Bun, with automatic fallback to Asyncify in browsers without JSPI support.
 
+**[API Documentation](docs/README.md)** · **[Try the examples](https://axelwickman.com/or-tools-wasm)** · Used in [PragmaPlanner](https://pragmaplanner.com/?utm_source=or-tools-wasm&utm_medium=readme&utm_campaign=used_in).
+
 [![GitHub](https://img.shields.io/badge/GitHub-or--tools--wasm-181717?logo=github)](https://github.com/Axelwickm/or-tools-wasm)
 [![npm](https://img.shields.io/npm/v/or-tools-wasm?logo=npm&label=npm)](https://www.npmjs.com/package/or-tools-wasm)
 
@@ -41,70 +43,11 @@ WebAssembly, in Node.js, or on a native server through the same API.
 [![Deno 2.9.7](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Deno%202.9.7&nameFilter=Deno%202.9.7%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
 [![Bun 1.4.4](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Bun%201.4.4&nameFilter=Bun%201.4.4%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
 
-**Install:**
+## Quickstart
 
 ```sh
 npm install or-tools-wasm
 ```
-
-**[Documentation](docs/README.md)** · **[Try the examples](https://axelwickman.com/or-tools-wasm)** · Used in [PragmaPlanner](https://pragmaplanner.com/?utm_source=or-tools-wasm&utm_medium=readme&utm_campaign=used_in).
-
-> **Same API. Fast solves on any device.**
->
-> [Sign up for the hosted cloud version](https://or-tools-wasm-api.axelwickman.com/info).
-
-- **Scheduling and routing:** build employee rosters, shift schedules, school
-  timetables, production plans, and delivery route planners. Solve traveling
-  salesman (TSP) and vehicle routing (VRP) problems.
-- **Optimization solvers:** Google OR-Tools for constraint programming, linear
-  programming (LP), mixed-integer programming (MIP), assignment, bin packing,
-  resource allocation, knapsack, and network flow.
-- **TypeScript and JavaScript:** build models with typed variables and constraints,
-  then read solutions through a consistent API.
-- **Browser and server:** run multithreaded WebAssembly in the browser, use Node.js,
-  Deno, or Bun, or send the same model to a native server.
-
-### Examples
-
-**Click an image to try it.**
-
-<p>
-  <a href="https://axelwickman.com/or-tools-wasm/project_calendar.html"><img src="docs/media/calendar_scheduling.gif" alt="CP-SAT calendar scheduling with task dependencies and employee availability" width="49%"></a>
-  <a href="https://axelwickman.com/or-tools-wasm/warehouse_storage.html"><img src="docs/media/warehouse_storage.gif" alt="CP-SAT warehouse logistics optimization with pallet placement and shelf weight limits" width="49%"></a>
-</p>
-<p>
-  <a href="https://axelwickman.com/or-tools-wasm/mathopt_factory_floor.html"><img src="docs/media/factory_floor.gif" alt="Factory floor optimization" height="180"></a>
-  <a href="https://axelwickman.com/or-tools-wasm/sudoku_generator.html"><img src="docs/media/sudoku.gif" alt="Sudoku solver" height="180"></a>
-</p>
-<p>
-  <a href="https://axelwickman.com/or-tools-wasm/mpsolver_network_design.html"><img src="docs/media/network_design.gif" alt="Network design optimization" height="160"></a>
-  <a href="https://axelwickman.com/or-tools-wasm/routing_dispatch.html"><img src="docs/media/vrp.gif" alt="Vehicle routing optimization" height="160"></a>
-  <a href="https://axelwickman.com/or-tools-wasm/steel_mill_slab.html"><img src="docs/media/steel_mill_slab.png" alt="Steel mill slab optimization" height="160"></a>
-</p>
-
-## Install
-
-```sh
-npm install or-tools-wasm
-```
-
-Only need one solver? Install [CP-SAT](docs/solvers/cp-sat/README.md) or
-[Routing](docs/solvers/routing/README.md) as a smaller standalone package.
-
-```sh
-npm install cp-sat-wasm
-# Or:
-npm install routing-wasm
-```
-
-**No bundler:** Load [CP-SAT](https://cdn.jsdelivr.net/npm/cp-sat-wasm@2.2.1/build/javascript/browser/cp-sat.js)
-or [Routing](https://cdn.jsdelivr.net/npm/routing-wasm@2.2.1/build/javascript/browser/routing.js)
-from jsDelivr for [single-threaded browser use](docs/setup.md#jsdelivr-no-bundler).
-
-For browser headers and bundler configuration, see
-[Setup](docs/setup.md).
-
-## Solve your first problem
 
 A workshop has 12 hours available. A desk takes 3 hours and earns 20.
 A table takes 4 hours and earns 30. What should it make to maximize profit?
@@ -132,16 +75,63 @@ if (result.hasSolution) {
 
 The optimal plan is **3 tables, no desks, and a profit of 90**.
 
-Browser solves use a worker by default to keep the page responsive.
-In Node.js, direct execution can block the event loop, delaying timers and
-timer-driven cancellation. Use `executor: 'worker'` for responsive applications
-and cancellation from timers.
-[Execution options](docs/execution.md) cover direct, worker, and server execution,
-progress events, and cancellation.
+## Examples
 
-**[Explore the API documentation](docs/README.md)**
+**Click an image to try it.**
+
+<p>
+  <a href="https://axelwickman.com/or-tools-wasm/project_calendar.html"><img src="docs/media/calendar_scheduling.gif" alt="CP-SAT calendar scheduling with task dependencies and employee availability" width="49%"></a>
+  <a href="https://axelwickman.com/or-tools-wasm/warehouse_storage.html"><img src="docs/media/warehouse_storage.gif" alt="CP-SAT warehouse logistics optimization with pallet placement and shelf weight limits" width="49%"></a>
+</p>
+<p>
+  <a href="https://axelwickman.com/or-tools-wasm/mathopt_factory_floor.html"><img src="docs/media/factory_floor.gif" alt="Factory floor optimization" height="180"></a>
+  <a href="https://axelwickman.com/or-tools-wasm/sudoku_generator.html"><img src="docs/media/sudoku.gif" alt="Sudoku solver" height="180"></a>
+</p>
+<p>
+  <a href="https://axelwickman.com/or-tools-wasm/mpsolver_network_design.html"><img src="docs/media/network_design.gif" alt="Network design optimization" height="160"></a>
+  <a href="https://axelwickman.com/or-tools-wasm/routing_dispatch.html"><img src="docs/media/vrp.gif" alt="Vehicle routing optimization" height="160"></a>
+  <a href="https://axelwickman.com/or-tools-wasm/steel_mill_slab.html"><img src="docs/media/steel_mill_slab.png" alt="Steel mill slab optimization" height="160"></a>
+</p>
+
+## Features
+
+- **Scheduling and routing:** build employee rosters, shift schedules, school
+  timetables, production plans, and delivery route planners. Solve traveling
+  salesman (TSP) and vehicle routing (VRP) problems.
+- **Optimization solvers:** Google OR-Tools for constraint programming, linear
+  programming (LP), mixed-integer programming (MIP), assignment, bin packing,
+  resource allocation, knapsack, and network flow.
+- **TypeScript and JavaScript:** use a simple, comprehensive API to build models
+  with typed variables and constraints, solve them, and read results.
+- **Browser and server:** keep your code simple and portable while tapping into
+  the power of multithreaded WebAssembly. Run the same model in the browser,
+  Node.js, Deno, or Bun, or send it to a native server.
+
+## Install
+
+```sh
+npm install or-tools-wasm
+```
+
+Only need one solver? Install [CP-SAT](docs/solvers/cp-sat/README.md) or
+[Routing](docs/solvers/routing/README.md) as a smaller standalone package.
+
+```sh
+npm install cp-sat-wasm
+# Or:
+npm install routing-wasm
+```
+
+**No bundler:** Load [CP-SAT](https://cdn.jsdelivr.net/npm/cp-sat-wasm@2.2.1/build/javascript/browser/cp-sat.js)
+or [Routing](https://cdn.jsdelivr.net/npm/routing-wasm@2.2.1/build/javascript/browser/routing.js)
+from jsDelivr for [single-threaded browser use](docs/setup.md#jsdelivr-no-bundler).
+
+For browser headers and bundler configuration, see
+[Setup](docs/setup.md).
 
 ## Supported solvers
+
+See the [API documentation](docs/README.md) or select a solver below for its reference.
 
 | Supported | Solver | What it does |
 | --- | --- | --- |
@@ -177,6 +167,11 @@ progress events, and cancellation.
 
 Local WebAssembly includes JSPI and Asyncify runtimes, with automatic selection
 for the current environment. Only the selected runtime is loaded.
+
+Browsers default to a worker when cross-origin isolation is enabled. In Node.js,
+direct solves can block the event loop. Use `executor: 'worker'` to keep timers
+and cancellation responsive. See [execution options](docs/execution.md) for
+direct, worker, and server execution, progress events, and cancellation.
 
 WebKit coverage uses Playwright’s browser build, not released Safari or iOS Safari.
 WebKit 27.2 can reject cached worker reloads after startup cancellation; our

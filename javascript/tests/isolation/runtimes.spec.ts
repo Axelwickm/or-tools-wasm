@@ -11,7 +11,6 @@ for (const isolated of [false, true]) for (const flavor of ['jspi', 'asyncify'])
     page.on('console', msg => { if (msg.type() === 'warning' && msg.text().includes('one solver thread')) warnings.push(msg.text()); });
     const result = await page.evaluate(async ({ solver, flavor }) => {
       const api = await import(`/${flavor}/browser/${solver}.js`);
-      api.setCloudNoticeEnabled(false);
       const solve = async (executor: string) => {
         const options = { executor };
         switch (solver) {
@@ -70,7 +69,6 @@ for (const flavor of ['jspi', 'asyncify']) {
     const results = await page.evaluate(async flavor => {
       const root = await import(`/${flavor}/browser/index.js`);
       root.setSingleThreadWarningEnabled(false);
-      root.setCloudNoticeEnabled(false);
       const cp = await import(`/${flavor}/browser/cp-sat.js`);
       const model = new cp.CpModel(); const x = model.newIntVar(3,10,'x'); model.minimize(x);
       const defaultResult = await cp.CpSat.solve(model);

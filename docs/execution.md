@@ -14,7 +14,7 @@ import { RoutingIndexManager, RoutingModel } from 'or-tools-wasm/routing';
 ```
 
 The root `or-tools-wasm` entry exports `packageName`, `version` and
-`setCloudNoticeEnabled()`. Import solver APIs and executor configuration types
+`setSingleThreadWarningEnabled()`. Import solver APIs and executor configuration types
 from their solver subpaths. Standalone CP-SAT and Routing packages expose the
 same solver APIs from their package roots, as shown in [setup](setup.md).
 
@@ -93,7 +93,7 @@ import { CpSat } from 'or-tools-wasm/cp-sat';
 const result = await CpSat.solve(model, { executor: 'worker' });
 ```
 
-Pass `executor: 'direct'`, `executor: 'worker'`, a server/cloud configuration,
+Pass `executor: 'direct'`, `executor: 'worker'`, a server configuration,
 or `executor: 'auto'` in the operation's options object. `auto` selects worker
 execution on browser main threads when workers are available and direct
 execution elsewhere. There is no global executor or worker-bridge setting.
@@ -162,16 +162,12 @@ deadline. Other requests follow the supplied `fetch` implementation's timeout
 policy. Applications can supply a custom `fetch`; the example site uses
 a 10-second timeout until response headers arrive, not a limit on solving or streaming.
 Cancellation of queued server work is immediate; interruption of running work
-depends on the native solver. Cloud execution is reserved and currently reports
-unavailability rather than solving.
+depends on the native solver.
 
 `ExecutorSelection` accepts the string forms described above or the corresponding
 `AutoExecutorConfiguration`, `DirectExecutorConfiguration`,
-`WorkerExecutorConfiguration`, `ServerExecutorConfiguration` and
-`CloudExecutorConfiguration` objects. `ExecutorConfiguration` is their union.
-Cloud selection performs a service-status check and rejects with the exported
-`CloudExecutorUnavailableError`. It does not upload a model. `{ type: 'cloud',
-test: true }` marks the status request as a test, but still makes that request.
+`WorkerExecutorConfiguration` and `ServerExecutorConfiguration` objects.
+`ExecutorConfiguration` is their union.
 
 ### Runtime cleanup
 
@@ -185,23 +181,6 @@ server jobs or pools in another worker context.
 Integer solver subpaths export `asNumber(value)`. It converts an exact integer
 to a JavaScript number only when safe, otherwise throwing `RangeError`.
 Use bigint-aware serialization when storing exact results as JSON.
-
-### Cloud notice
-
-After the first completed local solve, the library prints a cloud notice with
-`console.info`, once per JavaScript context (page, process, or independent worker),
-shared across solver imports. The notice makes no network request. To suppress
-it before solving:
-
-```ts
-import { setCloudNoticeEnabled } from 'or-tools-wasm';
-setCloudNoticeEnabled(false);
-```
-
-The setting is also exported by every solver subpath. Command-line applications
-can instead set `ORTOOLS_WASM_CLOUD_NOTICE=0`. An explicit function call takes
-precedence over the environment setting. Re-enabling the notice does not print
-it again if it has already appeared. Explicit cloud status messages are unaffected.
 
 ## Generated Protobuf Types
 

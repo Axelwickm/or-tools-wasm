@@ -1,4 +1,3 @@
-import { printCloudNotice } from './cloud_notice.js';
 import type {
   SolverExecutor,
   SolverExecutorEventHandler,
@@ -8,7 +7,6 @@ import type {
 } from './solver_executor.js';
 
 export type ExecuteSolverJobOptions<Response, Event> = {
-  showCloudNotice?: boolean;
   resources?: SolverResourceRequest;
   onDispatch?: (runtime: object) => void;
   onEvent?: SolverExecutorEventHandler<SolverJobEvent | Event>;
@@ -154,7 +152,6 @@ export async function executeSolverJob<Request, Response, Event>(
     if (nativeCallbackFailure) throw nativeCallbackFailure.error;
     if (callbackFailure) throw callbackFailure.error;
     if (abortFailure) throw abortFailure.error;
-    if (options.showCloudNotice) printCloudNotice(executor.solver);
     return response;
   } finally {
     stopObservers();

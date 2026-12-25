@@ -1,7 +1,6 @@
 import type { pdlp_PrimalDualHybridGradientParams, pdlp_SolveLog } from '../generated/pdlp_types.js';
 import { encodePdlpParameters, decodePdlpSolveLog, decodePdlpIterationStats, decodePdlpTerminationCriteria } from './proto.js';
 import { create, toBinary } from '@bufbuild/protobuf';
-import { CloudExecutor } from '../cloud_executor.js';
 import {
   resolveExecutorConfiguration,
   type ExecutorSelection,
@@ -145,8 +144,6 @@ function createResolvedPdlpExecutor(configuration: ResolvedExecutorConfiguration
       return workerPdlpExecutor;
     case 'server':
       return new SolverServerExecutor(pdlpProtocol, configuration);
-    case 'cloud':
-      return new CloudExecutor('pdlp', { test: configuration.test });
   }
 }
 
@@ -380,7 +377,6 @@ async function execute(
   const { executor: selection, onEvent, signal } = options;
   const executor = createPdlpExecutor(selection);
   return executeSolverJob(executor, request, {
-    showCloudNotice: !(executor instanceof SolverServerExecutor) && request.type === 'solve',
     onEvent: event => {
       if (!onEvent) return;
       if (event.type !== 'iteration') return onEvent(event);

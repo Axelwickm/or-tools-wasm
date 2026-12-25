@@ -31,7 +31,7 @@ console.log(asNumber(result.profit), selected, result.optimal);
 ```
 
 The runtime is loaded lazily. Select execution for each solve with
-`executor: 'auto' | 'direct' | 'worker'` or a server/cloud executor
+`executor: 'auto' | 'direct' | 'worker'` or a server executor
 configuration. `signal` requests cancellation; worker execution can terminate
 its worker, but running native Knapsack solves have no interruption hook,
 including on the server. Knapsack emits the shared solver

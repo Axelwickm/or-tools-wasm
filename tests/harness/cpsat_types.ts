@@ -98,7 +98,6 @@ export type CpSatExecutorSelection =
   | 'auto'
   | 'direct'
   | 'worker'
-  | 'cloud'
   | CpSatExecutorConfiguration;
 
 export type CpSatLike = {

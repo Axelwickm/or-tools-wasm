@@ -5,7 +5,6 @@ import {
   type ExecutorSelection, resolveExecutorConfiguration, type ResolvedExecutorConfiguration,
 } from '../executor_configuration.js';
 import { SolverServerExecutor } from '../solver_server_executor.js';
-import { CloudExecutor } from '../cloud_executor.js';
 import type {
   MathOptConversionOptions, MathOptSolveOptions, MathOptProtoSolveOptions,
   MathOptInfeasibleSubsystemOptions,
@@ -54,7 +53,6 @@ function createResolvedMathOptExecutor(
     case 'direct': return directMathOptExecutor;
     case 'worker': return workerMathOptExecutor;
     case 'server': return new SolverServerExecutor(mathOptProtocol, configuration);
-    case 'cloud': return new CloudExecutor('mathopt', { test: configuration.test });
   }
 }
 
@@ -113,8 +111,6 @@ export async function executeMathOptRequest(
       : 1,
   };
   const response = await executeSolverJob(executor, operation, {
-    showCloudNotice: !(executor instanceof SolverServerExecutor)
-      && (operation.type === 'solve' || operation.type === 'incrementalSolve' || operation.type === 'computeInfeasibleSubsystem'),
     resources,
     onDispatch,
     onEvent: options.onEvent,

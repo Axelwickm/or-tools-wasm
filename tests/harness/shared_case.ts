@@ -2,9 +2,6 @@
 const { crossOriginIsolated } = globalThis as typeof globalThis & { crossOriginIsolated?: boolean };
 export const headerFreeBrowser = crossOriginIsolated === false;
 
-export const executorTypes = ['direct', 'worker', 'server', 'cloud'] as const;
-export type ExecutorType = typeof executorTypes[number];
-
 export const solvingExecutorTypes = ['direct', 'worker', 'server'] as const;
 export type ExecutorFixtureMode = typeof solvingExecutorTypes[number];
 export type FixtureMode = Exclude<ExecutorFixtureMode, 'server'>;

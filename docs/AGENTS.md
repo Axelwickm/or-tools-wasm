@@ -16,7 +16,7 @@ Feature expansion prioritizes practical native MathOpt and Routing capabilities 
 When adding or changing solver functionality, check the public API entry points as well as implementation files. In particular:
 
 - Update high-level wrapper files such as `javascript/lib/cp_sat/high_level_api.ts` when adding Python-like behavior.
-- Update the solver subpath exports (for example, `javascript/lib/cp-sat.ts`) so new public classes, helpers, enums, and types are reachable. Keep the root `javascript/lib/index.ts` focused on package metadata/cloud exports according to its existing contract.
+- Update the solver subpath exports (for example, `javascript/lib/cp-sat.ts`) so new public classes, helpers, enums, and types are reachable. Keep the root `javascript/lib/index.ts` focused on package metadata and browser warning controls according to its existing contract.
 - Check generated API files and generator scripts when the missing surface belongs to generated protobuf or parameter types.
 - Keep names close to upstream Python concepts where that helps parity, but use idiomatic TypeScript casing for public methods unless an existing pattern says otherwise.
 

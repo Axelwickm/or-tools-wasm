@@ -19,7 +19,6 @@ import { runMpSolverProtoValidationCases } from '../../cases/or-tools-wasm/mp_so
 import {
   CpSat,
 } from 'or-tools-wasm/cp-sat';
-import { packageName, version } from 'or-tools-wasm';
 import * as CpSatApi from 'or-tools-wasm/cp-sat';
 import {
   MPSolver,
@@ -66,7 +65,6 @@ import { runCpSatSubsolverCases } from '../../cases/or-tools-wasm/cp_sat/subsolv
 import { runCpSatWorkerLifecycleCase } from '../../cases/or-tools-wasm/cp_sat/worker_lifecycle.ts';
 import { runCpSatConcurrencyCase } from '../../cases/or-tools-wasm/cp_sat/concurrency.ts';
 import { runCpSatThreadReuseCase } from '../../cases/or-tools-wasm/cp_sat/thread_reuse.ts';
-import { runCloudExecutorCase } from '../../cases/or-tools-wasm/cloud_executor.ts';
 import { runKnapsackCases } from '../../cases/python-parity/knapsack/index.ts';
 import { runKnapsackConcurrencyCase } from '../../cases/or-tools-wasm/knapsack/concurrency.ts';
 import { runKnapsackEventHandlerCase } from '../../cases/or-tools-wasm/knapsack/event_handler.ts';
@@ -175,10 +173,6 @@ Deno.test('enforces the Routing worker job lifecycle in Deno', async () => {
 
 Deno.test('enforces Routing local solve concurrency in Deno', async () => {
   await runRoutingConcurrencyCase({ RoutingIndexManager, RoutingModel } as never);
-});
-
-Deno.test('cloud executor checks service status without sending the model', async () => {
-  await runCloudExecutorCase(CpSatApi as never, { packageName, version });
 });
 
 Deno.test('runs the shared solver fixture cases in Deno', async (t) => {

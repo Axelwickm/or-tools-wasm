@@ -1,4 +1,3 @@
-import { runCloudExecutorCase } from '../../cases/or-tools-wasm/cloud_executor.ts';
 import { runSolverConcurrencyCase } from '../../cases/or-tools-wasm/solver_concurrency.ts';
 import { runCpSatSubsolverCases } from '../../cases/or-tools-wasm/cp_sat/subsolver.ts';
 import { runCpSatHighLevelContractCases } from '../../cases/or-tools-wasm/cp_sat/high_level_contract.ts';
@@ -129,7 +128,6 @@ export async function runHeaderFreeFixture(apis: BrowserFixtureApis) {
         'cp-sat': [
           { name: 'runCpSatHighLevelContractCases', run: () => runCpSatHighLevelContractCases(apis.CpSatApi as never, { nativeInterruption: false }) },
           { name: 'runCpSatSubsolverCases', run: () => runCpSatSubsolverCases(apis.CpSatApi.CpSat as never, { cases: ['no_lp'] }) },
-          { name: 'runCloudExecutorCase', run: () => runCloudExecutorCase(apis.CpSatApi as never, { packageName: apis.PackageApi.packageName, version: apis.PackageApi.version }) },
           { name: 'runCpSatConcurrencyCase', run: () => runCpSatConcurrencyCase(apis.CpSatApi as never) },
           { name: 'runCpSatStatisticsCases', run: () => runCpSatStatisticsCases(apis.CpSatApi as never) },
           { name: 'runCpSatModelExportCases', run: () => runCpSatModelExportCases(apis.CpSatApi as never) },

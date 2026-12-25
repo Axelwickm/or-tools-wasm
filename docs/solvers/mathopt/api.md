@@ -35,8 +35,8 @@ const result = await MathOpt.solve(model, {
 if (result.hasSolution) console.log(result.value(x), result.objectiveValue);
 ```
 
-The runtime is loaded lazily. Select `auto`, `direct`, `worker`, `server`, or
-`cloud` per solve with the `executor` option.
+The runtime is loaded lazily. Select `auto`, `direct`, `worker`, or `server`
+per solve with the `executor` option.
 
 `MathOpt.solveProto(modelProtoOrBytes, options?)` solves a typed `MathOptModelProto`
 object or binary `ModelProto` directly through the same native solver. It follows

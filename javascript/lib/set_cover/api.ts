@@ -1,5 +1,4 @@
 import { ObserverScope } from '../solver_job.js';
-import { CloudExecutor } from '../cloud_executor.js';
 import {
   resolveExecutorConfiguration,
   type ExecutorSelection,
@@ -201,7 +200,6 @@ function createResolvedExecutor(configuration: ResolvedExecutorConfiguration): S
     case 'direct': return directExecutor;
     case 'worker': return workerExecutor;
     case 'server': return new SolverServerExecutor(setCoverProtocol, configuration);
-    case 'cloud': return new CloudExecutor('set-cover', { test: configuration.test });
   }
 }
 
@@ -233,7 +231,6 @@ function createSolutionResponse(subsets: number[], cost: number, numSubsets: num
 async function runNativeSetCover(operation: SetCoverOperation, options: SetCoverSolveOptions = {}, onSuccess?: (result: SetCoverBridgeResult) => void) {
   const executor = createSetCoverExecutor(options.executor);
   return executeSolverJob(executor, operation, {
-    showCloudNotice: !(executor instanceof SolverServerExecutor),
     signal: options.signal,
     onEvent: options.onEvent,
     onSuccess,
@@ -966,7 +963,6 @@ abstract class SetCoverGuidedSearch extends SetCoverSolutionGenerator {
     try {
       const executor = this.bind(options);
       return await executeSolverJob(executor, operation, {
-        showCloudNotice: !(executor instanceof SolverServerExecutor),
         signal: options.signal,
         onDispatch: runtime => { if (create) this.runtime = runtime; else this.assertRuntime(runtime); },
         onEvent: this.lifecycleOptions(options).onEvent,
@@ -974,7 +970,7 @@ abstract class SetCoverGuidedSearch extends SetCoverSolutionGenerator {
         onAbandonedResult: create ? async payload => {
           const result = setCoverProtocol.decodeResult(payload);
           if (!result.sessionHandle) throw new Error('Set Cover guided search creation returned no handle.');
-          await executeSolverJob(executor, { type: 'sessionDelete', handle: result.sessionHandle }, { showCloudNotice: false });
+          await executeSolverJob(executor, { type: 'sessionDelete', handle: result.sessionHandle }, {});
         } : undefined,
       });
     } catch (error) {
@@ -1066,7 +1062,7 @@ abstract class SetCoverGuidedSearch extends SetCoverSolutionGenerator {
       await this.active?.catch(() => undefined);
       if (this.handle !== undefined) {
         try {
-          await executeSolverJob(this.executor!, { type: 'sessionDelete', handle: this.handle }, { showCloudNotice: false, onDispatch: runtime => this.assertRuntime(runtime) });
+          await executeSolverJob(this.executor!, { type: 'sessionDelete', handle: this.handle }, { onDispatch: runtime => this.assertRuntime(runtime) });
         } catch (error) { if (!(error instanceof SetCoverRuntimeLostError)) throw error; }
       }
       this.handle = undefined; this.runtime = undefined; this.model = undefined;

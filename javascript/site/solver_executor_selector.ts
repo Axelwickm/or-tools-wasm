@@ -1,10 +1,9 @@
 import { serverRequest } from './server_request.js';
 
-type ExecutorMode = 'direct' | 'worker' | 'cloud' | 'server';
+type ExecutorMode = 'direct' | 'worker' | 'server';
 export type ExecutorConfiguration =
   | { type: 'direct' }
   | { type: 'worker' }
-  | { type: 'cloud' }
   | { type: 'server'; url: string; authToken?: string; fetch: typeof fetch };
 
 const SERVER_ENDPOINT_STORAGE_KEY = 'ortools-wasm.server-endpoint';

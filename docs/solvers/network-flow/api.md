@@ -36,7 +36,7 @@ remain readable after later solves. Vector accessors take arc IDs from that
 snapshot and reject out-of-range IDs.
 
 Every solve accepts `executor`, `signal`, and `onEvent`. `executor` supports
-the shared `direct`, `worker`, `server`, `cloud`, and `auto` selections. The
+the shared `direct`, `worker`, `server`, and `auto` selections. The
 default is `auto`; browser main-thread calls select a worker while environments
 without browser workers select direct execution. There is no global initializer
 or executor setting.

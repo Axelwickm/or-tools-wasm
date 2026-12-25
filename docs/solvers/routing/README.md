@@ -3,24 +3,64 @@
 A small standalone package for route optimization, with a simple
 JavaScript and TypeScript API.
 
+Works in the browser without special headers; enable
+[COOP/COEP headers](https://github.com/Axelwickm/or-tools-wasm/blob/stable/docs/setup.md#browser-requirements) for multithreaded solving.
+
+- **Broad compatibility:** Tested and maintained across browsers, Node.js, Deno,
+  and Bun, with automatic fallback to Asyncify in browsers without JSPI support.
+
 [![npm: routing-wasm](https://img.shields.io/npm/v/routing-wasm?logo=npm&label=routing-wasm)](https://www.npmjs.com/package/routing-wasm)
+[![npm: cp-sat-wasm](https://img.shields.io/npm/v/cp-sat-wasm?logo=npm&label=cp-sat-wasm)](https://www.npmjs.com/package/cp-sat-wasm)
 [![npm: or-tools-wasm](https://img.shields.io/npm/v/or-tools-wasm?logo=npm&label=or-tools-wasm)](https://www.npmjs.com/package/or-tools-wasm)
 [![GitHub](https://img.shields.io/badge/GitHub-or--tools--wasm-181717?logo=github)](https://github.com/Axelwickm/or-tools-wasm)
 
-**Install:**
+[![Package](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml/badge.svg)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Native Server](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/server.yml/badge.svg)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/server.yml)
+[![Vite 8 dev Chromium](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Vite%208%20dev%20Chromium&nameFilter=Vite%208%20%2F%20dev%20%2F%20chromium)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Vite 8 dev Firefox](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Vite%208%20dev%20Firefox&nameFilter=Vite%208%20%2F%20dev%20%2F%20firefox)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Vite 8 dev WebKit](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Vite%208%20dev%20WebKit&nameFilter=Vite%208%20%2F%20dev%20%2F%20webkit)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Vite 8 static Chromium](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Vite%208%20static%20Chromium&nameFilter=Vite%208%20%2F%20static%20%2F%20chromium)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Vite 8 static Firefox](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Vite%208%20static%20Firefox&nameFilter=Vite%208%20%2F%20static%20%2F%20firefox)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Vite 8 static WebKit](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Vite%208%20static%20WebKit&nameFilter=Vite%208%20%2F%20static%20%2F%20webkit)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Webpack 5 dev Chromium](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Webpack%205%20dev%20Chromium&nameFilter=Webpack%205%20%2F%20dev%20%2F%20chromium)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Webpack 5 dev Firefox](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Webpack%205%20dev%20Firefox&nameFilter=Webpack%205%20%2F%20dev%20%2F%20firefox)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Webpack 5 dev WebKit](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Webpack%205%20dev%20WebKit&nameFilter=Webpack%205%20%2F%20dev%20%2F%20webkit)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Webpack 5 static Chromium](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Webpack%205%20static%20Chromium&nameFilter=Webpack%205%20%2F%20static%20%2F%20chromium)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Webpack 5 static Firefox](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Webpack%205%20static%20Firefox&nameFilter=Webpack%205%20%2F%20static%20%2F%20firefox)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Webpack 5 static WebKit](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Webpack%205%20static%20WebKit&nameFilter=Webpack%205%20%2F%20static%20%2F%20webkit)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Rollup 4 static Chromium](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Rollup%204%20static%20Chromium&nameFilter=Rollup%204%20%2F%20static%20%2F%20chromium)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Rollup 4 static Firefox](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Rollup%204%20static%20Firefox&nameFilter=Rollup%204%20%2F%20static%20%2F%20firefox)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Rollup 4 static WebKit](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Rollup%204%20static%20WebKit&nameFilter=Rollup%204%20%2F%20static%20%2F%20webkit)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Node 24](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Node%2024&nameFilter=Node%2024%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Node 26.13.1](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Node%2026.13.1&nameFilter=Node%2026.13.1%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Deno 2.9.7](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Deno%202.9.7&nameFilter=Deno%202.9.7%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Bun 1.4.4](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Bun%201.4.4&nameFilter=Bun%201.4.4%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+
+[**Main repository**](https://github.com/Axelwickm/or-tools-wasm) · [Documentation](https://github.com/Axelwickm/or-tools-wasm/blob/main/docs/README.md) · [Full library on npm](https://www.npmjs.com/package/or-tools-wasm) · [Google OR-Tools](https://github.com/google/or-tools)
+
+## Quick start
 
 ```sh
 npm install routing-wasm
 ```
 
-Works in the browser without special headers; enable
-[COOP/COEP headers](https://github.com/Axelwickm/or-tools-wasm/blob/stable/docs/setup.md#browser-requirements) for multithreaded solving.
+```ts
+import { RoutingIndexManager, RoutingModel } from 'routing-wasm';
 
-[**Main repository**](https://github.com/Axelwickm/or-tools-wasm) · [Documentation](https://github.com/Axelwickm/or-tools-wasm/blob/main/docs/README.md) · [Full library on npm](https://www.npmjs.com/package/or-tools-wasm) · [Google OR-Tools](https://github.com/google/or-tools)
+const distances = [[0, 2, 3], [2, 0, 1], [3, 1, 0]];
+const manager = new RoutingIndexManager(3, 1, 0);
+const routing = new RoutingModel(manager);
+const transit = routing.registerTransitCallback((from, to) =>
+  distances[manager.indexToNode(from)][manager.indexToNode(to)]);
+routing.setArcCostEvaluatorOfAllVehicles(transit);
+const result = await routing.solve({ executor: 'worker' });
+console.log(result);
+```
 
-> **Same API. Fast solves on any device.**
->
-> [Sign up for the hosted cloud version](https://or-tools-wasm-api.axelwickman.com/info).
+The package includes TypeScript declarations and Routing's native solver
+dependencies. No separate CP-SAT package is required.
+
+## Features
 
 - **Route optimization and fleet planning:** build last-mile delivery planners,
   courier dispatch tools, and field-service schedules. Solve traveling salesman
@@ -37,37 +77,13 @@ Works in the browser without special headers; enable
 Native Google OR-Tools Routing, directly in JavaScript. No Python service required.
 The same API as `or-tools-wasm/routing`, in a smaller standalone package.
 
-### Examples
+## Examples
 
 **Click the image to try delivery routing.**
 
 <p>
   <a href="https://axelwickman.com/or-tools-wasm/routing_dispatch.html"><img src="../../media/vrp.gif" alt="OR-Tools vehicle routing and delivery dispatch on a map" width="100%"></a>
 </p>
-
-## Installation
-
-```sh
-npm install routing-wasm
-```
-
-The package includes TypeScript declarations and Routing's native solver
-dependencies. No separate CP-SAT package is required.
-
-## Quick start
-
-```ts
-import { RoutingIndexManager, RoutingModel } from 'routing-wasm';
-
-const distances = [[0, 2, 3], [2, 0, 1], [3, 1, 0]];
-const manager = new RoutingIndexManager(3, 1, 0);
-const routing = new RoutingModel(manager);
-const transit = routing.registerTransitCallback((from, to) =>
-  distances[manager.indexToNode(from)][manager.indexToNode(to)]);
-routing.setArcCostEvaluatorOfAllVehicles(transit);
-const result = await routing.solve({ executor: 'worker' });
-console.log(result);
-```
 
 ## Execution
 

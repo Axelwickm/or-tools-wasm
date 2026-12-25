@@ -13,9 +13,6 @@ export {
   SatParameters_FPRoundingMethod,
 } from './cp_sat/api.js';
 export { default } from './cp_sat/api.js';
-export {
-  CloudExecutorUnavailableError,
-} from './cloud_executor.js';
 export type {
   CpSatApi,
   CpSatEvent,
@@ -32,7 +29,6 @@ export type { SolverJobEvent } from './solver_executor.js';
 export { terminateLoadedRuntimeThreads } from './runtime_loader.js';
 export type {
   AutoExecutorConfiguration,
-  CloudExecutorConfiguration,
   DirectExecutorConfiguration,
   ExecutorConfiguration,
   ExecutorSelection,
@@ -67,6 +63,5 @@ export {
 } from './generated/cp_model.js';
 export * from './generated/cp_model.js';
 export type { SatParameters } from './generated/sat_parameters.js';
-export { setCloudNoticeEnabled } from './cloud_notice.js';
 
 export { setSingleThreadWarningEnabled } from './browser_threading.js';

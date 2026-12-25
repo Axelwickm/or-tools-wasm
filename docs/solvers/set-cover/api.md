@@ -41,7 +41,7 @@ on the native algorithm as described below. `SetCoverResult` contains `cost`,
 covered, not that the heuristic proved optimality.
 
 `nextSolution(focus?, options?)` accepts `executor`, `signal`, and `onEvent`.
-`executor` supports `direct`, `worker`, `server`, `cloud`, and `auto`; the
+`executor` supports `direct`, `worker`, `server`, and `auto`; the
 default is `auto`. There is no global initializer or executor setting.
 
 ## Models and formats

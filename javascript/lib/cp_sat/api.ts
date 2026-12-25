@@ -4,7 +4,6 @@ import {
   type CpSatSolverEvent,
 } from './protocol.js';
 import { DirectCpSatExecutor } from './direct_executor.js';
-import { CloudExecutor } from '../cloud_executor.js';
 import { SolverServerExecutor } from '../solver_server_executor.js';
 import {
   SolverWorkerExecutor,
@@ -143,8 +142,6 @@ function createResolvedCpSatExecutor(executor: ResolvedExecutorConfiguration): C
       return workerCpSatExecutor;
     case 'server':
       return new SolverServerExecutor(cpSatProtocol, executor);
-    case 'cloud':
-      return new CloudExecutor('cp-sat', { test: executor.test });
   }
 }
 
@@ -358,7 +355,6 @@ async function executeSolve(
       log: Boolean(eventMask.log),
     },
   }, {
-    showCloudNotice: !(executor instanceof SolverServerExecutor),
     resources: options.resources,
     onEvent,
     signal: options.signal,

@@ -26,8 +26,8 @@ const result = await Pdlp.solve(qp, {
 });
 ```
 
-The runtime is loaded lazily. Select `auto`, `direct`, `worker`, `server`, or
-`cloud` per operation with the `executor` option. `auto` selects the default for
+The runtime is loaded lazily. Select `auto`, `direct`, `worker`, or `server`
+per operation with the `executor` option. `auto` selects the default for
 the current environment.
 
 ## `QuadraticProgram`

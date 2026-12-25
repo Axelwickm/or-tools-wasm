@@ -3,8 +3,6 @@ import {
   terminateLoadedRuntimeThreads,
 } from 'or-tools-wasm/cp-sat';
 import * as CpSatApi from 'or-tools-wasm/cp-sat';
-import { packageName, version } from 'or-tools-wasm';
-import { runCloudExecutorCase } from '../../cases/or-tools-wasm/cloud_executor.ts';
 import { runCpSatHighLevelParityCasesForPackage } from '../../cases/python-parity/cp_sat/high_level_runner.ts';
 import { cpSatCases, runCpSatCases } from '../../cases/python-parity/cp_sat/runner.ts';
 import { runCpSatSolverStructureCases } from '../../cases/or-tools-wasm/cp_sat/solver_structure.ts';
@@ -20,10 +18,6 @@ import { runCpSatExpressionHelperCases } from '../../cases/or-tools-wasm/cp_sat/
 import { assertAllCases, runBunFixture } from './shared.ts';
 
 await runBunFixture(async () => {
-  assertAllCases('bun cloud executor', [
-    await runCloudExecutorCase(CpSatApi as never, { packageName, version }),
-  ]);
-
   const subsolverResults = await runCpSatSubsolverCases(CpSat as never);
   assertAllCases('bun CP-SAT execution semantics', subsolverResults);
   assertAllCases('bun CP-SAT worker lifecycle', [

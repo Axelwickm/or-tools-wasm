@@ -30,7 +30,6 @@ import { runMpSolverConcurrencyCase } from '../../cases/or-tools-wasm/mp_solver/
 import { runMpSolverWorkerLifecycleCase } from '../../cases/or-tools-wasm/mp_solver/worker_lifecycle.ts';
 import { runRoutingConcurrencyCase } from '../../cases/or-tools-wasm/routing/concurrency.ts';
 import { runRoutingWorkerLifecycleCase } from '../../cases/or-tools-wasm/routing/worker_lifecycle.ts';
-import { runCloudExecutorCase } from '../../cases/or-tools-wasm/cloud_executor.ts';
 import { withCpSatExecutor } from '../../harness/cpsat_types.ts';
 import { runKnapsackCases } from '../../cases/python-parity/knapsack/index.ts';
 import { runKnapsackConcurrencyCase } from '../../cases/or-tools-wasm/knapsack/concurrency.ts';
@@ -60,7 +59,6 @@ import { runSolveResultCases, type SolveResultApis } from '../../cases/or-tools-
 type PackageModule = Record<string, any>;
 
 export type BrowserFixtureApis = {
-  PackageApi: PackageModule;
   CpSatApi: PackageModule;
   RoutingApiModule: PackageModule;
   MPSolverApi: PackageModule;
@@ -325,7 +323,6 @@ export async function runBrowserFixture(apis: BrowserFixtureApis) {
     return runHeaderFreeFixture(apis);
   }
   const {
-    PackageApi,
     CpSatApi,
     RoutingApiModule,
     MPSolverApi,
@@ -644,12 +641,6 @@ export async function runBrowserFixture(apis: BrowserFixtureApis) {
     'rcpsp-event-handler',
     () => runWithWorkerStats(workerSpy, () => runRcpspEventHandlerCase(RcpspApi as never)),
   );
-  const cloudExecutorResult = await runSelectedGroup(selectedGroup, 'cp-sat', 'cloud', () =>
-    runCloudExecutorCase(CpSatApi as never, {
-      packageName: PackageApi.packageName,
-      version: PackageApi.version,
-    })
-  );
   const solveResultContracts = await runSolveResultCases({
     cpSat: CpSatApi, mp: MPSolverApi, routing: RoutingApiModule,
     knapsack: KnapsackApi, flow: NetworkFlowApi, cover: SetCoverApi, mathopt: MathOptApi,
@@ -657,7 +648,6 @@ export async function runBrowserFixture(apis: BrowserFixtureApis) {
   setStatus({
     ok: true,
     solveResultContracts,
-    cloudExecutorResult,
     cpSatConcurrencyResult,
     cpSatThreadReuseResult: cpSatThreadReuseResult?.result,
     cpSatThreadReuseStatsBefore: cpSatThreadReuseResult?.before,

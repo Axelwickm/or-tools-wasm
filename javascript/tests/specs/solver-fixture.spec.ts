@@ -88,10 +88,6 @@ test('runs the shared solver fixture cases across executor modes', async ({ page
   }
 
   const parsedStatus = Object.assign({}, ...groupStatuses) as {
-    cloudExecutorResult?: {
-      id?: string;
-      ok?: boolean;
-    };
     cpSatConcurrencyResult?: {
       id?: string;
       ok?: boolean;
@@ -285,10 +281,6 @@ test('runs the shared solver fixture cases across executor modes', async ({ page
     }
     return;
   }
-  expect(parsedStatus.cloudExecutorResult).toEqual(expect.objectContaining({
-    id: 'cloud/status',
-    ok: true,
-  }));
   expect(parsedStatus.cpSatConcurrencyResult).toEqual(expect.objectContaining({
     id: 'cp_sat.executor.concurrency',
     ok: true,

@@ -1,4 +1,3 @@
-import { CloudExecutor } from '../cloud_executor.js';
 import {
   resolveExecutorConfiguration,
   type ExecutorSelection,
@@ -121,7 +120,6 @@ function createResolvedExecutor(configuration: ResolvedExecutorConfiguration): N
     case 'direct': return directExecutor;
     case 'worker': return workerExecutor;
     case 'server': return new SolverServerExecutor(networkFlowProtocol, configuration);
-    case 'cloud': return new CloudExecutor('network-flow', { test: configuration.test });
   }
 }
 
@@ -155,7 +153,6 @@ async function solveNetworkFlow(
 ): Promise<NetworkFlowResult> {
   const executor = createNetworkFlowExecutor(options.executor);
   return executeSolverJob(executor, operation, {
-    showCloudNotice: !(executor instanceof SolverServerExecutor),
     signal: options.signal,
     onEvent: options.onEvent,
   });

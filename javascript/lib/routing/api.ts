@@ -1,6 +1,5 @@
 import { encodeRoutingSearchParametersForValidation } from './search_parameters.js';
 import { synchronousCallbackResult } from '../callback_validation.js';
-import { CloudExecutor } from '../cloud_executor.js';
 import type { ExecutorSelection, ResolvedExecutorConfiguration } from '../executor_configuration.js';
 import { resolveExecutorConfiguration } from '../executor_configuration.js';
 import type { SolverJobEvent, SolverResourceRequest } from '../solver_executor.js';
@@ -162,7 +161,6 @@ function createResolvedExecutor(configuration: ResolvedExecutorConfiguration): R
     case 'direct': return directExecutor;
     case 'worker': return workerExecutor;
     case 'server': return new SolverServerExecutor(routingProtocol, configuration);
-    case 'cloud': return new CloudExecutor('routing', { test: configuration.test });
   }
 }
 
@@ -176,8 +174,7 @@ export async function findErrorInRoutingSearchParameters(
     validateSearchParameters: true, searchParametersProto: encoded.proto, searchParameterFields: encoded.fields,
     numLocations: 0, numVehicles: 0, starts: [], ends: [], transitMatrix: new BigInt64Array(),
     transitMatrixDimension: 0, operations: [], dimensionNames: [],
-  } }, { signal: options.signal, onEvent: () => {}, resources: { threads: 1 },
-    showCloudNotice: !(executor instanceof SolverServerExecutor) });
+  } }, { signal: options.signal, onEvent: () => {}, resources: { threads: 1 } });
   if (result.searchParameterError === undefined) throw new Error('Routing executor did not return parameter validation.');
   return result.searchParameterError;
 }
@@ -1369,7 +1366,6 @@ export class RoutingModel {
       executor,
       { type: 'solve', request, interruptible: Boolean(options.signal) },
       {
-        showCloudNotice: !(executor instanceof SolverServerExecutor),
         onCallback: callbacks.length ? routingRouteCallback(callbacks) : undefined,
         onEvent: async event => {
           if (event.type === 'searchEntered') {
@@ -2724,7 +2720,7 @@ export class RoutingModel {
     const executor = createRoutingExecutor(options.executor);
     return executeSolverJob(executor, { type: 'solve', request, interruptible: false }, {
       onCallback: callbacks.length ? routingRouteCallback(callbacks) : undefined,
-      signal: options.signal, onEvent: () => {}, resources, showCloudNotice: !(executor instanceof SolverServerExecutor),
+      signal: options.signal, onEvent: () => {}, resources,
     });
   }
 

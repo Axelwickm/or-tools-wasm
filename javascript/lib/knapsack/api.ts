@@ -1,4 +1,3 @@
-import { CloudExecutor } from '../cloud_executor.js';
 import type { ExecutorSelection, ResolvedExecutorConfiguration } from '../executor_configuration.js';
 import { resolveExecutorConfiguration } from '../executor_configuration.js';
 import type { SolverJobEvent } from '../solver_executor.js';
@@ -75,7 +74,6 @@ function createResolvedExecutor(configuration: ResolvedExecutorConfiguration): K
     case 'direct': return directExecutor;
     case 'worker': return workerExecutor;
     case 'server': return new SolverServerExecutor(knapsackProtocol, configuration);
-    case 'cloud': return new CloudExecutor('knapsack', { test: configuration.test });
   }
 }
 
@@ -188,7 +186,6 @@ export class KnapsackSolver {
       capacities: [...this.capacities],
     };
     return createKnapsackResult(await executeSolverJob(executor, operation, {
-      showCloudNotice: !(executor instanceof SolverServerExecutor),
       signal: options.signal,
       onEvent: options.onEvent,
       resources: { threads: numWorkers },
