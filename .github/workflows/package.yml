@@ -19,6 +19,21 @@ env:
   ORTOOLS_WASM_SKIP_PACKAGE_BUILD: '1'
 
 jobs:
+  protobuf:
+    name: Native OR-Tools protobuf compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: javascript/package-lock.json
+      - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler libprotobuf-dev
+      - run: npm ci --prefix javascript
+      - run: npm --prefix javascript run test:protobuf
+
   package:
     name: Build npm package
     runs-on: ubuntu-24.04
@@ -645,6 +660,7 @@ jobs:
     name: Publish ${{ matrix.package }}
     needs:
       - package
+      - protobuf
       - solver-packages-fixture
       - vite-fixture
       - webpack-fixture

@@ -3,6 +3,21 @@
 Run commands below from the repository root. The fixture suites test the packed
 public package; site tests check the examples users interact with.
 
+## Native protobuf compatibility
+
+Run `npm --prefix javascript run test:protobuf` after installing the JavaScript
+development dependencies. On Ubuntu, install `g++`, `protobuf-compiler` and
+`libprotobuf-dev`. The test compiles C++ message classes from the checked-out
+OR-Tools schemas in a temporary directory. It does not require a WASM build.
+
+Each case pairs a native text-format fixture with JavaScript input. The C++
+reader normalizes both wire encodings before comparison so map ordering and
+packed versus unpacked fields do not cause false failures. The tests also
+decode native bytes in JavaScript and round-trip them through C++. Some cases
+intentionally use values outside valid solver domains to exercise the wire
+format. The Node package fixture checks public byte types and optional values
+against the behavior of version 2.2.1.
+
 ## Fixture matrix
 
 Run the full fixture matrix:

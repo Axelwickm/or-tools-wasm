@@ -1,5 +1,5 @@
 import { fromBinary, toBinary } from '@bufbuild/protobuf';
-import { decodeNative, encodeNative, nativeObject, nativeSchema } from '../native_proto.js';
+import { asNodeBuffer, decodeNative, encodeNative, nativeObject, nativeSchema } from '../native_proto.js';
 import { descriptorSet, linear_solver, optional_boolean } from '../generated/mp_solver_descriptors.js';
 import { ObserverScope } from '../solver_job.js';
 import { synchronousCallbackResult } from '../callback_validation.js';
@@ -177,7 +177,7 @@ async function encodeMPModelRequest(
 ): Promise<Uint8Array> {
   const source = structuredClone(request);
   const type = (await resolveLinearSolverRoot(options))('operations_research.MPModelRequest');
-  return encodeNative(type, source);
+  return asNodeBuffer(encodeNative(type, source));
 }
 
 async function decodeMPModelRequest(
@@ -195,7 +195,7 @@ async function encodeMPModel(
 ): Promise<Uint8Array> {
   const source = structuredClone(model);
   const type = (await resolveLinearSolverRoot(options))('operations_research.MPModelProto');
-  return encodeNative(type, source);
+  return asNodeBuffer(encodeNative(type, source));
 }
 
 
@@ -219,6 +219,9 @@ async function decodeMPSolutionResponse(
   const type = (await resolveLinearSolverRoot(options))('operations_research.MPSolutionResponse');
   const message = fromBinary(type, source);
   const response = nativeObject<MPSolverSolutionResponse>(type, message);
+  if (!Object.prototype.hasOwnProperty.call(message, 'solverSpecificInfo')) {
+    response.solverSpecificInfo = asNodeBuffer(new Uint8Array());
+  }
   // Proto defaults must not fabricate optimization values absent on the wire.
   for (const field of ['objectiveValue', 'bestObjectiveBound'] as const) {
     if (!Object.prototype.hasOwnProperty.call(message, field)) delete response[field];
@@ -232,7 +235,7 @@ async function encodeMPSolutionResponse(
 ): Promise<Uint8Array> {
   const source = structuredClone(response);
   const type = (await resolveLinearSolverRoot(options))('operations_research.MPSolutionResponse');
-  return encodeNative(type, source);
+  return asNodeBuffer(encodeNative(type, source));
 }
 
 function normalizedNumThreads(options: Pick<MPSolverProtoSolveOptions, 'numThreads'> = {}): number | undefined {

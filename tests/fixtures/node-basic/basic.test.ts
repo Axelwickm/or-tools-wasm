@@ -122,6 +122,24 @@ async function assertCaseResults(t: TestContext, runtime: string, results: Named
   }
 }
 
+test('preserves Node byte types and optional response values from 2.2.1', async () => {
+  const model = await CpSat.createModel({ variables: [{ domain: [0, 9007199254740993n] }] });
+  assert.ok(Buffer.isBuffer(model));
+  assert.deepEqual(Buffer.from(model.toString('base64'), 'base64'), model);
+  assert.ok(Buffer.isBuffer(await MPSolver.createModelRequest({ model: {} })));
+  const empty = await MPSolver.decodeSolutionResponse(new Uint8Array());
+  assert.ok(Buffer.isBuffer(empty.solverSpecificInfo));
+  assert.equal(empty.objectiveValue, undefined);
+  const bytes = await MPSolver.createSolutionResponse({ objectiveValue: 0, solverSpecificInfo: Uint8Array.of(0, 255) });
+  assert.ok(Buffer.isBuffer(bytes));
+  const decoded = await MPSolver.decodeSolutionResponse(bytes);
+  assert.equal(decoded.objectiveValue, 0);
+  assert.deepEqual(decoded.solverSpecificInfo, Uint8Array.of(0, 255));
+  assert.ok(Buffer.isBuffer(new MathOptControlApi.GScipParameters().toProtoBytes()));
+  assert.equal(new MathOptControlApi.GlopParameters().toProtoBytes().constructor, Uint8Array);
+  assert.equal(MathOptControlApi.MathOpt.Model().encodeModelProto().constructor, Uint8Array);
+});
+
 test('runs the shared high-level CP-SAT Python parity cases in Node', async (t) => {
   const structureResults = await runCpSatSolverStructureCases(CpSatApi as never);
   await assertCaseResults(t, 'node CP-SAT solver structure', structureResults);

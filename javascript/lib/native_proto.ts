@@ -158,6 +158,12 @@ export function encodeNative(type: DescMessage, input: unknown) {
   return encodeNormalized(type, normalizeProtobufInput(input, type));
 }
 
+// These public encoders returned Buffer in Node before the codec migration.
+// Keep their byte views compatible without copying the underlying allocation.
+export function asNodeBuffer(bytes: Uint8Array): Uint8Array {
+  return typeof Buffer === 'undefined' ? bytes : Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+}
+
 export function decodeNative<T>(type: DescMessage, bytes: Uint8Array, enums: StringConstructor | NumberConstructor = String, defaults = true): T {
   return nativeObject(type, fromBinary(type, bytes), enums, defaults);
 }

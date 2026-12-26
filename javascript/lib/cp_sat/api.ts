@@ -1,5 +1,5 @@
 import { type DescMessage } from '@bufbuild/protobuf';
-import { decodeNative, encodeNative, nativeSchema } from '../native_proto.js';
+import { asNodeBuffer, decodeNative, encodeNative, nativeSchema } from '../native_proto.js';
 import { descriptorSet } from '../generated/cp_sat_descriptors.js';
 import {
   cpSatProtocol,
@@ -226,7 +226,7 @@ function decodeCpSatEvent(
 
 async function createModel(model: CpModelProto): Promise<Uint8Array> {
   const { modelType: type } = getProtobufContext();
-  return encodeNative(type, model);
+  return asNodeBuffer(encodeNative(type, model));
 }
 
 async function solutionIsFeasible(model: import('./high_level_api.js').CpModel,

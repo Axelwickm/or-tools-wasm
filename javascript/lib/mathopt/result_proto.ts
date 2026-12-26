@@ -1,5 +1,5 @@
 import { fromBinary, type DescMessage, type Message } from '@bufbuild/protobuf';
-import { decodeNative, encodeNative, fieldValue, nativeObject, nativeSchema, omitAbsentProtobufMessages } from '../native_proto.js';
+import { asNodeBuffer, decodeNative, encodeNative, fieldValue, nativeObject, nativeSchema, omitAbsentProtobufMessages } from '../native_proto.js';
 import { descriptorSet } from '../generated/mathopt_descriptors.js';
 import type { math_opt_SolveResultProto } from '../generated/mathopt_result_types.js';
 import type { math_opt_PrimalSolutionProto, math_opt_DualSolutionProto, math_opt_BasisProto,
@@ -77,5 +77,5 @@ export function decodeMathOptSolveResult(bytes: Uint8Array, defaults = true): ma
 
 export function encodeGScipParameters(input: object): Uint8Array {
   const type = lookup('operations_research.GScipParameters');
-  return encodeNative(type, input);
+  return asNodeBuffer(encodeNative(type, input));
 }
