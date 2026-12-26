@@ -35,7 +35,7 @@ export default {
       constraintMatrix: { numRows: 1, numColumns: 1, entries: [{ row: 0, column: 0, value: 1 }] },
     }, { numThreads: 1 });
     if (!(Math.abs(lp.primalSolution[0] - 2) < 1e-5)) throw new Error('Unexpected PDLP optimum');
-    await cpSat.terminateLoadedRuntimeThreads();
+    // Reuse cached WASM instances across requests in the same Worker isolate.
     return new Response('OK');
   },
 };

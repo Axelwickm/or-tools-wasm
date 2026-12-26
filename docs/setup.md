@@ -179,9 +179,14 @@ The same example works with `or-tools-wasm/cp-sat`. Import just the solver you
 need. Keep thread counts at one and omit `executor: 'worker'` because
 [Workers do not provide Web Workers](https://developers.cloudflare.com/workers/runtime-apis/webassembly/#threading).
 
-The [local fixture](development/testing.md#cloudflare-workers) tests all nine
-solver entry points. Before deploying, check the compressed bundle, memory,
-and CPU usage against [Workers limits](https://developers.cloudflare.com/workers/platform/limits/).
+We verified all nine solver entry points and both standalone packages on a
+deployed Cloudflare Worker. [CI runs the same solver checks](development/testing.md#cloudflare-workers)
+in local `workerd`.
+
+Let the Worker reuse cached WASM instances between requests. Calling
+`terminateLoadedRuntimeThreads()` after each request clears the cache and can
+trigger resource limit errors when the next request reloads multiple solvers.
+Check bundle size, memory, and CPU usage against [Workers limits](https://developers.cloudflare.com/workers/platform/limits/).
 [Clocks on deployed Workers](https://developers.cloudflare.com/workers/runtime-apis/performance/)
 can stay frozen during computation. Prefer solver-specific work limits such as
 CP-SAT's `maxDeterministicTime` over wall-clock limits or timer cancellation.

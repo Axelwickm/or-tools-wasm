@@ -12,8 +12,8 @@ with this standalone package’s simple, comprehensive JavaScript and TypeScript
   [employee-scheduling benchmark](#performance) **49.5× faster** with 8 workers versus 1.
 - **Small download:** The CP-SAT JSPI WASM binary is **1.85 MB** with Brotli compression.
 - **Broad compatibility:** Run in Chromium-based browsers, Firefox, Node.js,
-  Deno, and Bun. We also test WebKit through Playwright and Cloudflare Workers
-  locally with `workerd`. Browsers without JSPI support fall back to Asyncify.
+  Deno, Bun, and Cloudflare Workers. We also test WebKit through Playwright.
+  Browsers without JSPI support fall back to Asyncify.
 
 [![npm: cp-sat-wasm](https://img.shields.io/npm/v/cp-sat-wasm?logo=npm&label=cp-sat-wasm)](https://www.npmjs.com/package/cp-sat-wasm)
 [![npm: routing-wasm](https://img.shields.io/npm/v/routing-wasm?logo=npm&label=routing-wasm)](https://www.npmjs.com/package/routing-wasm)
@@ -41,7 +41,7 @@ with this standalone package’s simple, comprehensive JavaScript and TypeScript
 [![Node 26.15.1](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Node%2026.15.1&nameFilter=Node%2026.15.1%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
 [![Deno 2.9.10](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Deno%202.9.10&nameFilter=Deno%202.9.10%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
 [![Bun 1.5.0](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Bun%201.5.0&nameFilter=Bun%201.5.0%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
-[![Cloudflare Workers local](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Cloudflare%20Workers%20local&nameFilter=Cloudflare%20Workers%20%2F%20local)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Cloudflare Workers](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Cloudflare%20Workers&nameFilter=Cloudflare%20Workers)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
 
 [**Main repository**](https://github.com/Axelwickm/or-tools-wasm) · [Documentation](https://github.com/Axelwickm/or-tools-wasm/blob/main/docs/README.md) · [Full library on npm](https://www.npmjs.com/package/or-tools-wasm) · [Google OR-Tools](https://github.com/google/or-tools)
 
@@ -120,7 +120,7 @@ The JSPI CP-SAT WASM binary is **7.25 MB uncompressed, 2.66 MB gzip, or
 
 For [Cloudflare Workers](https://github.com/Axelwickm/or-tools-wasm/blob/main/docs/setup.md#cloudflare-workers),
 keep the same imports and omit `executor: 'worker'` from the quick start.
-Wrangler selects single-threaded JSPI execution automatically. Tests run in local `workerd`.
+Wrangler selects single-threaded JSPI execution automatically.
 
 Use `executor: 'direct'` for in-process execution, or
 `executor: { type: 'server', url: 'http://localhost:17827' }` for an OR-Tools solver server. Server solves do not load local WASM.
@@ -153,7 +153,7 @@ The existing `or-tools-wasm/cp-sat` import remains supported. Choose either dist
 | ✅ | Node.js |
 | ✅ | Deno |
 | ✅ | Bun |
-| ✅ | [Cloudflare Workers](https://github.com/Axelwickm/or-tools-wasm/blob/main/docs/setup.md#cloudflare-workers) (local `workerd`, single-threaded) |
+| ✅ | [Cloudflare Workers](https://github.com/Axelwickm/or-tools-wasm/blob/main/docs/setup.md#cloudflare-workers) (single-threaded) |
 | ✅ | Native C++ OR-Tools solver server |
 
 **Tested bundlers:** Vite, Webpack, and Rollup.

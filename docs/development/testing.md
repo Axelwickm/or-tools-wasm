@@ -59,6 +59,12 @@ packages and all nine full-package solver imports run with and without
 `nodejs_compat`. CI uses the packed artifacts from the package job.
 No account, deployment, or remote bindings are needed.
 
+For the v2.2.2 deployment check, a temporary Worker exposed the two fixture
+handlers behind token authentication. Five alternating requests to each handler
+returned HTTP 200 and `OK` with the default runtime cache. Clearing the cache
+after each full-suite request had triggered Cloudflare error 1102 on the
+second full run. The Worker was deleted after testing.
+
 ## Example site
 
 Building the local site requires Node and npm, Git, Python 3, CMake 3.20 or

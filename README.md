@@ -13,8 +13,8 @@ with a simple, comprehensive JavaScript and TypeScript API.
   **49.5× faster** with 8 workers versus 1.
 - **Small download:** The CP-SAT JSPI WASM binary is **1.85 MB** with Brotli compression.
 - **Broad compatibility:** Run in Chromium-based browsers, Firefox, Node.js,
-  Deno, and Bun. We also test WebKit through Playwright and Cloudflare Workers
-  locally with `workerd`. Browsers without JSPI support fall back to Asyncify.
+  Deno, Bun, and Cloudflare Workers. We also test WebKit through Playwright.
+  Browsers without JSPI support fall back to Asyncify.
 
 **[API Documentation](docs/README.md)** · **[Try the examples](https://axelwickman.com/or-tools-wasm)** · Used in [PragmaPlanner](https://pragmaplanner.com/?utm_source=or-tools-wasm&utm_medium=readme&utm_campaign=used_in).
 
@@ -45,7 +45,7 @@ with a simple, comprehensive JavaScript and TypeScript API.
 [![Node 26.15.1](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Node%2026.15.1&nameFilter=Node%2026.15.1%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
 [![Deno 2.9.10](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Deno%202.9.10&nameFilter=Deno%202.9.10%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
 [![Bun 1.5.0](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Bun%201.5.0&nameFilter=Bun%201.5.0%20%2F%20solve)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
-[![Cloudflare Workers local](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Cloudflare%20Workers%20local&nameFilter=Cloudflare%20Workers%20%2F%20local)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
+[![Cloudflare Workers](https://img.shields.io/github/check-runs/Axelwickm/or-tools-wasm/stable?label=Cloudflare%20Workers&nameFilter=Cloudflare%20Workers)](https://github.com/Axelwickm/or-tools-wasm/actions/workflows/package.yml)
 
 ## Quickstart
 
@@ -169,7 +169,7 @@ See the [API documentation](docs/README.md) or select a solver below for its ref
 | ✅ | Node.js |
 | ✅ | Deno |
 | ✅ | Bun |
-| ✅ | [Cloudflare Workers](docs/setup.md#cloudflare-workers) (local `workerd`, single-threaded) |
+| ✅ | [Cloudflare Workers](docs/setup.md#cloudflare-workers) (single-threaded) |
 | ✅ | Native C++ OR-Tools solver server |
 
 Browser and Node.js WebAssembly builds include JSPI and Asyncify runtimes, with automatic selection

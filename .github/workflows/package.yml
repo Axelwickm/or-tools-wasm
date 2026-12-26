@@ -422,7 +422,7 @@ jobs:
         run: npm --prefix javascript run test:fixture:deno
 
   cloudflare-fixture:
-    name: Cloudflare Workers / local
+    name: Cloudflare Workers
     needs: package
     runs-on: ubuntu-24.04
     timeout-minutes: 10
