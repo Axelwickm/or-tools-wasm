@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { glob, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
@@ -9,11 +9,22 @@ test('production Docker copies native bridge headers into the compiler source tr
   const dockerfile = await readFile(path.join(repo,'server/Dockerfile'),'utf8');
   assert.match(dockerfile,/^WORKDIR \/repo$/m);
   const copies = new Set<string>();
-  for (const match of dockerfile.matchAll(/^COPY (javascript\/\S+) (\S+)$/gm)) {
-    const [, source, destination] = match;
-    assert.equal(path.posix.resolve('/repo',destination), `/repo/${source}`, `Native COPY destination for ${source}`);
-    await readFile(path.join(repo,source));
-    copies.add(source);
+  for (const [, args] of dockerfile.matchAll(/^COPY[ \t]+(javascript\/.*)$/gm)) {
+    const sources = args.trim().split(/\s+/);
+    const destination = sources.pop()!;
+    for (const pattern of sources) {
+      let matched = false;
+      for await (const file of glob(pattern, { cwd: repo })) {
+        matched = true;
+        const source = file.split(path.sep).join('/');
+        const target = destination.endsWith('/')
+          ? path.posix.join(destination, path.posix.basename(source))
+          : destination;
+        assert.equal(path.posix.resolve('/repo', target), `/repo/${source}`, `Native COPY destination for ${source}`);
+        copies.add(source);
+      }
+      assert.ok(matched, `Native COPY source does not exist: ${pattern}`);
+    }
   }
   const seen = new Set<string>();
   async function includes(file: string): Promise<void> {

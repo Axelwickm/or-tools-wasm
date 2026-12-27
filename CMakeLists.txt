@@ -28,6 +28,12 @@ message(STATUS "${PROJECT_NAME} version: ${PROJECT_VERSION} release: ${RELEASE}"
 #message(STATUS "minor: ${PROJECT_VERSION_MINOR}")
 #message(STATUS "patch: ${PROJECT_VERSION_PATCH}")
 
+# Cover __FILE__ and debug paths in OR-Tools and all FetchContent subprojects.
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+  add_compile_options("-ffile-prefix-map=${PROJECT_SOURCE_DIR}=."
+                      "-ffile-prefix-map=${PROJECT_BINARY_DIR}=./build")
+endif()
+
 if(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
   # Ensure all targets—including third-party deps—are built with pthread support
   # so shared memory can be used when linking with -sUSE_PTHREADS=1.

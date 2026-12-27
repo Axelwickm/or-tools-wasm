@@ -11,7 +11,9 @@ ExternalProject_Add(SWIG_project
   SOURCE_DIR "@CMAKE_CURRENT_BINARY_DIR@/${PROJECT_NAME}/source"
   BUILD_IN_SOURCE 1
 
-  URL "http://prdownloads.sourceforge.net/swig/swigwin-4.3.0.zip"
+  # SWIG v4.3.0 (138507624bd1e0de72adff1b12a788e74133f94e), Windows distribution.
+  URL "https://downloads.sourceforge.net/project/swig/swigwin/swigwin-4.3.0/swigwin-4.3.0.zip"
+  URL_HASH SHA256=a6de6891a213ade0f993ec43d8737c3e13d9f4d6ce544a417407ade0eeb7976d
   LOG_DOWNLOAD TRUE
 
   UPDATE_COMMAND ""

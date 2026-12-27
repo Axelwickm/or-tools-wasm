@@ -1,0 +1,158 @@
+{
+  "absl": {
+    "rev": "d38452e1ee03523a208362186fd42248ff2609f6",
+    "sha256": "d1abe9da2003e6cbbd7619b0ced3e52047422f4f4ac6c66a9bef5d2e99fea837",
+    "url": "https://codeload.github.com/abseil/abseil-cpp/tar.gz/@rev@",
+    "patch": "abseil-cpp-20250814.1.patch",
+    "groups": ["host", "wasm", "server"]
+  },
+  "benchmark": {
+    "rev": "afa23b7699c17f1e26c88cbf95257b20d78d6247",
+    "sha256": "067e7e1bbcb8ede6314c664f6792d04fbd22d5e76dc57c77eecd8a1c8e70b28a",
+    "url": "https://codeload.github.com/google/benchmark/tar.gz/@rev@",
+    "groups": []
+  },
+  "boost": {
+    "rev": "c89e6267665516192015a9e40955e154466f4f68",
+    "sha256": "78fbf579e3caf0f47517d3fb4d9301852c3154bfecdc5eeebd9b2b0292366f5b",
+    "url": "https://github.com/boostorg/boost/releases/download/boost-1.87.0/boost-1.87.0-cmake.tar.gz",
+    "patch": "boost-1.87.0.patch",
+    "groups": ["wasm", "server"]
+  },
+  "bzip2": {
+    "rev": "66c46b8c9436613fd81bc5d03f63a61933a4dcc3",
+    "sha256": "3a4cff5f9d197e9e6c6138660afa6b1f9370df0bed135bd949243f6dfc83b3e1",
+    "url": "https://gitlab.com/bzip2/bzip2/-/archive/@rev@/bzip2-@rev@.tar.gz",
+    "patch": "bzip2.patch",
+    "groups": ["wasm", "server"]
+  },
+  "cbc": {
+    "rev": "61358ddd277362186547caff464f2266c26ced10",
+    "sha256": "ba17a8585644ecddeea30e9ce36f55f5a149d9df648ad79673c0fc12bb41196e",
+    "url": "https://codeload.github.com/Mizux/Cbc/tar.gz/@rev@",
+    "patch": "cbc-2.10.patch",
+    "groups": ["wasm", "server"]
+  },
+  "cgl": {
+    "rev": "75d3994612b992a48574d297479d8aede41611a2",
+    "sha256": "070a456933b7789fc524e67691704167d878173561f83c0366c2d411cfdb1581",
+    "url": "https://codeload.github.com/Mizux/Cgl/tar.gz/@rev@",
+    "patch": "cgl-0.60.patch",
+    "groups": ["wasm", "server"]
+  },
+  "clp": {
+    "rev": "14ab15c7dfc59b6bdb5455d42a2d5e9e1ec28a75",
+    "sha256": "8674653bc8f64dbc8a1f77e3cb3ac0c996672fc45f3d61670caeec694a9d8fc2",
+    "url": "https://codeload.github.com/Mizux/Clp/tar.gz/@rev@",
+    "patch": "clp-1.17.patch",
+    "groups": ["wasm", "server"]
+  },
+  "coinutils": {
+    "rev": "6fc9606ffd6b2120ba211bfec6fe99ab3db5dfd6",
+    "sha256": "8c6eb442942edb1da0a150c6b92112c9e34b5f6144067a35891c34f5c368e96d",
+    "url": "https://codeload.github.com/Mizux/CoinUtils/tar.gz/@rev@",
+    "patch": "coinutils-2.11.patch",
+    "groups": ["wasm", "server"]
+  },
+  "cpp_httplib": {
+    "rev": "eacc1ca98e5fef25184c7d417e8417225e05e65d",
+    "sha256": "5964b5a3ff33c5f927b00ee7dfa8841e54148cd81414eb42f6845ace0053d8b0",
+    "url": "https://codeload.github.com/yhirose/cpp-httplib/tar.gz/@rev@",
+    "groups": ["server"]
+  },
+  "eigen3": {
+    "rev": "3147391d946bb4b6c68edd901f2add6ac1f31f8c",
+    "sha256": "0c8c490764f9c2a793133491adca0cd073b73e0bde965c68cbe58d91b5ed4261",
+    "url": "https://gitlab.com/libeigen/eigen/-/archive/@rev@/eigen-@rev@.tar.gz",
+    "patch": "eigen3-3.4.0.patch",
+    "groups": ["wasm", "server"]
+  },
+  "emscripten": {
+    "rev": "9d70dbe8860ccdd3595f6e6065d94bfb543ae955",
+    "sha256": "9bea769c189d9f52196e74283fb86937318cc24bf14879f2c6bdd19862131901",
+    "url": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/linux/@rev@/wasm-binaries.tar.xz",
+    "groups": []
+  },
+  "glpk": {
+    "rev": "18990af8730110b3076883486779e13d376b4d80",
+    "sha256": "b84b64b5b615c0a412bf3b1ee473413cf6852df8f2b0f55d48306ff5a35f3d55",
+    "url": "https://codeload.github.com/Mizux/GLPK/tar.gz/@rev@",
+    "groups": ["wasm", "server"]
+  },
+  "googletest": {
+    "rev": "52eb8108c5bdec04579160ae17225d66034bd723",
+    "sha256": "745c55415660044610f7fcd3af7a6420d5de16a7dbb9ebfe2e131275676232be",
+    "url": "https://codeload.github.com/google/googletest/tar.gz/@rev@",
+    "patch": "googletest-v1.17.0.patch",
+    "groups": []
+  },
+  "highs": {
+    "rev": "755a8e027a99a8d4ecf153a8dde4b2a767cdf384",
+    "sha256": "fa93deede022b0a7accca8bb4caffe7d7d5e47c0902f6156de1326be9499caa5",
+    "url": "https://codeload.github.com/ERGO-Code/HiGHS/tar.gz/@rev@",
+    "groups": []
+  },
+  "osi": {
+    "rev": "ab3d7568384854c7c2bcd53f608c7b4b31a3f033",
+    "sha256": "58c3400d17cf0b7a0cdf5d6014dc3005b050f6a7063f3c8e930811fc7ec391fb",
+    "url": "https://codeload.github.com/Mizux/Osi/tar.gz/@rev@",
+    "patch": "osi-0.108.patch",
+    "groups": ["wasm", "server"]
+  },
+  "protobuf": {
+    "rev": "a8d85ffbc7158660b4247f732371d1b07780510e",
+    "sha256": "70b991f2e16f38a62592ce2e2f083129fa3b0d48de497d37cd3c5df88245bc97",
+    "url": "https://codeload.github.com/protocolbuffers/protobuf/tar.gz/@rev@",
+    "patch": "protobuf-v33.1.patch",
+    "groups": ["host", "wasm", "server"]
+  },
+  "pybind11": {
+    "rev": "a2e59f0e7065404b44dfe92a28aca47ba1378dc4",
+    "sha256": "1da0a5c38950e4f49329e9de10c59b2527840a1b963113f1c53b455971cd6aef",
+    "url": "https://codeload.github.com/pybind/pybind11/tar.gz/@rev@",
+    "patch": "pybind11-v2.13.6.patch",
+    "groups": []
+  },
+  "pybind11_abseil": {
+    "rev": "70f8b693b3b70573ca785ef62d9f48054f45d786",
+    "sha256": "28f73a1e92a4aae43d3017c6e3d7d829253c0ce1ed87eacc37f16c4783904233",
+    "url": "https://codeload.github.com/pybind/pybind11_abseil/tar.gz/@rev@",
+    "patch": "pybind11_abseil.patch",
+    "groups": []
+  },
+  "pybind11_protobuf": {
+    "rev": "f02a2b7653bc50eb5119d125842a3870db95d251",
+    "sha256": "6c712ca5fc1e15df2ed1f55bd974c32a3065e658483616f3fda7607546db33ab",
+    "url": "https://codeload.github.com/pybind/pybind11_protobuf/tar.gz/@rev@",
+    "groups": []
+  },
+  "re2": {
+    "rev": "0f6c07eae69151e606acb3d9232750c3442dff23",
+    "sha256": "c3b1684ccfa80d21eec461ed8d610e7f371c07d3089959da2766110a4e5caf69",
+    "url": "https://codeload.github.com/google/re2/tar.gz/@rev@",
+    "patch": "re2-2025-08-12.patch",
+    "groups": ["wasm", "server"]
+  },
+  "scip": {
+    "rev": "0c80fdd8e91d7d9f23c0c7a55b68884209d5f27c",
+    "sha256": "1f149c6d30443193c0e8bae4cba9929a43d2bb35c8952d18a44bb23193d7312c",
+    "url": "https://codeload.github.com/scipopt/scip/tar.gz/@rev@",
+    "patch": "scip-v10.0.0.patch",
+    "patchOverride": true,
+    "groups": ["wasm", "server"]
+  },
+  "soplex": {
+    "rev": "2207cfb274dbce5c2644911dd621438535733607",
+    "sha256": "a5719b584d1995582812ad0ec72ddfca2c0441f2ff16da69eee72d1dc65031df",
+    "url": "https://codeload.github.com/scipopt/soplex/tar.gz/@rev@",
+    "patch": "soplex-v8.0.0.patch",
+    "groups": ["wasm", "server"]
+  },
+  "zlib": {
+    "rev": "51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf",
+    "sha256": "d9e270d46252734aa49770fbc544125391617956266f220bd63216c834f3a522",
+    "url": "https://codeload.github.com/madler/ZLIB/tar.gz/@rev@",
+    "patch": "ZLIB-v1.3.1.patch",
+    "groups": ["wasm", "server"]
+  }
+}

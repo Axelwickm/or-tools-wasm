@@ -46,7 +46,7 @@ if(WIN32
   message(CHECK_PASS "fetched")
 endif()
 
-include(FetchContent)
+include("${CMAKE_CURRENT_LIST_DIR}/../locked.cmake")
 set(FETCHCONTENT_QUIET OFF)
 set(FETCHCONTENT_UPDATES_DISCONNECTED ON)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
@@ -60,13 +60,7 @@ if(BUILD_ZLIB)
   message(CHECK_START "Fetching ZLIB")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
   set(ZLIB_BUILD_EXAMPLES OFF)
-  FetchContent_Declare(
-    ZLIB
-    GIT_REPOSITORY "https://github.com/madler/ZLIB.git"
-    GIT_TAG "v1.3.1"
-    GIT_SHALLOW TRUE
-    PATCH_COMMAND git apply --ignore-whitespace
-    "${CMAKE_CURRENT_LIST_DIR}/../../patches/ZLIB-v1.3.1.patch")
+  ortools_declare(ZLIB)
   FetchContent_MakeAvailable(ZLIB)
   if(NOT TARGET ZLIB::ZLIB)
     if(TARGET zlib)
@@ -91,15 +85,7 @@ if(BUILD_BZip2)
   set(ENABLE_TESTS OFF)
   set(ENABLE_SHARED_LIB OFF CACHE BOOL "Build the shared BZip2 library" FORCE)
   set(ENABLE_STATIC_LIB ON CACHE BOOL "Build the static BZip2 library" FORCE)
-  FetchContent_Declare(
-    BZip2
-    GIT_REPOSITORY "https://gitlab.com/bzip2/bzip2.git"
-    GIT_TAG "master"
-    # GIT_TAG "bzip2-1.0.8" # CMake support not available
-    GIT_SHALLOW TRUE
-    PATCH_COMMAND git apply --ignore-whitespace
-    "${CMAKE_CURRENT_LIST_DIR}/../../patches/bzip2.patch"
-  )
+  ortools_declare(BZip2)
   FetchContent_MakeAvailable(BZip2)
   if(NOT TARGET BZip2::BZip2)
     if(TARGET bz2)
@@ -120,16 +106,7 @@ endif()
 if(BUILD_absl)
   message(CHECK_START "Fetching Abseil-cpp")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
-  FetchContent_Declare(
-    absl
-    GIT_REPOSITORY "https://github.com/abseil/abseil-cpp.git"
-    GIT_TAG "20250814.1"
-    GIT_SHALLOW TRUE
-    UPDATE_COMMAND git reset --hard
-    PATCH_COMMAND git apply --ignore-whitespace
-    "${CMAKE_CURRENT_LIST_DIR}/../../patches/abseil-cpp-20250814.1.patch"
-    OVERRIDE_FIND_PACKAGE
-  )
+  ortools_declare(absl OVERRIDE_FIND_PACKAGE)
   set(ABSL_USE_SYSTEM_INCLUDES ON)
   # We want Abseil to declare what C++ standard it was compiled with.
   set(ABSL_PROPAGATE_CXX_STD ON)
@@ -155,17 +132,7 @@ endif()
 if(BUILD_Protobuf)
   message(CHECK_START "Fetching Protobuf")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
-  FetchContent_Declare(
-    Protobuf
-    GIT_REPOSITORY "https://github.com/protocolbuffers/protobuf.git"
-    GIT_TAG "v33.1"
-    GIT_SHALLOW TRUE
-    GIT_SUBMODULES ""
-    UPDATE_COMMAND git reset --hard
-    PATCH_COMMAND git apply --ignore-whitespace
-    "${CMAKE_CURRENT_LIST_DIR}/../../patches/protobuf-v33.1.patch"
-    OVERRIDE_FIND_PACKAGE # Make package visible for "protobuf-matchers" below
-  )
+  ortools_declare(Protobuf OVERRIDE_FIND_PACKAGE)
   set(protobuf_BUILD_TESTS OFF)
   set(protobuf_BUILD_SHARED_LIBS ${BUILD_SHARED_LIBS})
   set(protobuf_BUILD_EXPORT OFF)
@@ -182,15 +149,7 @@ endif()
 if(BUILD_re2)
   message(CHECK_START "Fetching re2")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
-  FetchContent_Declare(
-    re2
-    GIT_REPOSITORY "https://github.com/google/re2.git"
-    GIT_TAG "2025-08-12"
-    GIT_SHALLOW TRUE
-    UPDATE_COMMAND git reset --hard
-    PATCH_COMMAND git apply --ignore-whitespace
-    "${CMAKE_CURRENT_LIST_DIR}/../../patches/re2-2025-08-12.patch"
-  )
+  ortools_declare(re2)
   set(RE2_BUILD_TESTING OFF)
   FetchContent_MakeAvailable(re2)
   list(POP_BACK CMAKE_MESSAGE_INDENT)
@@ -207,14 +166,7 @@ if(BUILD_Eigen3)
   set(EIGEN_BUILD_PKGCONFIG OFF)
   set(EIGEN_BUILD_DOC OFF)
   set(EIGEN_BUILD_TESTING OFF)
-  FetchContent_Declare(
-    eigen3
-    GIT_REPOSITORY "https://gitlab.com/libeigen/eigen.git"
-    GIT_TAG "3.4.0"
-    GIT_SHALLOW TRUE
-    PATCH_COMMAND git apply --ignore-whitespace
-    "${CMAKE_CURRENT_LIST_DIR}/../../patches/eigen3-3.4.0.patch"
-  )
+  ortools_declare(eigen3)
   FetchContent_MakeAvailable(eigen3)
   list(POP_BACK CMAKE_MESSAGE_INDENT)
   message(CHECK_PASS "fetched")
@@ -234,20 +186,7 @@ if(BUILD_PYTHON)
     set(PYBIND11_FINDPYTHON ON)
     set(PYBIND11_INSTALL ON)
     set(PYBIND11_TEST OFF)
-    FetchContent_Declare(
-      pybind11
-      GIT_REPOSITORY "https://github.com/pybind/pybind11.git"
-      #GIT_TAG "master" # COMPILE FAIL
-      #GIT_TAG "f365314" # 2025/03/24 COMPILE FAIL
-      #GIT_TAG "48eb5ad" # 2025/03/23 TEST PASS
-      # ...
-      #GIT_TAG "a1d00916" # 2024/08/15 TEST PASS
-      #GIT_TAG "bd5951b6" # 2024/08/14 TEST FAIL
-      GIT_TAG "v2.13.6" # TEST PASS with a1d00916 patch apply
-      #GIT_SHALLOW TRUE
-      PATCH_COMMAND git apply --ignore-whitespace
-      "${CMAKE_CURRENT_LIST_DIR}/../../patches/pybind11-v2.13.6.patch"
-    )
+    ortools_declare(pybind11)
     FetchContent_MakeAvailable(pybind11)
     list(POP_BACK CMAKE_MESSAGE_INDENT)
     message(CHECK_PASS "fetched")
@@ -256,13 +195,7 @@ if(BUILD_PYTHON)
   if(BUILD_pybind11_abseil)
     message(CHECK_START "Fetching pybind11_abseil")
     list(APPEND CMAKE_MESSAGE_INDENT "  ")
-    FetchContent_Declare(
-      pybind11_abseil
-      GIT_REPOSITORY "https://github.com/pybind/pybind11_abseil.git" # 2024/01/11
-      GIT_TAG "v202402.0"
-      GIT_SHALLOW TRUE
-      PATCH_COMMAND git apply --ignore-whitespace "${CMAKE_CURRENT_LIST_DIR}/../../patches/pybind11_abseil.patch"
-    )
+    ortools_declare(pybind11_abseil)
     FetchContent_MakeAvailable(pybind11_abseil)
     list(POP_BACK CMAKE_MESSAGE_INDENT)
     message(CHECK_PASS "fetched")
@@ -271,13 +204,7 @@ if(BUILD_PYTHON)
   if(BUILD_pybind11_protobuf)
     message(CHECK_START "Fetching pybind11_protobuf")
     list(APPEND CMAKE_MESSAGE_INDENT "  ")
-    FetchContent_Declare(
-      pybind11_protobuf
-      GIT_REPOSITORY "https://github.com/pybind/pybind11_protobuf.git"
-      GIT_TAG "f02a2b7653bc50eb5119d125842a3870db95d251" # 2025/02/10
-      #PATCH_COMMAND git apply --ignore-whitespace "${CMAKE_CURRENT_LIST_DIR}/../../patches/pybind11_protobuf.patch"
-      #GIT_SHALLOW TRUE
-    )
+    ortools_declare(pybind11_protobuf)
     FetchContent_MakeAvailable(pybind11_protobuf)
     list(POP_BACK CMAKE_MESSAGE_INDENT)
     message(CHECK_PASS "fetched")
@@ -295,12 +222,7 @@ if(BUILD_GLPK)
   set(WITH_ODBC OFF)
   set(WITH_MYSQL OFF)
 
-  FetchContent_Declare(
-    glpk
-    GIT_REPOSITORY "https://github.com/Mizux/GLPK.git"
-    GIT_TAG        "5.0.1"
-    GIT_SHALLOW TRUE
-  )
+  ortools_declare(glpk)
   FetchContent_MakeAvailable(glpk)
   if(NOT CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
     # OR-Tools frees GLPK's environment when each native job thread exits.
@@ -317,13 +239,7 @@ endif()
 if(BUILD_HIGHS)
   message(CHECK_START "Fetching HiGHS")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
-  FetchContent_Declare(
-    highs
-    GIT_REPOSITORY "https://github.com/ERGO-Code/HiGHS.git"
-    GIT_TAG        "v1.12.0"
-    GIT_SHALLOW TRUE
-    UPDATE_COMMAND git reset --hard
-  )
+  ortools_declare(highs)
   set(CI OFF) # disable CI tests
   set(BUILD_EXAMPLES OFF)
   FetchContent_MakeAvailable(highs)
@@ -337,13 +253,10 @@ endif()
 if(BUILD_Boost)
   message(CHECK_START "Fetching Boost")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
-  FetchContent_Declare(
+  ortools_declare(
     Boost
-    URL
-    https://github.com/boostorg/boost/releases/download/boost-1.87.0/boost-1.87.0-cmake.tar.gz
     USES_TERMINAL_DOWNLOAD TRUE
     DOWNLOAD_NO_EXTRACT FALSE
-    PATCH_COMMAND git apply --ignore-whitespace "${CMAKE_CURRENT_LIST_DIR}/../../patches/boost-1.87.0.patch"
   )
   set(BOOST_INCLUDE_LIBRARIES multiprecision serialization)
   option(BOOST_SKIP_INSTALL_RULES NO)
@@ -363,14 +276,7 @@ endif()
 if(BUILD_soplex)
   message(CHECK_START "Fetching SOPLEX")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
-  FetchContent_Declare(
-    soplex
-    GIT_REPOSITORY "https://github.com/scipopt/soplex.git"
-    GIT_TAG        "v8.0.0"
-    GIT_SHALLOW TRUE
-    PATCH_COMMAND git apply --ignore-whitespace
-    "${CMAKE_CURRENT_LIST_DIR}/../../patches/soplex-v8.0.0.patch"
-  )
+  ortools_declare(soplex)
   set(SHARED ${BUILD_SHARED_LIBS} CACHE BOOL "Soplex param" FORCE)
   set(ZLIB ON CACHE BOOL "Soplex param" FORCE)
   set(GMP OFF CACHE BOOL "Soplex param" FORCE)
@@ -392,24 +298,7 @@ endif()
 if(BUILD_SCIP)
   message(CHECK_START "Fetching SCIP")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
-  file(SHA256 "${CMAKE_CURRENT_LIST_DIR}/../apply_scip_patches.cmake" scip_patch_signature)
-  file(GLOB scip_patch_files CONFIGURE_DEPENDS "${CMAKE_CURRENT_LIST_DIR}/../../patches/scip-v10.0.0*.patch")
-  foreach(scip_patch_file IN LISTS scip_patch_files)
-    file(SHA256 "${scip_patch_file}" scip_patch_hash)
-    string(APPEND scip_patch_signature "${scip_patch_hash}")
-  endforeach()
-  string(SHA256 scip_patch_signature "${scip_patch_signature}")
-  set(scip_patch_command ${CMAKE_COMMAND}
-    "-DPATCH_DIRECTORY=${CMAKE_CURRENT_LIST_DIR}/../../patches"
-    "-DPATCH_SIGNATURE=${scip_patch_signature}"
-    -P "${CMAKE_CURRENT_LIST_DIR}/../apply_scip_patches.cmake")
-  FetchContent_Declare(
-    scip
-    GIT_REPOSITORY "https://github.com/scipopt/scip.git"
-    GIT_TAG        "v10.0.0"
-    GIT_SHALLOW TRUE
-    PATCH_COMMAND ${scip_patch_command}
-  )
+  ortools_declare(scip)
   set(SHARED ${BUILD_SHARED_LIBS} CACHE BOOL "Scip param" FORCE)
   set(ZLIB ON CACHE BOOL "Scip param" FORCE)
   set(READLINE OFF CACHE BOOL "Scip param" FORCE)
@@ -423,14 +312,6 @@ if(BUILD_SCIP)
   set(LPS "spx" CACHE STRING "Scip param" FORCE)
   set(SYM "none" CACHE STRING "Scip param" FORCE)
   FetchContent_MakeAvailable(scip)
-  # A source override skips FetchContent's patch step, including cached builds.
-  if(FETCHCONTENT_SOURCE_DIR_SCIP)
-    execute_process(COMMAND ${scip_patch_command} WORKING_DIRECTORY "${scip_SOURCE_DIR}"
-      RESULT_VARIABLE scip_patch_result)
-    if(NOT scip_patch_result EQUAL 0)
-      message(FATAL_ERROR "Cannot apply patches to the SCIP source override")
-    endif()
-  endif()
   list(POP_BACK CMAKE_MESSAGE_INDENT)
   message(CHECK_PASS "fetched")
 endif()
@@ -447,13 +328,7 @@ endif()
 if(BUILD_CoinUtils)
   message(CHECK_START "Fetching CoinUtils")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
-  FetchContent_Declare(
-    CoinUtils
-    GIT_REPOSITORY "https://github.com/Mizux/CoinUtils.git"
-    GIT_TAG "cmake/2.11.12"
-    GIT_SHALLOW TRUE
-    PATCH_COMMAND git apply --ignore-whitespace
-    "${CMAKE_CURRENT_LIST_DIR}/../../patches/coinutils-2.11.patch")
+  ortools_declare(CoinUtils)
   FetchContent_MakeAvailable(CoinUtils)
   list(POP_BACK CMAKE_MESSAGE_INDENT)
   message(CHECK_PASS "fetched")
@@ -465,13 +340,7 @@ endif()
 if(BUILD_Osi)
   message(CHECK_START "Fetching Osi")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
-  FetchContent_Declare(
-    Osi
-    GIT_REPOSITORY "https://github.com/Mizux/Osi.git"
-    GIT_TAG "cmake/0.108.11"
-    GIT_SHALLOW TRUE
-    PATCH_COMMAND git apply --ignore-whitespace
-    "${CMAKE_CURRENT_LIST_DIR}/../../patches/osi-0.108.patch")
+  ortools_declare(Osi)
   FetchContent_MakeAvailable(Osi)
   list(POP_BACK CMAKE_MESSAGE_INDENT)
   message(CHECK_PASS "fetched")
@@ -483,13 +352,7 @@ endif()
 if(BUILD_Clp)
   message(CHECK_START "Fetching Clp")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
-  FetchContent_Declare(
-    Clp
-    GIT_REPOSITORY "https://github.com/Mizux/Clp.git"
-    GIT_TAG "cmake/1.17.10"
-    GIT_SHALLOW TRUE
-    PATCH_COMMAND git apply --ignore-whitespace
-    "${CMAKE_CURRENT_LIST_DIR}/../../patches/clp-1.17.patch")
+  ortools_declare(Clp)
   FetchContent_MakeAvailable(Clp)
   list(POP_BACK CMAKE_MESSAGE_INDENT)
   message(CHECK_PASS "fetched")
@@ -501,13 +364,7 @@ endif()
 if(BUILD_Cgl)
   message(CHECK_START "Fetching Cgl")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
-  FetchContent_Declare(
-    Cgl
-    GIT_REPOSITORY "https://github.com/Mizux/Cgl.git"
-    GIT_TAG "cmake/0.60.9"
-    GIT_SHALLOW TRUE
-    PATCH_COMMAND git apply --ignore-whitespace
-    "${CMAKE_CURRENT_LIST_DIR}/../../patches/cgl-0.60.patch")
+  ortools_declare(Cgl)
   FetchContent_MakeAvailable(Cgl)
   list(POP_BACK CMAKE_MESSAGE_INDENT)
   message(CHECK_PASS "fetched")
@@ -519,13 +376,7 @@ endif()
 if(BUILD_Cbc)
   message(CHECK_START "Fetching Cbc")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
-  FetchContent_Declare(
-    Cbc
-    GIT_REPOSITORY "https://github.com/Mizux/Cbc.git"
-    GIT_TAG "cmake/2.10.12"
-    GIT_SHALLOW TRUE
-    PATCH_COMMAND git apply --ignore-whitespace
-    "${CMAKE_CURRENT_LIST_DIR}/../../patches/cbc-2.10.patch")
+  ortools_declare(Cbc)
   FetchContent_MakeAvailable(Cbc)
   if(CMAKE_USE_PTHREADS_INIT)
     # The CMake build does not enable CBC's parallel branch automatically even
@@ -555,14 +406,7 @@ endif()
 if(BUILD_googletest)
   message(CHECK_START "Fetching googletest")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
-  FetchContent_Declare(
-    googletest
-    GIT_REPOSITORY https://github.com/google/googletest.git
-    GIT_TAG v1.17.0
-    GIT_SHALLOW TRUE
-    PATCH_COMMAND git apply --ignore-whitespace
-    "${CMAKE_CURRENT_LIST_DIR}/../../patches/googletest-v1.17.0.patch"
-  )
+  ortools_declare(googletest)
   set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
   set(INSTALL_GTEST OFF)
   set(GTEST_HAS_ABSL ON)
@@ -574,13 +418,7 @@ endif()
 if(BUILD_benchmark)
   message(CHECK_START "Fetching benchmark")
   list(APPEND CMAKE_MESSAGE_INDENT "  ")
-  FetchContent_Declare(
-    benchmark
-    GIT_REPOSITORY https://github.com/google/benchmark.git
-    GIT_TAG v1.9.2
-    GIT_SHALLOW TRUE
-    #PATCH_COMMAND git apply --ignore-whitespace ""
-  )
+  ortools_declare(benchmark)
   set(BENCHMARK_ENABLE_TESTING OFF)
   set(BENCHMARK_ENABLE_WERROR OFF)
   set(BENCHMARK_ENABLE_INSTALL OFF)

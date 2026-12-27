@@ -189,6 +189,23 @@ Vite test and example servers use `Cache-Control: no-store` to avoid this.
 See [testing](docs/development/testing.md) for the fixture matrix and
 [benchmarks](benchmarking/README.md) for performance measurements.
 
+## Reproducing a release
+
+For a release with a published `SHA256SUMS`, use a clean checkout on x86-64
+Linux with Docker BuildKit and Git. Replace `vX.Y.Z` with the release tag.
+
+```sh
+tag=vX.Y.Z
+git checkout "$tag"
+bash scripts/build_release.sh
+curl -fL "https://github.com/Axelwickm/or-tools-wasm/releases/download/$tag/SHA256SUMS" -o SHA256SUMS
+(cd release-output && sha256sum --check) < SHA256SUMS
+```
+
+This checks all three npm tarballs and their unpacked files against the
+published hashes. See [building with Docker](docs/development/building.md)
+for offline compilation, dependency pins, and the native server image.
+
 ## About
 
 Built on [Google OR-Tools](https://github.com/google/or-tools).

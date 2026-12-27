@@ -1,0 +1,7 @@
+name: Build native server image
+description: Verify locked sources and compile the server offline
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: docker build --file server/Dockerfile --tag "${ORTOOLS_SERVER_IMAGE}" .

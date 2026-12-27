@@ -25,25 +25,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: javascript/package-lock.json
-      - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler libprotobuf-dev
-      - run: npm ci --prefix javascript
-      - run: npm --prefix javascript run test:protobuf
+      - run: docker build --target protobuf-test .
 
   package:
     name: Build npm package
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 210
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          submodules: recursive
 
       - name: Setup Node
         if: ${{ !env.ACT }}
@@ -53,50 +44,49 @@ jobs:
           cache: npm
           cache-dependency-path: javascript/package-lock.json
 
-      - name: Record Emscripten revision
-        id: emsdk-revision
-        run: echo "sha=$(git -C emsdk rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Emscripten and CMake build
+      - name: Verify native dependency checksums and release tooling
         if: ${{ !env.ACT }}
-        uses: actions/cache@v6
-        with:
-          path: |
-            emsdk/downloads
-            emsdk/node
-            emsdk/upstream
-            emsdk/.emscripten
-            build
-            javascript/build
-          key: wasm-build-${{ runner.os }}-${{ steps.emsdk-revision.outputs.sha }}-${{ hashFiles('scripts/ensure-emsdk.sh') }}-${{ hashFiles('javascript/package-lock.json', 'CMakeLists.txt', 'cmake/**/*.cmake', 'cmake/**/*.txt', 'patches/**', 'scripts/embed_proto.cmake', 'javascript/cp_sat_api.cc') }}
-          restore-keys: |
-            wasm-build-${{ runner.os }}-${{ steps.emsdk-revision.outputs.sha }}-${{ hashFiles('scripts/ensure-emsdk.sh') }}-
+        run: docker build --target checks .
 
       - name: Install dependencies
         if: ${{ !env.ACT }}
         run: npm ci --prefix javascript
 
-      - name: Install native build tools
-        if: ${{ !env.ACT }}
-        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build
-
       - name: Run JavaScript unit tests
         if: ${{ !env.ACT }}
         run: npm --prefix javascript run test:unit
 
-      - name: Prepare package README
-        run: node scripts/prepare_package_readme.mjs
-
-      - name: Build and pack library
+      - name: Build release A
         if: ${{ !env.ACT }}
-        run: npm --prefix javascript run pack:lib
+        uses: ./.github/actions/build-release
 
-      - name: Require locally packed library
+      - name: Save release checksums
+        if: ${{ !env.ACT }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-checksums
+          path: release-output/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Prepare browser and Node test fixtures
+        if: ${{ !env.ACT }}
+        run: |
+          mkdir -p javascript/build/javascript/lib javascript/build/solver-packages
+          cp release-output/or-tools-wasm-*.tgz javascript/build/javascript/lib/
+          cp -r release-output/or-tools-wasm-*/build/javascript/. javascript/build/javascript/
+          for solver in cp-sat routing; do
+            cp "release-output/$solver.tgz" javascript/build/solver-packages/
+            cp -r "release-output/$solver" javascript/build/solver-packages/
+          done
+          chmod -R u+w javascript/build
+
+      - name: Pack standalone solvers from the local library
         if: ${{ env.ACT }}
-        run: test -n "$(find javascript/build/javascript/lib -maxdepth 1 -name '*.tgz' -print -quit)"
-
-      - name: Pack standalone solver packages
-        run: npm --prefix javascript run pack:solvers
+        run: |
+          node scripts/prepare_package_readme.mjs
+          test -n "$(find javascript/build/javascript/lib -maxdepth 1 -name '*.tgz' -print -quit)"
+          npm --prefix javascript run pack:solvers
 
       - name: Test Node inline execution and pthread startup recovery
         run: node scripts/package-audit/node-eval.mjs
@@ -157,6 +147,36 @@ jobs:
             javascript/build/solver-packages/routing.tgz
           if-no-files-found: error
           retention-days: 7
+
+  rebuild:
+    name: Build release B on a clean runner
+    if: ${{ github.actor != 'nektos/act' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/build-release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rebuild-checksums
+          path: release-output/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+
+  reproducible:
+    name: Compare release checksums
+    needs: [package, rebuild]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-checksums
+          path: first
+      - uses: actions/download-artifact@v8
+        with:
+          name: rebuild-checksums
+          path: second
+      - run: diff -u first/SHA256SUMS second/SHA256SUMS
 
   solver-packages-fixture:
     name: Standalone CP-SAT and Routing packages
@@ -541,8 +561,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          submodules: recursive
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -561,51 +579,14 @@ jobs:
           name: npm-package
           path: javascript/build/javascript/lib
 
-      - name: Setup Docker Buildx
-        if: ${{ !env.ACT }}
-        uses: docker/setup-buildx-action@v4
-        id: buildx
-
-      - name: Cache native CMake build directory
-        if: ${{ !env.ACT }}
-        id: native-cmake-cache
-        uses: actions/cache@v6
-        with:
-          path: .cache/native-cmake
-          key: native-cmake-${{ runner.os }}-${{ hashFiles('server/Dockerfile', 'server/CMakeLists.txt', 'CMakeLists.txt', 'cmake/**') }}
-          restore-keys: |
-            native-cmake-${{ runner.os }}-
-
-      - name: Restore native CMake build directory
-        if: ${{ !env.ACT }}
-        uses: reproducible-containers/buildkit-cache-dance@v3.4.0
-        with:
-          builder: ${{ steps.buildx.outputs.name }}
-          cache-dir: .cache/native-cmake
-          dockerfile: server/Dockerfile
-          skip-extraction: ${{ steps.native-cmake-cache.outputs.cache-hit }}
-
-      - name: Build native server image
-        if: ${{ !env.ACT }}
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: server/Dockerfile
-          tags: ${{ env.ORTOOLS_SERVER_IMAGE }}
-          load: true
-          cache-from: type=gha,scope=native-server
-          cache-to: type=gha,mode=max,scope=native-server
-
-      - name: Build native server image with local cache
-        if: ${{ env.ACT }}
-        run: docker build --file server/Dockerfile --tag "${ORTOOLS_SERVER_IMAGE}" .
+      - uses: ./.github/actions/build-server
 
       - name: Start native server
         run: docker compose -f server/docker-compose.yml up -d --no-build ortools-native
 
       - name: Require healthy native server
         run: |
-          for attempt in $(seq 1 60); do
+          for _ in $(seq 1 60); do
             if curl --fail --silent --show-error http://127.0.0.1:17827/healthz; then
               exit 0
             fi
@@ -660,6 +641,7 @@ jobs:
     name: Publish ${{ matrix.package }}
     needs:
       - package
+      - reproducible
       - protobuf
       - solver-packages-fixture
       - vite-fixture
@@ -679,13 +661,12 @@ jobs:
         include:
           - package: or-tools-wasm
             artifact: npm-package
-            tarball: ./release-packages/*.tgz
           - package: 'cp-sat-wasm'
             artifact: npm-solver-packages
-            tarball: ./release-packages/cp-sat.tgz
+            tarball: cp-sat.tgz
           - package: 'routing-wasm'
             artifact: npm-solver-packages
-            tarball: ./release-packages/routing.tgz
+            tarball: routing.tgz
     permissions:
       contents: read
       id-token: write
@@ -710,8 +691,21 @@ jobs:
           name: ${{ matrix.artifact }}
           path: release-packages
 
+      - name: Download verified checksums
+        uses: actions/download-artifact@v8
+        with:
+          name: release-checksums
+          path: release-packages
+
+      - name: Verify the downloaded tarballs
+        run: python3 scripts/release_artifacts.py verify release-packages ${{ matrix.artifact }}
+
       - name: Publish to npm
-        run: npm publish ${{ matrix.tarball }} --access public --provenance
+        env:
+          TARBALL: ${{ matrix.tarball }}
+        run: |
+          version=$(node -p "require('./javascript/package.json').version")
+          npm publish "./release-packages/${TARBALL:-or-tools-wasm-${version}.tgz}" --access public --provenance
 
   release:
     name: Create GitHub release
@@ -738,9 +732,17 @@ jobs:
           name: npm-solver-packages
           path: release-packages/solvers
 
+      - name: Download verified checksums
+        uses: actions/download-artifact@v8
+        with:
+          name: release-checksums
+          path: release-packages
+
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(node -p "require('./javascript/package.json').version")
-          gh release create "v${version}" release-packages/full/*.tgz release-packages/solvers/*.tgz --generate-notes --verify-tag
+          python3 scripts/release_artifacts.py verify release-packages github-release
+          gh release create "v${version}" "release-packages/full/or-tools-wasm-${version}.tgz" \
+            release-packages/solvers/{cp-sat,routing}.tgz release-packages/SHA256SUMS --generate-notes --verify-tag

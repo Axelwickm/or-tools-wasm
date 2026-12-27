@@ -1,0 +1,7 @@
+name: Build release artifacts
+description: Build all three npm packages offline from locked inputs with Docker
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: bash scripts/build_release.sh

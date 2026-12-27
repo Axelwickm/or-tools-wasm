@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.20)
 project(ortools_native_server LANGUAGES C CXX)
 
 include(CTest)
-include(FetchContent)
+include("${CMAKE_CURRENT_LIST_DIR}/../cmake/locked.cmake")
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,27 +11,18 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 get_filename_component(REPO_ROOT "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
 
-find_package(PkgConfig REQUIRED)
-find_package(OpenSSL REQUIRED)
-pkg_search_module(CPP_HTTPLIB IMPORTED_TARGET cpp-httplib httplib)
-if(TARGET PkgConfig::CPP_HTTPLIB)
-  add_library(server_cpp_httplib INTERFACE)
-  target_link_libraries(server_cpp_httplib INTERFACE
-    PkgConfig::CPP_HTTPLIB
-    OpenSSL::SSL
-    OpenSSL::Crypto)
-else()
-  FetchContent_Declare(
-    cpp_httplib
-    GIT_REPOSITORY https://github.com/yhirose/cpp-httplib.git
-    GIT_TAG v0.27.0)
-  FetchContent_MakeAvailable(cpp_httplib)
-  add_library(server_cpp_httplib INTERFACE)
-  target_link_libraries(server_cpp_httplib INTERFACE
-    httplib::httplib
-    OpenSSL::SSL
-    OpenSSL::Crypto)
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+  add_compile_options("-ffile-prefix-map=${REPO_ROOT}=."
+                      "-ffile-prefix-map=${CMAKE_BINARY_DIR}=./build")
 endif()
+
+# Use the locked header on every host and avoid optional system codecs.
+set(HTTPLIB_REQUIRE_OPENSSL ON)
+set(HTTPLIB_USE_ZLIB_IF_AVAILABLE OFF)
+set(HTTPLIB_USE_BROTLI_IF_AVAILABLE OFF)
+set(HTTPLIB_USE_ZSTD_IF_AVAILABLE OFF)
+ortools_declare(cpp_httplib)
+FetchContent_MakeAvailable(cpp_httplib)
 
 set(BUILD_CXX ON CACHE BOOL "Build OR-Tools C++ library" FORCE)
 set(BUILD_PYTHON OFF CACHE BOOL "Build Python wrapper" FORCE)
@@ -187,7 +178,7 @@ target_link_libraries(ortools_server PRIVATE
   Eigen3::Eigen
   ortools::ortools
   protobuf::libprotobuf
-  server_cpp_httplib
+  httplib::httplib
   server_bridge_proto
   server_ortools_link_shims)
 
@@ -235,7 +226,7 @@ target_include_directories(server_http_integration_test PRIVATE
 target_link_libraries(server_http_integration_test PRIVATE
   protobuf::libprotobuf
   server_bridge_proto
-  server_cpp_httplib)
+  httplib::httplib)
 
 add_server_test(server_cp_sat_executor_test
   src/cp_sat_executor.cc
@@ -374,7 +365,7 @@ target_link_libraries(server_routing_group_controls_test PRIVATE
 
 add_server_test(server_session_registry_test src/session_registry_test.cc)
 target_include_directories(server_session_registry_test PRIVATE "${REPO_ROOT}")
-target_link_libraries(server_session_registry_test PRIVATE ortools::ortools)
+target_link_libraries(server_session_registry_test PRIVATE ortools::ortools server_ortools_link_shims)
 
 add_custom_target(server_tests DEPENDS ${SERVER_TEST_TARGETS})
 set(server_test_script "#!/bin/sh\nset -eu\n")

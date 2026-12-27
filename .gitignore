@@ -125,3 +125,8 @@ MODULE.bazel.lock
 /javascript/README.md
 /javascript/LICENSE
 /javascript/tests/.mathopt-lifecycle-*/
+
+# Local release outputs
+/release-output/
+/result
+/result-*
